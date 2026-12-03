@@ -131,6 +131,91 @@ const PORTFOLIO_DATA = {
   }
 };
 
+let loggedKeyNotice = false;
+
+function isUsableGeminiKey(key) {
+  if (!key || typeof key !== 'string') return false;
+  const trimmed = key.trim();
+  if (!trimmed.startsWith('AIza') || trimmed.length < 30) return false;
+  if (/your_|placeholder|example|replace|dummy|changeme|xxxx/i.test(trimmed)) return false;
+  return true;
+}
+
+function buildSmartPortfolioReply(message, liveData) {
+  const p = (liveData && liveData.profile) || PORTFOLIO_DATA.profile;
+  const exp = (liveData && liveData.experiences) || PORTFOLIO_DATA.experience;
+  const edu = (liveData && liveData.education) || PORTFOLIO_DATA.education;
+  const skills = (liveData && liveData.skills) || [];
+  const projects = (liveData && liveData.projects) || PORTFOLIO_DATA.projects;
+  const certificates = (liveData && liveData.certificates) || PORTFOLIO_DATA.certificates;
+  const recruiter = (liveData && liveData.recruiter) || {};
+  const stats = (liveData && liveData.stats) || { projects: '6+', certificates: '9+', technologies: '10+', cgpa: '6.35' };
+
+  const q = String(message || '').trim().toLowerCase();
+
+  if (/^(hi|hello|hey|hii+|namaste|good\s*(morning|afternoon|evening))\b/i.test(q)) {
+    return `Hi! I'm **${p.name}'s Portfolio Assistant**. I can tell you about his **skills** (Python, Django, FastAPI, SQL, OpenCV), **projects** (${stats.projects}), **experience** (Nityam Webtech & Freelance), **education** (M.Sc. IT & B.Sc. IT), **certificates** (${stats.certificates}), or **contact details**. What would you like to explore?`;
+  }
+
+  if (q.includes('about') || q.includes('who is milan') || q.includes('introduce') || q.includes('bio')) {
+    return `**${p.name}** — ${p.role} (${p.location})\n\n${p.aboutBio || p.bio}\n\n- **Highlights**: ${stats.projects} Projects · ${stats.certificates} Certificates · ${stats.technologies} Technologies · ${stats.cgpa} CGPA\n- **Experience**: ${exp.map(e => `${e.role} at ${e.company || e.organization} (${e.period})`).join(', ')}\n- **Education**: ${edu.map(e => `${e.degree} (${e.institution})`).join(' | ')}`;
+  }
+
+  if (q.includes('skill') || q.includes('tech') || q.includes('stack') || q.includes('python') || q.includes('django')) {
+    const skillList = Array.isArray(skills) && skills.length
+      ? skills.map(s => `- **${s.name}** (${s.level || 'Proficient'} · ${s.category || 'Skill'})`).join('\n')
+      : `- **Python / Django / FastAPI / REST APIs**\n- **SQL / SQLite3 / MySQL / Pandas**\n- **OpenCV / Git / JavaScript / HTML & CSS**`;
+    return `**Technical Skills & Core Stack:**\n${skillList}\n\n${recruiter.coreSkills ? `**Core Highlights:** ${recruiter.coreSkills}` : ''}`;
+  }
+
+  if (q.includes('ai journey') || q.includes('ai') || q.includes('ml') || q.includes('rag') || q.includes('opencv')) {
+    return `**Milan's AI & Computer Vision Journey:**\n- Built the **Face Recognition Attendance System** using OpenCV, Python, and Django REST API.\n- Developed the **AI Portfolio Assistant** (FastAPI + dynamic portfolio context).\n- Created the **Textbook RAG Assistant** using LLM & semantic retrieval (NLP/RAG).\n- Completed AI-focused certifications from **Microsoft (Copilot)**, **Udemy (ChatGPT)**, **Unstop (QuizOff AI Quiz)**, and **NASSCOM (AI DevOps Analyst)**.`;
+  }
+
+  if (q.includes('data') || q.includes('analytic') || q.includes('sql') || q.includes('pandas') || q.includes('database')) {
+    return `**Data Analytics & Database Engineering:**\n- **SQL & Relational Databases**: SQL (80%), SQLite3 (72%), MySQL optimization at Nityam Webtech, and DBMS architecture.\n- **Python Data Processing**: Pandas (70%), NumPy, data cleaning, and structured insights.\n- **Applied Projects**: Automated attendance logging & analytics in Face Recognition Attendance System, and billing/membership tracking in Gym Management System.`;
+  }
+
+  if (q.includes('project')) {
+    const projList = projects.map(pr => {
+      const title = pr.title || pr.name;
+      const tech = Array.isArray(pr.technologies || pr.tech) ? ` (${(pr.technologies || pr.tech).join(', ')})` : '';
+      const link = pr.liveUrl || pr.link || pr.codeUrl;
+      return `- **${title}**${tech}: ${pr.description || ''}${link ? ` — [View](${link})` : ''}`;
+    }).join('\n');
+    return `**Featured Projects (${projects.length}):**\n${projList}`;
+  }
+
+  if (q.includes('certif') || q.includes('achiev')) {
+    const certList = certificates.map(c => `- **${c.title || c.name}** — ${c.issuer}`).join('\n');
+    return `**Certifications & Achievements (${certificates.length}):**\n${certList}`;
+  }
+
+  if (q.includes('educat') || q.includes('degree') || q.includes('cgpa') || q.includes('college') || q.includes('university')) {
+    const eduList = edu.map(e => `- **${e.degree}** — ${e.institution} (${e.period || e.year || ''}${e.duration || e.score ? ` · ${e.duration || e.score}` : ''})`).join('\n');
+    return `**Education & Qualifications:**\n${eduList}`;
+  }
+
+  if (q.includes('experien') || q.includes('intern') || q.includes('work') || q.includes('job') || q.includes('nityam')) {
+    const expList = exp.map(e => `- **${e.role}** at **${e.company || e.organization}** (${e.period}): ${e.description}`).join('\n');
+    return `**Professional Experience:**\n${expList}`;
+  }
+
+  if (q.includes('resume') || q.includes('cv')) {
+    return `**Official Resume:**\n- Download or view Milan's resume PDF here: [Milankumar_Rathod_Resume.pdf](${p.resumeUrl || 'resume/Milankumar_Rathod_Resume.pdf'})\n- Summary: ${recruiter.summary || p.aboutBio || p.bio}`;
+  }
+
+  if (q.includes('career') || q.includes('goal') || q.includes('gujarat') || q.includes('opportun') || q.includes('hire')) {
+    return `**Career Goals & Availability:**\n${p.name} is based in **${p.location}** and is **Open to Work** (on-site, hybrid, or remote) for **Python Developer, Django Backend Engineer, and AI/ML Developer** roles.\n\nReach out directly at **${p.email}** or **${p.phone}**.`;
+  }
+
+  if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('whatsapp') || q.includes('github') || q.includes('linkedin') || q.includes('instagram')) {
+    return `**Contact ${p.name}:**\n- **Email**: [${p.email}](mailto:${p.email})\n- **Phone / WhatsApp**: [${p.phone}](https://wa.me/${String(p.phone || '').replace(/\D/g, '')})\n- **GitHub**: [Milan07xt](${p.github})\n- **LinkedIn**: [milan-rathod07](${p.linkedin})\n- **Instagram**: [@milan._.07xt](${p.instagram})`;
+  }
+
+  return `I can help with **${p.name}'s portfolio** — including his **Skills**, **Projects** (${stats.projects}), **Experience**, **Education**, **Certificates** (${stats.certificates}), **Resume**, and **Contact Details**.\n\nTry clicking any topic in the sidebar or reach Milan directly at **${p.email}** / **${p.phone}**.`;
+}
+
 async function handler(req, res) {
   const apiKey = process.env.GEMINI_API_KEY;
   const geminiModel = process.env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
@@ -152,26 +237,31 @@ async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
+  // Load live portfolio content (Supabase/Postgres/JSON) with fallback
+  let liveData = null;
   try {
-    const { message } = req.body;
+    liveData = await readContent();
+  } catch (e) {
+    liveData = null;
+  }
+
+  try {
+    const { message } = req.body || {};
 
     if (!message || typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({ error: 'Message is required' });
     }
 
-    if (!apiKey) {
-      return res.status(500).json({
-        error: '⚠️ Configuration Error: Gemini API Key is missing. Please contact Milan or use the contact section.',
-        answer: '⚠️ Configuration Error: Gemini API Key is missing. Please contact Milan or use the contact section.'
+    if (!isUsableGeminiKey(apiKey)) {
+      if (!loggedKeyNotice) {
+        loggedKeyNotice = true;
+        console.warn('ℹ️ GEMINI_API_KEY is missing or placeholder in .env — using built-in portfolio assistant responder.');
+      }
+      return res.status(200).json({
+        success: true,
+        source: 'portfolio-assistant',
+        answer: buildSmartPortfolioReply(message, liveData)
       });
-    }
-
-    // Load live portfolio content (Supabase/Postgres/JSON) with fallback
-    let liveData = null;
-    try {
-      liveData = await readContent();
-    } catch (e) {
-      liveData = null;
     }
 
     const p = (liveData && liveData.profile) || PORTFOLIO_DATA.profile;
@@ -242,35 +332,21 @@ User Question: ${message}
     });
 
     if (!response.ok) {
-      const errorData = await response.text();
-      console.error('Gemini API Error:', response.status, errorData);
-
-      if (response.status === 401 || response.status === 403) {
-        return res.status(500).json({
-          error: '⚠️ Authentication Error: Invalid Gemini API key.',
-          answer: '⚠️ Authentication Error: Invalid Gemini API key. Please contact Milan.'
-        });
-      }
-
-      if (response.status === 429) {
-        return res.status(429).json({
-          error: '⚠️ Rate Limit Exceeded: Please wait a moment and try again.',
-          answer: '⚠️ Rate Limit Exceeded: The AI assistant has reached its temporary request limit. Please wait a moment and try again, or use the contact section to reach Milan.'
-        });
-      }
-
-      return res.status(500).json({
-        error: 'AI service temporarily unavailable',
-        answer: '⚠️ The AI assistant is temporarily offline. Please use the contact section to reach Milan.'
+      console.warn(`ℹ️ Gemini API returned ${response.status}; falling back to built-in portfolio responder.`);
+      return res.status(200).json({
+        success: true,
+        source: 'portfolio-fallback',
+        answer: buildSmartPortfolioReply(message, liveData)
       });
     }
 
     const data = await response.json();
 
     if (!data.candidates || !data.candidates[0] || !data.candidates[0].content) {
-      return res.status(500).json({
-        error: 'Invalid API response format',
-        answer: '⚠️ The AI assistant encountered an issue. Please try again shortly or contact Milan.'
+      return res.status(200).json({
+        success: true,
+        source: 'portfolio-fallback',
+        answer: buildSmartPortfolioReply(message, liveData)
       });
     }
 
@@ -278,15 +354,16 @@ User Question: ${message}
 
     return res.status(200).json({
       success: true,
-      answer: answer || '⚠️ No response from AI. Please try again or use the contact section to reach Milan.'
+      answer: answer || buildSmartPortfolioReply(message, liveData)
     });
 
   } catch (error) {
-    console.error('Chat API Error:', error);
+    console.warn('ℹ️ Chat API fallback triggered:', error.message);
 
-    return res.status(500).json({
-      error: error.message || 'Internal server error',
-      answer: '⚠️ The AI assistant encountered an error. Please use the contact section to reach Milan directly.'
+    return res.status(200).json({
+      success: true,
+      source: 'portfolio-fallback',
+      answer: buildSmartPortfolioReply((req.body && req.body.message) || '', liveData)
     });
   }
 }
