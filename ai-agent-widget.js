@@ -424,6 +424,8 @@ function initAIAgent() {
             trimmed.startsWith('mailto:') ||
             trimmed.startsWith('tel:') ||
             trimmed.startsWith('#') ||
+            trimmed.startsWith('data:application/pdf') ||
+            trimmed.startsWith('data:image/') ||
             /^[a-zA-Z0-9._/\- ]+$/.test(trimmed)
         ) {
             return trimmed;
@@ -1342,6 +1344,188 @@ function initAIAgent() {
         );
     }
 
+    function buildResumePayload(rawData) {
+        const data = rawData || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, data.profile || {});
+        const r = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.recruiter, data.recruiter || {});
+        const s = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.stats, data.stats || {});
+        const experiences = Array.isArray(data.experiences) && data.experiences.length ? data.experiences : DEFAULT_PORTFOLIO_SNAPSHOT.experiences;
+        const education = Array.isArray(data.education) && data.education.length ? data.education : DEFAULT_PORTFOLIO_SNAPSHOT.education;
+        const projects = Array.isArray(data.projects) && data.projects.length ? data.projects : DEFAULT_PORTFOLIO_SNAPSHOT.projects;
+        const certificates = Array.isArray(data.certificates) && data.certificates.length ? data.certificates : DEFAULT_PORTFOLIO_SNAPSHOT.certificates;
+
+        const resumeUrl = safeHref(p.resumeUrl, 'resume/Milankumar_Rathod_Resume.pdf');
+        const isDefaultPdf = resumeUrl === 'resume/Milankumar_Rathod_Resume.pdf' || resumeUrl.endsWith('/Milankumar_Rathod_Resume.pdf');
+        const isImageResume = resumeUrl.startsWith('data:image/') || /\.(png|jpe?g|webp)$/i.test(resumeUrl);
+        const fileName = resumeUrl.startsWith('data:')
+            ? 'Milankumar_Rathod_Resume.pdf'
+            : (resumeUrl.split('/').pop() || 'Milankumar_Rathod_Resume.pdf');
+
+        const coreSkillsList = r.coreSkills
+            ? String(r.coreSkills).split(',').map(x => x.trim()).filter(Boolean)
+            : (Array.isArray(data.skills) ? data.skills.map(sk => sk.name) : ['Python', 'Django', 'FastAPI', 'REST APIs', 'SQL', 'SQLite3', 'Git', 'OpenCV']);
+
+        let previewBlockHtml = '';
+        if (isImageResume) {
+            previewBlockHtml = `
+                <div class="ai-resume-preview-wrap">
+                    <a href="${resumeUrl}" target="_blank" rel="noopener noreferrer" title="Open full resume">
+                        <img class="ai-resume-preview-img" src="${resumeUrl}" alt="${escapeHtml(p.name)} Resume Preview">
+                    </a>
+                </div>
+            `;
+        } else if (isDefaultPdf) {
+            previewBlockHtml = `
+                <div class="ai-resume-preview-wrap">
+                    <div class="ai-resume-preview-toolbar">
+                        <span><i class="fa-regular fa-eye"></i> Resume Preview</span>
+                        <div class="ai-resume-preview-tabs">
+                            <button type="button" class="ai-resume-toggle-pdf" data-pdf-url="${resumeUrl}">
+                                <i class="fa-solid fa-file-pdf"></i> Load Live PDF Viewer
+                            </button>
+                        </div>
+                    </div>
+                    <a class="ai-resume-img-link" href="${resumeUrl}" target="_blank" rel="noopener noreferrer" title="Click to open full PDF">
+                        <img class="ai-resume-preview-img" src="resume/Milankumar_Rathod_Resume_page-0001.jpg" alt="${escapeHtml(p.name)} Resume Page 1" onerror="this.parentElement.style.display='none'">
+                    </a>
+                    <div class="ai-resume-iframe-holder" hidden>
+                        <iframe title="Resume PDF Viewer" loading="lazy"></iframe>
+                    </div>
+                </div>
+            `;
+        } else {
+            previewBlockHtml = `
+                <div class="ai-resume-preview-wrap">
+                    <div class="ai-resume-iframe-holder">
+                        <iframe src="${resumeUrl}#view=FitH" title="Resume PDF Viewer"></iframe>
+                    </div>
+                </div>
+            `;
+        }
+
+        const html = `
+            <div class="ai-about-card ai-resume-card">
+                <div class="ai-about-hero">
+                    <div class="ai-resume-hero-badge">
+                        <i class="fa-solid fa-file-pdf"></i>
+                    </div>
+                    <div class="ai-about-identity">
+                        <div class="ai-about-name-row">
+                            <h4>${escapeHtml(p.name)} — Resume</h4>
+                            <span class="ai-about-status"><span class="status-dot"></span> PDF Ready</span>
+                        </div>
+                        <div class="ai-about-role">${escapeHtml(r.role || `${p.role} · ${p.location}`)}</div>
+                    </div>
+                </div>
+
+                <!-- File Box + Direct PDF Actions -->
+                <div class="ai-resume-file-bar">
+                    <div class="ai-resume-file-info">
+                        <span class="ai-resume-pdf-tag">PDF</span>
+                        <div>
+                            <strong>${escapeHtml(fileName)}</strong>
+                            <span>Official Resume · ${escapeHtml(p.name)}</span>
+                        </div>
+                    </div>
+                    <div class="ai-resume-file-actions">
+                        <a class="ai-about-link primary" href="${resumeUrl}" download="${escapeHtml(fileName)}">
+                            <i class="fa-solid fa-download"></i> Download PDF
+                        </a>
+                        <a class="ai-about-link" href="${resumeUrl}" target="_blank" rel="noopener noreferrer">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open PDF
+                        </a>
+                    </div>
+                </div>
+
+                ${previewBlockHtml}
+
+                <!-- Resume Summary & Key Highlights -->
+                <div class="ai-about-bio-box">
+                    <div class="ai-about-headline">Professional Summary</div>
+                    <p>${escapeHtml(r.summary || p.aboutBio || p.bio)}</p>
+                </div>
+
+                <div class="ai-about-stats">
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.projects || `${projects.length}+`)}</strong><span>Projects</span></div>
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.certificates || `${certificates.length}+`)}</strong><span>Certificates</span></div>
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.technologies || '10+')}</strong><span>Skills</span></div>
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.cgpa || '6.35')}</strong><span>CGPA</span></div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-briefcase"></i> Experience Summary (${experiences.length})</h6>
+                    <div class="ai-about-list">
+                        ${experiences.map(e => `
+                            <div class="ai-about-item">
+                                <div class="ai-about-item-top">
+                                    <strong>${escapeHtml(e.role)}</strong>
+                                    <span class="ai-about-badge">${escapeHtml(e.period || '')}</span>
+                                </div>
+                                <div class="ai-about-item-sub">${escapeHtml(e.company || '')}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-graduation-cap"></i> Education Summary (${education.length})</h6>
+                    <div class="ai-about-list">
+                        ${education.map(ed => `
+                            <div class="ai-about-item">
+                                <div class="ai-about-item-top">
+                                    <strong>${escapeHtml(ed.degree)}</strong>
+                                    ${ed.status ? `<span class="ai-about-badge ${String(ed.status).toUpperCase() === 'PURSUING' ? 'pursuing' : 'completed'}">${escapeHtml(ed.status)}</span>` : ''}
+                                </div>
+                                <div class="ai-about-item-sub">${escapeHtml(ed.institution || '')}${ed.duration ? ` · ${escapeHtml(ed.duration)}` : ''}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-code"></i> Core Resume Skills</h6>
+                    <div class="ai-about-chips">
+                        ${coreSkillsList.map(sk => `<span class="ai-about-chip">${escapeHtml(sk)}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="ai-about-links">
+                    <a class="ai-about-link primary" href="${resumeUrl}" download="${escapeHtml(fileName)}"><i class="fa-solid fa-file-arrow-down"></i> Download Resume PDF</a>
+                    <a class="ai-about-link" href="mailto:${escapeHtml(p.email)}"><i class="fa-solid fa-envelope"></i> Email Milan</a>
+                    <a class="ai-about-link" href="#contact"><i class="fa-solid fa-paper-plane"></i> Contact Form</a>
+                </div>
+            </div>
+        `;
+
+        const copyText = [
+            `${p.name} — Official Resume (${fileName})`,
+            `Download / View: ${resumeUrl}`,
+            `Role: ${r.role || p.role}`,
+            `Summary: ${r.summary || p.aboutBio}`,
+            `Experience:\n` + experiences.map(e => `- ${e.role} @ ${e.company} (${e.period})`).join('\n'),
+            `Education:\n` + education.map(ed => `- ${ed.degree} — ${ed.institution} (${ed.period}${ed.duration ? `, ${ed.duration}` : ''})`).join('\n'),
+            `Core Skills: ${coreSkillsList.join(', ')}`,
+            `Contact: ${p.email} | ${p.phone}`
+        ].filter(Boolean).join('\n\n');
+
+        return { html, copyText };
+    }
+
+    function isResumeQuery(text) {
+        const q = (text || '').trim().toLowerCase();
+        return (
+            q === 'resume' ||
+            q === 'my resume' ||
+            q === 'show resume' ||
+            q === 'resume details' ||
+            q === 'resume pdf' ||
+            q === 'download resume' ||
+            q === 'cv' ||
+            q === 'my cv' ||
+            q === 'view resume'
+        );
+    }
+
     function getDynamicResponse(message, data) {
         const d = data || DEFAULT_PORTFOLIO_SNAPSHOT;
         const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, d.profile || {});
@@ -1476,6 +1660,17 @@ function initAIAgent() {
             return;
         }
 
+        // Direct rich render when user clicks or asks for "Resume"
+        if (isResumeQuery(message)) {
+            const liveData = await getLivePortfolioData();
+            const resumePayload = buildResumePayload(liveData);
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                appendMessage(resumePayload.copyText, 'ai', resumePayload.html);
+            }, 260);
+            return;
+        }
+
         try {
             const response = await fetch(API_URL, {
                 method: 'POST',
@@ -1606,6 +1801,32 @@ function initAIAgent() {
                         chatWindow.classList.remove('open');
                         targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }
+                }
+            });
+        });
+
+        // Toggle inline PDF viewer inside Resume card
+        msgDiv.querySelectorAll('.ai-resume-toggle-pdf').forEach(toggleBtn => {
+            toggleBtn.addEventListener('click', () => {
+                const wrap = toggleBtn.closest('.ai-resume-preview-wrap');
+                if (!wrap) return;
+                const imgLink = wrap.querySelector('.ai-resume-img-link');
+                const holder = wrap.querySelector('.ai-resume-iframe-holder');
+                const iframe = holder ? holder.querySelector('iframe') : null;
+                if (!holder || !iframe) return;
+
+                const showingPdf = !holder.hidden;
+                if (showingPdf) {
+                    holder.hidden = true;
+                    if (imgLink) imgLink.hidden = false;
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Load Live PDF Viewer';
+                } else {
+                    if (!iframe.src) {
+                        iframe.src = `${toggleBtn.dataset.pdfUrl}#view=FitH`;
+                    }
+                    holder.hidden = false;
+                    if (imgLink) imgLink.hidden = true;
+                    toggleBtn.innerHTML = '<i class="fa-regular fa-image"></i> Show Image Preview';
                 }
             });
         });

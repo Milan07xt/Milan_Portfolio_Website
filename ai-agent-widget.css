@@ -1575,9 +1575,165 @@
     font-weight: 800;
 }
 
+/* =========================================
+   RICH RESUME & PDF VIEWER CARD
+   ========================================= */
+.ai-resume-hero-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(220, 38, 38, 0.08));
+    border: 1px solid rgba(239, 68, 68, 0.28);
+    color: #dc2626;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.14);
+}
+
+.ai-resume-file-bar {
+    background: white;
+    border: 1px solid rgba(99, 102, 241, 0.16);
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ai-resume-file-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.ai-resume-file-info > div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ai-resume-file-info strong {
+    font-size: 12.8px;
+    color: var(--ai-text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ai-resume-file-info span {
+    font-size: 11px;
+    color: var(--ai-text-muted);
+}
+
+.ai-resume-pdf-tag {
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.ai-resume-file-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.ai-resume-preview-wrap {
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ai-resume-preview-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ai-resume-preview-toolbar > span {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ai-text-main);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ai-resume-toggle-pdf {
+    background: white;
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    color: var(--ai-primary);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s;
+}
+
+.ai-resume-toggle-pdf:hover {
+    background: var(--ai-primary);
+    color: white;
+}
+
+.ai-resume-img-link {
+    display: block;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: white;
+}
+
+.ai-resume-preview-img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    object-position: top center;
+    display: block;
+    background: white;
+}
+
+.ai-resume-iframe-holder {
+    width: 100%;
+    height: 380px;
+    border-radius: 9px;
+    overflow: hidden;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: white;
+}
+
+.ai-resume-iframe-holder iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
 @media (max-width: 560px) {
     .ai-edu-sem-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .ai-resume-file-bar {
+        flex-direction: column;
+        align-items: flex-start;
     }
 }
 
