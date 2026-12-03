@@ -1526,6 +1526,139 @@ function initAIAgent() {
         );
     }
 
+    function buildCareerGoalsPayload(rawData) {
+        const data = rawData || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, data.profile || {});
+        const r = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.recruiter, data.recruiter || {});
+        const skills = Array.isArray(data.skills) && data.skills.length ? data.skills : DEFAULT_PORTFOLIO_SNAPSHOT.skills;
+        const resumeUrl = safeHref(p.resumeUrl, 'resume/Milankumar_Rathod_Resume.pdf');
+
+        const coreSkillsList = r.coreSkills
+            ? String(r.coreSkills).split(',').map(x => x.trim()).filter(Boolean)
+            : skills.map(sk => sk.name);
+
+        const roadmap = [
+            {
+                step: 'Immediate Goal · 2026',
+                badge: 'Active',
+                badgeClass: 'completed',
+                title: 'Production Python & Django Backend Engineering',
+                desc: 'Contribute to production teams building scalable REST APIs, database-backed web platforms, and clean backend architectures using Python, Django, FastAPI, and MySQL/SQLite3.'
+            },
+            {
+                step: 'Near-Term Focus',
+                badge: 'Growing',
+                badgeClass: '',
+                title: 'AI, LLM / RAG Systems & Computer Vision',
+                desc: 'Expand practical AI engineering skills across Retrieval-Augmented Generation (RAG), OpenCV computer vision pipelines, and automated intelligent workflows.'
+            },
+            {
+                step: 'Long-Term Vision',
+                badge: 'Vision',
+                badgeClass: 'pursuing',
+                title: 'Full-Cycle Software & AI Systems Architect',
+                desc: 'Complete M.Sc. IT while growing into a senior engineer capable of designing end-to-end backend infrastructure, data pipelines, and AI-powered products.'
+            }
+        ];
+
+        const html = `
+            <div class="ai-about-card ai-goals-card">
+                <div class="ai-about-hero">
+                    <div class="ai-goals-hero-badge">
+                        <i class="fa-solid fa-bullseye"></i>
+                    </div>
+                    <div class="ai-about-identity">
+                        <div class="ai-about-name-row">
+                            <h4>${escapeHtml(p.name)}'s Career Goals</h4>
+                            <span class="ai-about-status"><span class="status-dot"></span> Open to Opportunities</span>
+                        </div>
+                        <div class="ai-about-role">Python Backend · Django / FastAPI · AI & Data Engineering</div>
+                    </div>
+                </div>
+
+                <div class="ai-about-bio-box">
+                    <div class="ai-about-headline">Mission & Career Direction</div>
+                    <p>${escapeHtml(r.summary || 'Specialized in Python backend, Django, and REST APIs. Building production-ready software solutions with clean architecture.')}</p>
+                    <p>Currently seeking opportunities to apply technical skills on real-world software products, collaborate with strong engineering teams, and grow continuously as a software developer.</p>
+                </div>
+
+                <div class="ai-goals-grid">
+                    <div class="ai-goal-pill">
+                        <span>Target Roles</span>
+                        <strong>Python / Django / AI Dev</strong>
+                    </div>
+                    <div class="ai-goal-pill">
+                        <span>Work Preference</span>
+                        <strong>On-Site · Hybrid · Remote</strong>
+                    </div>
+                    <div class="ai-goal-pill">
+                        <span>Base Location</span>
+                        <strong>${escapeHtml(p.location || 'Gujarat, India')}</strong>
+                    </div>
+                    <div class="ai-goal-pill">
+                        <span>Current Track</span>
+                        <strong>M.Sc. IT + Backend Intern</strong>
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-route"></i> Career Growth Roadmap</h6>
+                    <div class="ai-about-list">
+                        ${roadmap.map(item => `
+                            <div class="ai-about-item">
+                                <div class="ai-about-item-top">
+                                    <strong>${escapeHtml(item.title)}</strong>
+                                    <span class="ai-about-badge ${item.badgeClass}">${escapeHtml(item.step)}</span>
+                                </div>
+                                <p class="ai-about-item-desc">${escapeHtml(item.desc)}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-layer-group"></i> Key Skills Ready to Contribute</h6>
+                    <div class="ai-about-chips">
+                        ${coreSkillsList.map(sk => `<span class="ai-about-chip">${escapeHtml(sk)}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="ai-about-links">
+                    <a class="ai-about-link primary" href="#contact"><i class="fa-solid fa-paper-plane"></i> Hire / Contact Milan</a>
+                    <a class="ai-about-link" href="${resumeUrl}" download><i class="fa-solid fa-file-pdf"></i> Resume</a>
+                    ${p.linkedin ? `<a class="ai-about-link" href="${safeHref(p.linkedin)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>` : ''}
+                    ${p.email ? `<a class="ai-about-link" href="mailto:${escapeHtml(p.email)}"><i class="fa-solid fa-envelope"></i> Email</a>` : ''}
+                </div>
+            </div>
+        `;
+
+        const copyText = [
+            `${p.name}'s Career Goals & Roadmap`,
+            `Target Roles: Python Developer, Django Backend Engineer, FastAPI / REST API Developer, AI/ML Engineer`,
+            `Location & Mode: ${p.location} (On-Site, Hybrid, or Remote)`,
+            `Roadmap:\n` + roadmap.map(item => `- [${item.step}] ${item.title}: ${item.desc}`).join('\n'),
+            `Core Skills: ${coreSkillsList.join(', ')}`,
+            `Contact: ${p.email} | LinkedIn: ${p.linkedin}`
+        ].filter(Boolean).join('\n\n');
+
+        return { html, copyText };
+    }
+
+    function isCareerGoalsQuery(text) {
+        const q = (text || '').trim().toLowerCase();
+        return (
+            q === 'career goals' ||
+            q === 'career goal' ||
+            q === 'my career goals' ||
+            q === 'goals' ||
+            q === 'career' ||
+            q === 'career objectives' ||
+            q === 'career roadmap' ||
+            q === 'future goals' ||
+            q === 'show career goals'
+        );
+    }
+
     function getDynamicResponse(message, data) {
         const d = data || DEFAULT_PORTFOLIO_SNAPSHOT;
         const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, d.profile || {});
@@ -1583,6 +1716,17 @@ function initAIAgent() {
         return null;
     }
 
+    const RICH_CARD_ROUTES = [
+        { match: isAboutMilanQuery, build: buildAboutMilanPayload },
+        { match: isSkillsQuery, build: buildSkillsPayload },
+        { match: isDataAnalyticsQuery, build: buildDataAnalyticsPayload },
+        { match: isProjectsQuery, build: buildProjectsPayload },
+        { match: isCertificatesQuery, build: buildCertificatesPayload },
+        { match: isEducationQuery, build: buildEducationPayload },
+        { match: isResumeQuery, build: buildResumePayload },
+        { match: isCareerGoalsQuery, build: buildCareerGoalsPayload }
+    ];
+
     // Send Message
     const sendMessage = async (message) => {
         if (!message.trim()) return;
@@ -1594,79 +1738,14 @@ function initAIAgent() {
         // Show typing indicator
         const typingId = showTypingIndicator();
 
-        // Direct rich render when user clicks or asks for "About Milan"
-        if (isAboutMilanQuery(message)) {
+        // Direct rich card render for portfolio sidebar & structured queries
+        const matchedRoute = RICH_CARD_ROUTES.find(route => route.match(message));
+        if (matchedRoute) {
             const liveData = await getLivePortfolioData();
-            const aboutPayload = buildAboutMilanPayload(liveData);
+            const payload = matchedRoute.build(liveData);
             setTimeout(() => {
                 removeTypingIndicator(typingId);
-                appendMessage(aboutPayload.copyText, 'ai', aboutPayload.html);
-            }, 260);
-            return;
-        }
-
-        // Direct rich render when user clicks or asks for "Skills"
-        if (isSkillsQuery(message)) {
-            const liveData = await getLivePortfolioData();
-            const skillsPayload = buildSkillsPayload(liveData);
-            setTimeout(() => {
-                removeTypingIndicator(typingId);
-                appendMessage(skillsPayload.copyText, 'ai', skillsPayload.html);
-            }, 260);
-            return;
-        }
-
-        // Direct rich render when user clicks or asks for "Data Analytics"
-        if (isDataAnalyticsQuery(message)) {
-            const liveData = await getLivePortfolioData();
-            const analyticsPayload = buildDataAnalyticsPayload(liveData);
-            setTimeout(() => {
-                removeTypingIndicator(typingId);
-                appendMessage(analyticsPayload.copyText, 'ai', analyticsPayload.html);
-            }, 260);
-            return;
-        }
-
-        // Direct rich render when user clicks or asks for "Projects" / "Show Projects"
-        if (isProjectsQuery(message)) {
-            const liveData = await getLivePortfolioData();
-            const projectsPayload = buildProjectsPayload(liveData);
-            setTimeout(() => {
-                removeTypingIndicator(typingId);
-                appendMessage(projectsPayload.copyText, 'ai', projectsPayload.html);
-            }, 260);
-            return;
-        }
-
-        // Direct rich render when user clicks or asks for "Certificates"
-        if (isCertificatesQuery(message)) {
-            const liveData = await getLivePortfolioData();
-            const certsPayload = buildCertificatesPayload(liveData);
-            setTimeout(() => {
-                removeTypingIndicator(typingId);
-                appendMessage(certsPayload.copyText, 'ai', certsPayload.html);
-            }, 260);
-            return;
-        }
-
-        // Direct rich render when user clicks or asks for "Education"
-        if (isEducationQuery(message)) {
-            const liveData = await getLivePortfolioData();
-            const eduPayload = buildEducationPayload(liveData);
-            setTimeout(() => {
-                removeTypingIndicator(typingId);
-                appendMessage(eduPayload.copyText, 'ai', eduPayload.html);
-            }, 260);
-            return;
-        }
-
-        // Direct rich render when user clicks or asks for "Resume"
-        if (isResumeQuery(message)) {
-            const liveData = await getLivePortfolioData();
-            const resumePayload = buildResumePayload(liveData);
-            setTimeout(() => {
-                removeTypingIndicator(typingId);
-                appendMessage(resumePayload.copyText, 'ai', resumePayload.html);
+                appendMessage(payload.copyText, 'ai', payload.html);
             }, 260);
             return;
         }

@@ -1727,6 +1727,54 @@
     border: none;
 }
 
+/* =========================================
+   RICH CAREER GOALS DETAILS CARD
+   ========================================= */
+.ai-goals-hero-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.14), rgba(14, 165, 233, 0.14));
+    border: 1px solid rgba(37, 99, 235, 0.28);
+    color: #2563eb;
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.14);
+}
+
+.ai-goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ai-goal-pill {
+    background: white;
+    border: 1px solid rgba(37, 99, 235, 0.14);
+    border-radius: 11px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ai-goal-pill span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ai-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.ai-goal-pill strong {
+    font-size: 12.5px;
+    color: var(--ai-text-main);
+    font-weight: 700;
+}
+
 @media (max-width: 560px) {
     .ai-edu-sem-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1734,6 +1782,9 @@
     .ai-resume-file-bar {
         flex-direction: column;
         align-items: flex-start;
+    }
+    .ai-goals-grid {
+        grid-template-columns: 1fr;
     }
 }
 
