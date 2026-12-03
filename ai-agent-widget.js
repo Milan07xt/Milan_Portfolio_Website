@@ -1182,6 +1182,166 @@ function initAIAgent() {
         );
     }
 
+    function buildEducationPayload(rawData) {
+        const data = rawData || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, data.profile || {});
+        const s = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.stats, data.stats || {});
+        const education = Array.isArray(data.education) && data.education.length ? data.education : DEFAULT_PORTFOLIO_SNAPSHOT.education;
+
+        const hasHsc = education.some(e => /hsc|higher secondary/i.test(e.degree || ''));
+        const hasSsc = education.some(e => /ssc|secondary school/i.test(e.degree || ''));
+
+        const semScores = [
+            { sem: 'Sem 1', val: '6.83', pct: 68.3 },
+            { sem: 'Sem 2', val: '5.67', pct: 56.7 },
+            { sem: 'Sem 3', val: '6.09', pct: 60.9 },
+            { sem: 'Sem 4', val: '6.36', pct: 63.6 },
+            { sem: 'Sem 5', val: '6.45', pct: 64.5 },
+            { sem: 'Sem 6', val: '6.67', pct: 66.7 }
+        ];
+
+        const eduCardsHtml = education.map((edu, idx) => {
+            const isPursuing = String(edu.status || '').toUpperCase() === 'PURSUING';
+            const isBsc = /b\.?\s*sc|bachelor of science/i.test(edu.degree || '');
+            const semSection = isBsc ? `
+                <div class="ai-edu-sem-box">
+                    <div class="ai-edu-sem-title"><i class="fa-solid fa-chart-simple"></i> Semester Performance (Overall CGPA: ${escapeHtml(s.cgpa || '6.35')})</div>
+                    <div class="ai-edu-sem-grid">
+                        ${semScores.map(item => `
+                            <div class="ai-edu-sem-pill">
+                                <span>${item.sem}</span>
+                                <strong>${item.val}</strong>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            return `
+                <div class="ai-edu-detail-card">
+                    <div class="ai-about-item-top">
+                        <strong>0${idx + 1}. ${escapeHtml(edu.degree)}</strong>
+                        ${edu.status ? `<span class="ai-about-badge ${isPursuing ? 'pursuing' : 'completed'}">${escapeHtml(edu.status)}</span>` : ''}
+                    </div>
+                    <div class="ai-about-item-sub"><i class="fa-solid fa-building-columns"></i> ${escapeHtml(edu.institution || '')}</div>
+                    <div class="ai-edu-meta-chips">
+                        ${edu.period ? `<span><i class="fa-regular fa-calendar"></i> ${escapeHtml(edu.period)}</span>` : ''}
+                        ${edu.mode ? `<span><i class="fa-solid fa-book-open"></i> ${escapeHtml(edu.mode)}</span>` : ''}
+                        ${edu.duration ? `<span><i class="fa-solid fa-award"></i> ${escapeHtml(edu.duration)}</span>` : ''}
+                    </div>
+                    ${edu.description ? `<p class="ai-about-item-desc">${escapeHtml(edu.description)}</p>` : ''}
+                    ${semSection}
+                </div>
+            `;
+        }).join('');
+
+        const schoolItems = [];
+        if (!hasHsc) {
+            schoolItems.push({
+                num: `0${education.length + 1}`,
+                degree: 'Higher Secondary (HSC) — Commerce with Mathematics',
+                school: 'Gujarat Secondary & Higher Secondary Education Board (GSEB)',
+                year: '2023',
+                result: '78.41%'
+            });
+        }
+        if (!hasSsc) {
+            schoolItems.push({
+                num: `0${education.length + schoolItems.length + 1}`,
+                degree: 'Secondary School Certificate (SSC)',
+                school: 'Gujarat Secondary Education Board (GSEB)',
+                year: '2021',
+                result: '67.49%'
+            });
+        }
+
+        const schoolHtml = schoolItems.length ? `
+            <div class="ai-about-section">
+                <h6><i class="fa-solid fa-school"></i> School Education (GSEB)</h6>
+                <div class="ai-about-list">
+                    ${schoolItems.map(sc => `
+                        <div class="ai-edu-detail-card">
+                            <div class="ai-about-item-top">
+                                <strong>${sc.num}. ${escapeHtml(sc.degree)}</strong>
+                                <span class="ai-about-badge completed">COMPLETED</span>
+                            </div>
+                            <div class="ai-about-item-sub">${escapeHtml(sc.school)}</div>
+                            <div class="ai-edu-meta-chips">
+                                <span><i class="fa-regular fa-calendar"></i> ${escapeHtml(sc.year)}</span>
+                                <span><i class="fa-solid fa-file-lines"></i> Result: ${escapeHtml(sc.result)}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        const html = `
+            <div class="ai-about-card ai-edu-card">
+                <div class="ai-about-hero">
+                    <div class="ai-edu-hero-badge">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="ai-about-identity">
+                        <div class="ai-about-name-row">
+                            <h4>${escapeHtml(p.name)}'s Education</h4>
+                            <span class="ai-about-status"><span class="status-dot"></span> M.Sc. IT Pursuing</span>
+                        </div>
+                        <div class="ai-about-role">B.Sc. IT Graduate (${escapeHtml(s.cgpa || '6.35')} CGPA) · M.Sc. IT at BAOU</div>
+                    </div>
+                </div>
+
+                <div class="ai-about-stats">
+                    <div class="ai-about-stat"><strong>M.Sc. IT</strong><span>Pursuing</span></div>
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.cgpa || '6.35')}</strong><span>B.Sc. CGPA</span></div>
+                    <div class="ai-about-stat"><strong>78.41%</strong><span>HSC GSEB</span></div>
+                    <div class="ai-about-stat"><strong>67.49%</strong><span>SSC GSEB</span></div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-user-graduate"></i> Higher Education & Degrees (${education.length})</h6>
+                    <div class="ai-about-list">
+                        ${eduCardsHtml}
+                    </div>
+                </div>
+
+                ${schoolHtml}
+
+                <div class="ai-about-links">
+                    <a class="ai-about-link primary" href="#education"><i class="fa-solid fa-graduation-cap"></i> Open Education Timeline</a>
+                    <a class="ai-about-link" href="#about"><i class="fa-solid fa-user"></i> About Milan</a>
+                    ${p.resumeUrl ? `<a class="ai-about-link" href="${safeHref(p.resumeUrl)}" download><i class="fa-solid fa-file-pdf"></i> Resume</a>` : ''}
+                </div>
+            </div>
+        `;
+
+        const copyText = [
+            `${p.name}'s Education & Qualifications`,
+            education.map((e, idx) => `${idx + 1}. ${e.degree} — ${e.institution} (${[e.period, e.mode, e.duration, e.status].filter(Boolean).join(' · ')})\n   ${e.description || ''}`).join('\n\n'),
+            `B.Sc. IT Semester CGPA: ${semScores.map(i => `${i.sem}: ${i.val}`).join(', ')} (Overall: ${s.cgpa || '6.35'})`,
+            schoolItems.length ? schoolItems.map(sc => `${sc.num}. ${sc.degree} — ${sc.school} (${sc.year}, ${sc.result})`).join('\n') : ''
+        ].filter(Boolean).join('\n\n');
+
+        return { html, copyText };
+    }
+
+    function isEducationQuery(text) {
+        const q = (text || '').trim().toLowerCase();
+        return (
+            q === 'education' ||
+            q === 'my education' ||
+            q === 'all education' ||
+            q === 'education details' ||
+            q === 'all education details' ||
+            q === 'qualifications' ||
+            q === 'academic' ||
+            q === 'degree' ||
+            q === 'degrees' ||
+            q === 'cgpa' ||
+            q === 'show education'
+        );
+    }
+
     function getDynamicResponse(message, data) {
         const d = data || DEFAULT_PORTFOLIO_SNAPSHOT;
         const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, d.profile || {});
@@ -1301,6 +1461,17 @@ function initAIAgent() {
             setTimeout(() => {
                 removeTypingIndicator(typingId);
                 appendMessage(certsPayload.copyText, 'ai', certsPayload.html);
+            }, 260);
+            return;
+        }
+
+        // Direct rich render when user clicks or asks for "Education"
+        if (isEducationQuery(message)) {
+            const liveData = await getLivePortfolioData();
+            const eduPayload = buildEducationPayload(liveData);
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                appendMessage(eduPayload.copyText, 'ai', eduPayload.html);
             }, 260);
             return;
         }
