@@ -80,6 +80,7 @@ function initAIAgent() {
                     <!-- Quick Actions Row -->
                     <div class="quick-actions-row">
                         <button class="quick-action-btn" data-query="About Milan">👤 About Milan</button>
+                        <button class="quick-action-btn" data-query="Skills">💻 Skills</button>
                         <button class="quick-action-btn" data-query="Show Projects">🚀 Show Projects</button>
                         <button class="quick-action-btn" data-query="Resume">📄 Resume</button>
                         <button class="quick-action-btn" data-query="Certificates">🏆 Certificates</button>
@@ -491,6 +492,161 @@ function initAIAgent() {
         );
     }
 
+    function buildSkillsPayload(rawData) {
+        const data = rawData || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, data.profile || {});
+        const s = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.stats, data.stats || {});
+        const r = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.recruiter, data.recruiter || {});
+        const skills = Array.isArray(data.skills) && data.skills.length ? data.skills : DEFAULT_PORTFOLIO_SNAPSHOT.skills;
+        const experiences = Array.isArray(data.experiences) && data.experiences.length ? data.experiences : DEFAULT_PORTFOLIO_SNAPSHOT.experiences;
+        const projects = Array.isArray(data.projects) ? data.projects : [];
+
+        // Build full list starting with Python Core + all configured skills
+        const hasPython = skills.some(sk => String(sk.name || '').toLowerCase() === 'python');
+        const allGalaxySkills = hasPython
+            ? skills
+            : [{ name: 'Python', level: '90%', category: 'Core Language', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg' }, ...skills];
+
+        // Collect extra technologies from recruiter, experiences, and projects not already in galaxy skills
+        const knownSet = new Set(allGalaxySkills.map(sk => String(sk.name || '').trim().toLowerCase()));
+        const extraTechs = [];
+        const addTech = (tech) => {
+            const clean = String(tech || '').trim();
+            if (!clean) return;
+            const key = clean.toLowerCase();
+            if (!knownSet.has(key)) {
+                knownSet.add(key);
+                extraTechs.push(clean);
+            }
+        };
+
+        if (r.coreSkills) {
+            String(r.coreSkills).split(',').forEach(addTech);
+        }
+        experiences.forEach(exp => {
+            if (Array.isArray(exp.technologies)) exp.technologies.forEach(addTech);
+        });
+        projects.forEach(pr => {
+            if (Array.isArray(pr.technologies)) pr.technologies.forEach(addTech);
+        });
+
+        const skillRowsHtml = allGalaxySkills.map(sk => {
+            const pctNum = Math.min(100, Math.max(10, parseInt(String(sk.level || '80').replace(/[^0-9]/g, ''), 10) || 80));
+            const iconVal = String(sk.icon || '');
+            let iconHtml = '<i class="fa-solid fa-code"></i>';
+            if (iconVal.startsWith('http') || iconVal.startsWith('images/')) {
+                iconHtml = `<img src="${safeHref(iconVal)}" alt="${escapeHtml(sk.name)}" onerror="this.style.display='none'">`;
+            } else if (iconVal.includes('fa-')) {
+                iconHtml = `<i class="${escapeHtml(iconVal)}"></i>`;
+            }
+
+            return `
+                <div class="ai-skill-row">
+                    <div class="ai-skill-top">
+                        <div class="ai-skill-name-wrap">
+                            <span class="ai-skill-icon">${iconHtml}</span>
+                            <div>
+                                <strong>${escapeHtml(sk.name)}</strong>
+                                ${sk.category ? `<span class="ai-skill-cat">${escapeHtml(sk.category)}</span>` : ''}
+                            </div>
+                        </div>
+                        <span class="ai-skill-pct">${escapeHtml(sk.level || `${pctNum}%`)}</span>
+                    </div>
+                    <div class="ai-skill-bar-track">
+                        <div class="ai-skill-bar-fill" style="width: ${pctNum}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const extraHtml = extraTechs.length ? `
+            <div class="ai-about-section">
+                <h6><i class="fa-solid fa-layer-group"></i> Additional Tech Stack & Tools (${extraTechs.length})</h6>
+                <div class="ai-about-chips">
+                    ${extraTechs.map(t => `<span class="ai-about-chip">${escapeHtml(t)}</span>`).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        const html = `
+            <div class="ai-about-card ai-skills-card">
+                <div class="ai-about-hero">
+                    <div class="ai-skill-hero-badge">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="32" height="32">
+                    </div>
+                    <div class="ai-about-identity">
+                        <div class="ai-about-name-row">
+                            <h4>${escapeHtml(p.name)}'s Technical Skills</h4>
+                            <span class="ai-about-status"><span class="status-dot"></span> ${escapeHtml(s.technologies || `${allGalaxySkills.length}+`)} Technologies</span>
+                        </div>
+                        <div class="ai-about-role">Python Backend · Django · FastAPI · REST APIs · AI/ML & Databases</div>
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-sliders"></i> Python Skills Galaxy & Proficiency (${allGalaxySkills.length})</h6>
+                    <div class="ai-skills-list">
+                        ${skillRowsHtml}
+                    </div>
+                </div>
+
+                ${extraHtml}
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-bolt"></i> Core Engineering Focus</h6>
+                    <div class="ai-about-list">
+                        <div class="ai-about-item">
+                            <div class="ai-about-item-top">
+                                <strong>Backend Architecture & REST APIs</strong>
+                                <span class="ai-about-badge">Primary</span>
+                            </div>
+                            <p class="ai-about-item-desc">Building scalable backend services, authentication, ORM models, and RESTful APIs using Python, Django, Django REST Framework, and FastAPI.</p>
+                        </div>
+                        <div class="ai-about-item">
+                            <div class="ai-about-item-top">
+                                <strong>Databases, Data Analytics & AI / Computer Vision</strong>
+                                <span class="ai-about-badge completed">Applied</span>
+                            </div>
+                            <p class="ai-about-item-desc">Designing relational schemas in SQL, SQLite3 & MySQL, processing data with Pandas, and building OpenCV & LLM/RAG AI applications.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-about-links">
+                    <a class="ai-about-link primary" href="#skills"><i class="fa-solid fa-atom"></i> Explore Skills Galaxy</a>
+                    <a class="ai-about-link" href="#projects"><i class="fa-solid fa-rocket"></i> View Projects</a>
+                    ${p.resumeUrl ? `<a class="ai-about-link" href="${safeHref(p.resumeUrl)}" download><i class="fa-solid fa-file-pdf"></i> Resume</a>` : ''}
+                </div>
+            </div>
+        `;
+
+        const copyText = [
+            `${p.name}'s Technical Skills (${s.technologies || `${allGalaxySkills.length}+`} Technologies)`,
+            `Core Stack & Proficiency:\n` + allGalaxySkills.map(sk => `- ${sk.name} (${sk.level || 'Proficient'})${sk.category ? ` — ${sk.category}` : ''}`).join('\n'),
+            extraTechs.length ? `Additional Technologies & Tools: ${extraTechs.join(', ')}` : '',
+            `Core Focus: Python Backend, Django, FastAPI, REST APIs, SQL/SQLite3/MySQL, OpenCV, Pandas, Automation, Git.`
+        ].filter(Boolean).join('\n\n');
+
+        return { html, copyText };
+    }
+
+    function isSkillsQuery(text) {
+        const q = (text || '').trim().toLowerCase();
+        return (
+            q === 'skills' ||
+            q === 'skill' ||
+            q === 'my skills' ||
+            q === 'all skills' ||
+            q === 'skills details' ||
+            q === 'all skills details' ||
+            q === 'technical skills' ||
+            q === 'tech stack' ||
+            q === 'skills galaxy' ||
+            q === 'what are milan\'s skills' ||
+            q === 'show skills'
+        );
+    }
+
     function getDynamicResponse(message, data) {
         const d = data || DEFAULT_PORTFOLIO_SNAPSHOT;
         const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, d.profile || {});
@@ -566,6 +722,17 @@ function initAIAgent() {
             setTimeout(() => {
                 removeTypingIndicator(typingId);
                 appendMessage(aboutPayload.copyText, 'ai', aboutPayload.html);
+            }, 260);
+            return;
+        }
+
+        // Direct rich render when user clicks or asks for "Skills"
+        if (isSkillsQuery(message)) {
+            const liveData = await getLivePortfolioData();
+            const skillsPayload = buildSkillsPayload(liveData);
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                appendMessage(skillsPayload.copyText, 'ai', skillsPayload.html);
             }, 260);
             return;
         }
