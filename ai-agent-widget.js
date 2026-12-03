@@ -81,6 +81,7 @@ function initAIAgent() {
                     <div class="quick-actions-row">
                         <button class="quick-action-btn" data-query="About Milan">👤 About Milan</button>
                         <button class="quick-action-btn" data-query="Skills">💻 Skills</button>
+                        <button class="quick-action-btn" data-query="Data Analytics">📊 Data Analytics</button>
                         <button class="quick-action-btn" data-query="Show Projects">🚀 Show Projects</button>
                         <button class="quick-action-btn" data-query="Resume">📄 Resume</button>
                         <button class="quick-action-btn" data-query="Certificates">🏆 Certificates</button>
@@ -647,6 +648,199 @@ function initAIAgent() {
         );
     }
 
+    function buildDataAnalyticsPayload(rawData) {
+        const data = rawData || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, data.profile || {});
+        const skills = Array.isArray(data.skills) && data.skills.length ? data.skills : DEFAULT_PORTFOLIO_SNAPSHOT.skills;
+        const experiences = Array.isArray(data.experiences) && data.experiences.length ? data.experiences : DEFAULT_PORTFOLIO_SNAPSHOT.experiences;
+        const projects = Array.isArray(data.projects) ? data.projects : [];
+
+        // Match data/database/analytics skills from live skills list
+        const dataRegex = /(sql|sqlite|mysql|postgres|pandas|numpy|data|dbms|analytics|chart|bi|excel|power)/i;
+        const matchedSkills = skills.filter(sk =>
+            dataRegex.test(sk.name || '') || dataRegex.test(sk.category || '')
+        );
+        const analyticsSkills = matchedSkills.length ? matchedSkills : [
+            { name: 'SQL', level: '80%', category: 'Databases', icon: 'fa-solid fa-database' },
+            { name: 'SQLite3', level: '72%', category: 'Database', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg' },
+            { name: 'Pandas', level: '70%', category: 'Data Analysis', icon: 'fa-solid fa-chart-bar' }
+        ];
+
+        // Match data/database-related experiences
+        const matchedExp = experiences.filter(exp =>
+            dataRegex.test(exp.description || '') ||
+            dataRegex.test(exp.role || '') ||
+            (Array.isArray(exp.technologies) && exp.technologies.some(t => dataRegex.test(t)))
+        );
+
+        // Match data/database-related projects
+        const matchedProjects = projects.filter(pr =>
+            dataRegex.test(pr.description || '') ||
+            dataRegex.test(pr.title || '') ||
+            (Array.isArray(pr.technologies) && pr.technologies.some(t => dataRegex.test(t))) ||
+            /attendance|gym|rag/i.test(pr.title || '')
+        );
+
+        const skillBarsHtml = analyticsSkills.map(sk => {
+            const pctNum = Math.min(100, Math.max(10, parseInt(String(sk.level || '75').replace(/[^0-9]/g, ''), 10) || 75));
+            const iconVal = String(sk.icon || '');
+            let iconHtml = '<i class="fa-solid fa-database"></i>';
+            if (iconVal.startsWith('http') || iconVal.startsWith('images/')) {
+                iconHtml = `<img src="${safeHref(iconVal)}" alt="${escapeHtml(sk.name)}" onerror="this.style.display='none'">`;
+            } else if (iconVal.includes('fa-')) {
+                iconHtml = `<i class="${escapeHtml(iconVal)}"></i>`;
+            }
+            return `
+                <div class="ai-skill-row">
+                    <div class="ai-skill-top">
+                        <div class="ai-skill-name-wrap">
+                            <span class="ai-skill-icon">${iconHtml}</span>
+                            <div>
+                                <strong>${escapeHtml(sk.name)}</strong>
+                                ${sk.category ? `<span class="ai-skill-cat">${escapeHtml(sk.category)}</span>` : ''}
+                            </div>
+                        </div>
+                        <span class="ai-skill-pct">${escapeHtml(sk.level || `${pctNum}%`)}</span>
+                    </div>
+                    <div class="ai-skill-bar-track">
+                        <div class="ai-skill-bar-fill analytics" style="width: ${pctNum}%"></div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        const toolsChips = ['Python', 'Pandas', 'NumPy', 'SQL', 'SQLite3', 'MySQL', 'DBMS', 'Django ORM', 'Data Cleaning', 'Query Optimization'];
+
+        const expHtml = matchedExp.length ? `
+            <div class="ai-about-section">
+                <h6><i class="fa-solid fa-briefcase"></i> Applied Database & Analytics Experience (${matchedExp.length})</h6>
+                <div class="ai-about-list">
+                    ${matchedExp.map(exp => `
+                        <div class="ai-about-item">
+                            <div class="ai-about-item-top">
+                                <strong>${escapeHtml(exp.role)}</strong>
+                                <span class="ai-about-badge">${escapeHtml(exp.period || '')}</span>
+                            </div>
+                            <div class="ai-about-item-sub">${escapeHtml(exp.company || '')}</div>
+                            ${exp.description ? `<p class="ai-about-item-desc">${escapeHtml(exp.description)}</p>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        const projHtml = matchedProjects.length ? `
+            <div class="ai-about-section">
+                <h6><i class="fa-solid fa-table-columns"></i> Data-Backed Projects (${matchedProjects.length})</h6>
+                <div class="ai-about-projects">
+                    ${matchedProjects.map(pr => `
+                        <div class="ai-about-proj-row">
+                            <div class="ai-about-proj-info">
+                                <strong>${escapeHtml(pr.title)}</strong>
+                                <span>${escapeHtml(pr.description || '')}</span>
+                            </div>
+                            <div class="ai-about-proj-links">
+                                ${pr.liveUrl ? `<a href="${safeHref(pr.liveUrl)}" target="_blank" rel="noopener noreferrer" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+                                ${pr.codeUrl ? `<a href="${safeHref(pr.codeUrl)}" target="_blank" rel="noopener noreferrer" title="Source Code"><i class="fa-brands fa-github"></i></a>` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        const html = `
+            <div class="ai-about-card ai-analytics-card">
+                <div class="ai-about-hero">
+                    <div class="ai-analytics-hero-badge">
+                        <i class="fa-solid fa-chart-simple"></i>
+                    </div>
+                    <div class="ai-about-identity">
+                        <div class="ai-about-name-row">
+                            <h4>Data Analytics & Databases</h4>
+                            <span class="ai-about-status"><span class="status-dot"></span> SQL · Pandas · DBMS</span>
+                        </div>
+                        <div class="ai-about-role">${escapeHtml(p.name)} · Data Processing, Relational Modeling & Insights</div>
+                    </div>
+                </div>
+
+                <div class="ai-about-bio-box">
+                    <div class="ai-about-headline">Transforming Raw Records into Structured, Queryable Systems</div>
+                    <p>Experienced in relational database design, SQL/SQLite3/MySQL optimization, and Python-based data analysis with Pandas and NumPy—powering real-time tracking, automated logging, and clean reporting pipelines.</p>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-chart-column"></i> Core Analytics & Database Proficiency (${analyticsSkills.length})</h6>
+                    <div class="ai-skills-list">
+                        ${skillBarsHtml}
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-gears"></i> Analytics Capabilities</h6>
+                    <div class="ai-about-list">
+                        <div class="ai-about-item">
+                            <div class="ai-about-item-top">
+                                <strong>Python Data Analysis & Cleaning</strong>
+                                <span class="ai-about-badge">Pandas & NumPy</span>
+                            </div>
+                            <p class="ai-about-item-desc">Dataset cleaning, filtering, aggregation, and structured insight extraction for automation and ML workflows.</p>
+                        </div>
+                        <div class="ai-about-item">
+                            <div class="ai-about-item-top">
+                                <strong>Relational Schema & Query Optimization</strong>
+                                <span class="ai-about-badge completed">SQL · SQLite3 · MySQL</span>
+                            </div>
+                            <p class="ai-about-item-desc">Designing normalized schemas, indexed queries, and Django ORM backends for attendance logs, billing, and membership dashboards.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-toolbox"></i> Data & Analytics Stack</h6>
+                    <div class="ai-about-chips">
+                        ${toolsChips.map(t => `<span class="ai-about-chip">${escapeHtml(t)}</span>`).join('')}
+                    </div>
+                </div>
+
+                ${expHtml}
+                ${projHtml}
+
+                <div class="ai-about-links">
+                    <a class="ai-about-link primary" href="#skills"><i class="fa-solid fa-chart-pie"></i> Explore Skills Galaxy</a>
+                    <a class="ai-about-link" href="#projects"><i class="fa-solid fa-laptop-code"></i> View Projects</a>
+                    <a class="ai-about-link" href="#experience"><i class="fa-solid fa-briefcase"></i> Experience</a>
+                </div>
+            </div>
+        `;
+
+        const copyText = [
+            `${p.name} — Data Analytics & Database Details`,
+            `Core Proficiency:\n` + analyticsSkills.map(sk => `- ${sk.name} (${sk.level}) — ${sk.category}`).join('\n'),
+            `Capabilities:\n- Python Data Analysis & Cleaning (Pandas, NumPy)\n- Relational Schema & Query Optimization (SQL, SQLite3, MySQL, DBMS, Django ORM)`,
+            matchedExp.length ? `Applied Experience:\n` + matchedExp.map(e => `- ${e.role} @ ${e.company} (${e.period}): ${e.description}`).join('\n') : '',
+            matchedProjects.length ? `Data-Backed Projects:\n` + matchedProjects.map(pr => `- ${pr.title}: ${pr.description}`).join('\n') : ''
+        ].filter(Boolean).join('\n\n');
+
+        return { html, copyText };
+    }
+
+    function isDataAnalyticsQuery(text) {
+        const q = (text || '').trim().toLowerCase();
+        return (
+            q === 'data analytics' ||
+            q === 'analytics' ||
+            q === 'my data analytics' ||
+            q === 'all data analytics' ||
+            q === 'data analytics details' ||
+            q === 'all data analytics details' ||
+            q === 'data analysis' ||
+            q === 'databases' ||
+            q === 'sql and pandas' ||
+            q === 'show data analytics'
+        );
+    }
+
     function getDynamicResponse(message, data) {
         const d = data || DEFAULT_PORTFOLIO_SNAPSHOT;
         const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, d.profile || {});
@@ -733,6 +927,17 @@ function initAIAgent() {
             setTimeout(() => {
                 removeTypingIndicator(typingId);
                 appendMessage(skillsPayload.copyText, 'ai', skillsPayload.html);
+            }, 260);
+            return;
+        }
+
+        // Direct rich render when user clicks or asks for "Data Analytics"
+        if (isDataAnalyticsQuery(message)) {
+            const liveData = await getLivePortfolioData();
+            const analyticsPayload = buildDataAnalyticsPayload(liveData);
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                appendMessage(analyticsPayload.copyText, 'ai', analyticsPayload.html);
             }, 260);
             return;
         }
