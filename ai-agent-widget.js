@@ -33,7 +33,7 @@ function initAIAgent() {
                     <button class="sidebar-item" data-query="Gujarat"><i class="fa-solid fa-location-dot"></i> Gujarat</button>
                     
                     <div class="sidebar-footer">
-                        <div class="sidebar-ask-anything">
+                        <div class="sidebar-ask-anything" id="sidebar-ask-anything" role="button" tabindex="0" aria-label="Contact Admin and Support">
                             <i class="fa-solid fa-wand-magic-sparkles"></i>
                             <div class="ask-text">
                                 <strong>Ask anything</strong>
@@ -86,6 +86,7 @@ function initAIAgent() {
                         <button class="quick-action-btn" data-query="Resume">📄 Resume</button>
                         <button class="quick-action-btn" data-query="Certificates">🏆 Certificates</button>
                         <button class="quick-action-btn" data-query="Gujarat Opportunities">📍 Gujarat Opportunities</button>
+                        <button class="quick-action-btn" data-action="admin-contact">📞 Contact Admin</button>
                     </div>
 
                     <!-- Footer Input Area -->
@@ -99,6 +100,24 @@ function initAIAgent() {
                             </div>
                             <button id="chat-send" class="send-btn" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
                         </div>
+                    </div>
+                </div>
+                <!-- Please Contact Admin Popup Menu -->
+                <div id="ai-admin-contact-popup" class="ai-admin-popup-backdrop" hidden aria-modal="true" role="dialog" aria-labelledby="aiAdminPopupTitle">
+                    <div class="ai-admin-popup-card" role="document">
+                        <div class="ai-admin-popup-header">
+                            <div class="ai-admin-popup-badge">
+                                <i class="fa-solid fa-user-shield"></i>
+                            </div>
+                            <div class="ai-admin-popup-title-wrap">
+                                <h4 id="aiAdminPopupTitle">Please Contact Admin</h4>
+                                <p>Direct contact details &amp; quick support — I'm here to help!</p>
+                            </div>
+                            <button type="button" id="ai-admin-popup-close" class="ai-admin-popup-close" aria-label="Close admin contact menu">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+                        <div id="ai-admin-popup-body" class="ai-admin-popup-body"></div>
                     </div>
                 </div>
             </div>
@@ -119,6 +138,9 @@ function initAIAgent() {
     const quickActions = document.querySelectorAll('.quick-action-btn');
     const sidebarItems = document.querySelectorAll('.sidebar-item');
     const askAnythingBtn = document.querySelector('.sidebar-ask-anything');
+    const adminPopupBackdrop = document.getElementById('ai-admin-contact-popup');
+    const adminPopupBody = document.getElementById('ai-admin-popup-body');
+    const adminPopupClose = document.getElementById('ai-admin-popup-close');
 
     // API URL
     const API_URL = window.__MILAN_AI_API_URL__ || '/api/chat';
@@ -164,9 +186,180 @@ function initAIAgent() {
         chatWindow.classList.toggle('expanded');
     });
 
-    // Ask Anything Focus
-    askAnythingBtn.addEventListener('click', () => {
-        chatInput.focus();
+    // Ask Anything -> Show Please Contact Admin Popup Menu with full contact details
+    async function openAdminContactPopup() {
+        if (!adminPopupBackdrop || !adminPopupBody) return;
+        const data = await getLivePortfolioData();
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, (data && data.profile) || {});
+        const digits = String(p.phone || '+91 9327599254').replace(/\D/g, '');
+        const whatsappUrl = digits ? `https://wa.me/${digits}` : '#';
+        const githubHandle = p.github ? p.github.replace(/\/+$/, '').split('/').pop() : 'Milan07xt';
+        const linkedinHandle = p.linkedin ? p.linkedin.replace(/\/+$/, '').split('/').pop() : 'milan-rathod07';
+        const instaHandle = p.instagram ? '@' + (p.instagram.replace(/\/+$/, '').split('/').pop() || 'milan._.07xt') : '@milan._.07xt';
+
+        adminPopupBody.innerHTML = `
+            <div class="ai-admin-profile-strip">
+                <img src="${safeHref(p.profileImage, 'images/Profile.jpeg')}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">
+                <div class="ai-admin-profile-info">
+                    <div class="ai-admin-name-line">
+                        <strong>${escapeHtml(p.name)}</strong>
+                        <span class="ai-about-status"><span class="status-dot"></span> Admin · Available</span>
+                    </div>
+                    <span>${escapeHtml(p.role)} · <i class="fa-solid fa-location-dot"></i> ${escapeHtml(p.location)}</span>
+                </div>
+            </div>
+
+            <div class="ai-admin-notice">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Need assistance, custom inquiries, or direct collaboration? Please contact the portfolio admin using any option below.</span>
+            </div>
+
+            <div class="ai-admin-contact-grid">
+                <div class="ai-admin-contact-item">
+                    <a class="ai-admin-contact-link" href="mailto:${escapeHtml(p.email)}">
+                        <span class="ai-admin-c-icon email"><i class="fa-solid fa-envelope"></i></span>
+                        <div class="ai-admin-c-text">
+                            <small>Email Address</small>
+                            <strong>${escapeHtml(p.email)}</strong>
+                        </div>
+                    </a>
+                    <button type="button" class="ai-admin-copy-btn" data-copy="${escapeHtml(p.email)}" title="Copy Email">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="ai-admin-contact-item">
+                    <a class="ai-admin-contact-link" href="tel:${escapeHtml(p.phone)}">
+                        <span class="ai-admin-c-icon phone"><i class="fa-solid fa-phone"></i></span>
+                        <div class="ai-admin-c-text">
+                            <small>Phone Number</small>
+                            <strong>${escapeHtml(p.phone)}</strong>
+                        </div>
+                    </a>
+                    <button type="button" class="ai-admin-copy-btn" data-copy="${escapeHtml(p.phone)}" title="Copy Phone">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="ai-admin-contact-item">
+                    <a class="ai-admin-contact-link" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer">
+                        <span class="ai-admin-c-icon whatsapp"><i class="fa-brands fa-whatsapp"></i></span>
+                        <div class="ai-admin-c-text">
+                            <small>WhatsApp Chat</small>
+                            <strong>Message on WhatsApp</strong>
+                        </div>
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square ai-admin-ext"></i>
+                </div>
+
+                <div class="ai-admin-contact-item">
+                    <a class="ai-admin-contact-link" href="${safeHref(p.linkedin)}" target="_blank" rel="noopener noreferrer">
+                        <span class="ai-admin-c-icon linkedin"><i class="fa-brands fa-linkedin-in"></i></span>
+                        <div class="ai-admin-c-text">
+                            <small>LinkedIn</small>
+                            <strong>${escapeHtml(linkedinHandle)}</strong>
+                        </div>
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square ai-admin-ext"></i>
+                </div>
+
+                <div class="ai-admin-contact-item">
+                    <a class="ai-admin-contact-link" href="${safeHref(p.github)}" target="_blank" rel="noopener noreferrer">
+                        <span class="ai-admin-c-icon github"><i class="fa-brands fa-github"></i></span>
+                        <div class="ai-admin-c-text">
+                            <small>GitHub</small>
+                            <strong>@${escapeHtml(githubHandle)}</strong>
+                        </div>
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square ai-admin-ext"></i>
+                </div>
+
+                <div class="ai-admin-contact-item">
+                    <a class="ai-admin-contact-link" href="${safeHref(p.instagram)}" target="_blank" rel="noopener noreferrer">
+                        <span class="ai-admin-c-icon insta"><i class="fa-brands fa-instagram"></i></span>
+                        <div class="ai-admin-c-text">
+                            <small>Instagram</small>
+                            <strong>${escapeHtml(instaHandle)}</strong>
+                        </div>
+                    </a>
+                    <i class="fa-solid fa-arrow-up-right-from-square ai-admin-ext"></i>
+                </div>
+            </div>
+
+            <div class="ai-admin-popup-actions">
+                <a href="#contact" class="ai-about-link primary" id="aiAdminGoContact"><i class="fa-solid fa-paper-plane"></i> Open Contact Form</a>
+                <a href="portfolio-editor.html" target="_blank" rel="noopener noreferrer" class="ai-about-link"><i class="fa-solid fa-sliders"></i> Admin Panel</a>
+                <button type="button" class="ai-about-link ai-admin-chat-btn" id="aiAdminBackToChat"><i class="fa-regular fa-comments"></i> Ask AI in Chat</button>
+            </div>
+        `;
+
+        adminPopupBody.querySelectorAll('.ai-admin-copy-btn').forEach(copyEl => {
+            copyEl.addEventListener('click', () => {
+                const val = copyEl.getAttribute('data-copy');
+                if (val && navigator.clipboard) {
+                    navigator.clipboard.writeText(val);
+                    copyEl.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    showToast(`Copied: ${val}`);
+                    setTimeout(() => { copyEl.innerHTML = '<i class="fa-regular fa-copy"></i>'; }, 1800);
+                }
+            });
+        });
+
+        const goContactBtn = document.getElementById('aiAdminGoContact');
+        if (goContactBtn) {
+            goContactBtn.addEventListener('click', (e) => {
+                const targetEl = document.querySelector('#contact');
+                if (targetEl) {
+                    e.preventDefault();
+                    closeAdminContactPopup();
+                    chatWindow.classList.remove('open');
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        }
+
+        const backToChatBtn = document.getElementById('aiAdminBackToChat');
+        if (backToChatBtn) {
+            backToChatBtn.addEventListener('click', () => {
+                closeAdminContactPopup();
+                chatInput.focus();
+            });
+        }
+
+        adminPopupBackdrop.hidden = false;
+        requestAnimationFrame(() => adminPopupBackdrop.classList.add('open'));
+    }
+
+    function closeAdminContactPopup() {
+        if (!adminPopupBackdrop) return;
+        adminPopupBackdrop.classList.remove('open');
+        setTimeout(() => {
+            if (!adminPopupBackdrop.classList.contains('open')) {
+                adminPopupBackdrop.hidden = true;
+            }
+        }, 200);
+    }
+
+    askAnythingBtn.addEventListener('click', openAdminContactPopup);
+    askAnythingBtn.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openAdminContactPopup();
+        }
+    });
+
+    if (adminPopupClose) {
+        adminPopupClose.addEventListener('click', closeAdminContactPopup);
+    }
+    if (adminPopupBackdrop) {
+        adminPopupBackdrop.addEventListener('click', (e) => {
+            if (e.target === adminPopupBackdrop) closeAdminContactPopup();
+        });
+    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && adminPopupBackdrop && !adminPopupBackdrop.hidden) {
+            closeAdminContactPopup();
+        }
     });
 
 
@@ -1792,6 +1985,11 @@ function initAIAgent() {
 
     // Sidebar & Quick Actions
     const handleQueryClick = (e) => {
+        const action = e.currentTarget.getAttribute('data-action');
+        if (action === 'admin-contact') {
+            openAdminContactPopup();
+            return;
+        }
         const query = e.currentTarget.getAttribute('data-query');
         if(!query) return;
         

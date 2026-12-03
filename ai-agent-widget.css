@@ -1775,6 +1775,290 @@
     font-weight: 700;
 }
 
+/* =========================================
+   PLEASE CONTACT ADMIN POPUP MENU
+   ========================================= */
+.ai-admin-popup-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 10010;
+    opacity: 0;
+    transition: opacity 0.22s ease;
+}
+
+.ai-admin-popup-backdrop[hidden] {
+    display: none;
+}
+
+.ai-admin-popup-backdrop.open {
+    opacity: 1;
+}
+
+.ai-admin-popup-card {
+    width: 100%;
+    max-width: 540px;
+    max-height: 100%;
+    overflow-y: auto;
+    background: #ffffff;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 20px;
+    box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+    transform: translateY(12px) scale(0.97);
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ai-admin-popup-backdrop.open .ai-admin-popup-card {
+    transform: translateY(0) scale(1);
+}
+
+.ai-admin-popup-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #f8faff 0%, #eef2ff 100%);
+    border-bottom: 1px solid rgba(99, 102, 241, 0.12);
+}
+
+.ai-admin-popup-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    background: var(--ai-gradient);
+    color: white;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.28);
+}
+
+.ai-admin-popup-title-wrap {
+    flex: 1;
+    min-width: 0;
+}
+
+.ai-admin-popup-title-wrap h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ai-text-main);
+}
+
+.ai-admin-popup-title-wrap p {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+    color: var(--ai-text-muted);
+}
+
+.ai-admin-popup-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    background: white;
+    color: var(--ai-text-muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.ai-admin-popup-close:hover {
+    background: #fee2e2;
+    color: #ef4444;
+    border-color: #fecaca;
+}
+
+.ai-admin-popup-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ai-admin-profile-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 13px;
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+}
+
+.ai-admin-profile-strip img {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid rgba(99, 102, 241, 0.22);
+    flex-shrink: 0;
+}
+
+.ai-admin-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.ai-admin-name-line {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ai-admin-name-line strong {
+    font-size: 14px;
+    color: var(--ai-text-main);
+}
+
+.ai-admin-profile-info > span {
+    font-size: 12px;
+    color: var(--ai-text-muted);
+}
+
+.ai-admin-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.07);
+    color: #4338ca;
+    font-size: 12px;
+    line-height: 1.45;
+}
+
+.ai-admin-notice i {
+    margin-top: 2px;
+    flex-shrink: 0;
+}
+
+.ai-admin-contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.ai-admin-contact-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #ffffff;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 12px;
+    padding: 8px 10px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.ai-admin-contact-item:hover {
+    border-color: rgba(99, 102, 241, 0.35);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.08);
+}
+
+.ai-admin-contact-link {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    text-decoration: none;
+    min-width: 0;
+    flex: 1;
+}
+
+.ai-admin-c-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.ai-admin-c-icon.email { background: #fee2e2; color: #dc2626; }
+.ai-admin-c-icon.phone { background: #dbeafe; color: #2563eb; }
+.ai-admin-c-icon.whatsapp { background: #dcfce7; color: #16a34a; }
+.ai-admin-c-icon.linkedin { background: #e0f2fe; color: #0284c7; }
+.ai-admin-c-icon.github { background: #f1f5f9; color: #0f172a; }
+.ai-admin-c-icon.insta { background: #fce7f3; color: #db2777; }
+
+.ai-admin-c-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.ai-admin-c-text small {
+    font-size: 10.5px;
+    color: var(--ai-text-muted);
+    font-weight: 600;
+}
+
+.ai-admin-c-text strong {
+    font-size: 12px;
+    color: var(--ai-text-main);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ai-admin-copy-btn {
+    background: #f8fafc;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    color: var(--ai-text-muted);
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+    transition: all 0.2s;
+}
+
+.ai-admin-copy-btn:hover {
+    background: var(--ai-primary);
+    color: white;
+    border-color: var(--ai-primary);
+}
+
+.ai-admin-ext {
+    font-size: 11px;
+    color: #94a3b8;
+    padding-right: 4px;
+    flex-shrink: 0;
+}
+
+.ai-admin-popup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 4px;
+}
+
+.ai-admin-chat-btn {
+    cursor: pointer;
+    font-family: inherit;
+}
+
 @media (max-width: 560px) {
     .ai-edu-sem-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1784,6 +2068,9 @@
         align-items: flex-start;
     }
     .ai-goals-grid {
+        grid-template-columns: 1fr;
+    }
+    .ai-admin-contact-grid {
         grid-template-columns: 1fr;
     }
 }
