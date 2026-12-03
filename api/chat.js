@@ -3,6 +3,8 @@
  * This function proxies requests to the Gemini API with portfolio context
  */
 
+const { readContent } = require('../lib/portfolio-content');
+
 const DEFAULT_GEMINI_MODEL = 'gemini-1.5-flash';
 
 const SYSTEM_PROMPT = `You are Milan Rathod's AI Portfolio Assistant, a professional, friendly, and helpful digital representative for his portfolio.
@@ -164,35 +166,58 @@ async function handler(req, res) {
       });
     }
 
+    // Load live portfolio content (Supabase/Postgres/JSON) with fallback
+    let liveData = null;
+    try {
+      liveData = await readContent();
+    } catch (e) {
+      liveData = null;
+    }
+
+    const p = (liveData && liveData.profile) || PORTFOLIO_DATA.profile;
+    const exp = (liveData && liveData.experiences) || PORTFOLIO_DATA.experience;
+    const edu = (liveData && liveData.education) || PORTFOLIO_DATA.education;
+    const skills = (liveData && liveData.skills) || PORTFOLIO_DATA.skills;
+    const projects = (liveData && liveData.projects) || PORTFOLIO_DATA.projects;
+    const certificates = (liveData && liveData.certificates) || PORTFOLIO_DATA.certificates;
+    const stats = (liveData && liveData.stats) || { projects: '6+', certificates: '9+', technologies: '10+', cgpa: '6.35' };
+    const recruiter = (liveData && liveData.recruiter) || {};
+
     // Build the prompt with full portfolio context
     const portfolioContext = `
 Portfolio Context:
-- Name: ${PORTFOLIO_DATA.profile.name}
-- Role: ${PORTFOLIO_DATA.profile.role}
-- Location: ${PORTFOLIO_DATA.profile.location}
-- GitHub: ${PORTFOLIO_DATA.profile.github}
-- LinkedIn: ${PORTFOLIO_DATA.profile.linkedin}
-- Instagram: ${PORTFOLIO_DATA.profile.instagram}
-- Email: ${PORTFOLIO_DATA.profile.email}
-- Phone: ${PORTFOLIO_DATA.profile.phone}
+- Name: ${p.name}
+- Role: ${p.role}
+- Headline: ${p.headline || ''}
+- Bio: ${p.bio || ''}
+- About Bio: ${p.aboutBio || ''}
+- Location: ${p.location}
+- Status: Available for opportunities (open_to_work)
+- Quick Stats: ${JSON.stringify(stats)}
+- GitHub: ${p.github}
+- LinkedIn: ${p.linkedin}
+- Instagram: ${p.instagram}
+- Email: ${p.email}
+- Phone: ${p.phone}
+- Resume URL: ${p.resumeUrl || PORTFOLIO_DATA.resume.download_link}
+
+Recruiter Highlights:
+${JSON.stringify(recruiter, null, 2)}
 
 Experience:
-${JSON.stringify(PORTFOLIO_DATA.experience, null, 2)}
+${JSON.stringify(exp, null, 2)}
 
 Skills:
-${JSON.stringify(PORTFOLIO_DATA.skills, null, 2)}
+${JSON.stringify(skills, null, 2)}
 
 Projects:
-${JSON.stringify(PORTFOLIO_DATA.projects, null, 2)}
+${JSON.stringify(projects, null, 2)}
 
 Certificates:
-${JSON.stringify(PORTFOLIO_DATA.certificates, null, 2)}
+${JSON.stringify(certificates, null, 2)}
 
 Education:
-${JSON.stringify(PORTFOLIO_DATA.education, null, 2)}
-
-Resume:
-${JSON.stringify(PORTFOLIO_DATA.resume, null, 2)}
+${JSON.stringify(edu, null, 2)}
 
 User Question: ${message}
 `;

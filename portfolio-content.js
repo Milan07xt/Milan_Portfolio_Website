@@ -694,6 +694,10 @@
 
   function applyContent(content, isLiveUpdate = false) {
     if (!content || !content.profile || !Array.isArray(content.projects)) return;
+    window.__PORTFOLIO_CONTENT__ = content;
+    try {
+      window.dispatchEvent(new CustomEvent('portfolioContentUpdated', { detail: content }));
+    } catch (e) {}
     const contentHash = JSON.stringify(content);
     if (contentHash === lastAppliedContentHash) return;
     lastAppliedContentHash = contentHash;

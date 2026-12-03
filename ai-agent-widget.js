@@ -79,6 +79,7 @@ function initAIAgent() {
 
                     <!-- Quick Actions Row -->
                     <div class="quick-actions-row">
+                        <button class="quick-action-btn" data-query="About Milan">👤 About Milan</button>
                         <button class="quick-action-btn" data-query="Show Projects">🚀 Show Projects</button>
                         <button class="quick-action-btn" data-query="Resume">📄 Resume</button>
                         <button class="quick-action-btn" data-query="Certificates">🏆 Certificates</button>
@@ -168,23 +169,384 @@ function initAIAgent() {
 
 
 
-    // Local Fallback Responses
-    const localResponses = {
-        "About Milan": "I am a passionate Python Developer, AI Engineer, and Data Analyst based in Gujarat, India. I specialize in building intelligent software and transforming data into actionable insights.",
-        "Skills": "### Python Development\n- Python\n- Django\n- Flask\n\n### AI & ML\n- Machine Learning\n- NLP\n- LLMs\n\n### Data Analytics\n- SQL (SQLite, PostgreSQL)\n- Pandas\n- NumPy\n- Data Visualization",
-        "AI Journey": "My AI journey started with a deep fascination for data. I've since built numerous projects using Machine Learning and Large Language Models, focusing on real-world applications.",
-        "Data Analytics": "I have strong experience in Data Analytics, using SQL and Python (Pandas, NumPy) to clean, process, and extract meaningful insights from complex datasets.",
-        "Projects": "I have several key projects including:\n- **AI Agent Portfolio**: This very widget!\n- **Data Pipeline**: Automated data processing.\n- **Machine Learning Classifier**: A predictive model.\n\nClick [Show Projects](#projects) to see more.",
-        "Certificates": "I hold several certifications in Python, Data Science, and AI. You can view my full list of achievements in the [Certificates](#certificates) section.",
-        "Education": "I have a B.Sc. in Information Technology, where I built a strong foundation in computer science, software engineering, and database management.",
-        "Resume": "You can download my latest resume from the [Resume](#resume) section to see a detailed breakdown of my experience and skills.",
-        "Career Goals": "I am actively seeking roles as a Python Developer, AI Engineer, or Data Analyst in Gujarat, India, or remote positions where I can build intelligent, data-driven solutions.",
-        "Gujarat": "I am based in Gujarat, India, and I am highly interested in contributing to the growing tech ecosystem here, whether on-site or hybrid.",
-        "Show Projects": "Navigating to Projects! Please check the main portfolio page.",
-        "Gujarat Opportunities": "I'm open to opportunities in Gujarat! Feel free to reach out via the contact form.",
-        "Instagram": "Milan's Instagram account is [@milan._.07xt](https://www.instagram.com/milan._.07xt/).",
-        "Contact": "You can connect with Milan directly through:\n- **Instagram**: [@milan._.07xt](https://www.instagram.com/milan._.07xt/)\n- **LinkedIn**: [milan-rathod07](https://linkedin.com/in/milan-rathod07/)\n- **GitHub**: [Milan07xt](https://github.com/Milan07xt)\n- **Email**: [rathodmilan216@gmail.com](mailto:rathodmilan216@gmail.com)\n- **WhatsApp**: [+91 9327599254](https://wa.me/919327599254)"
+    const DEFAULT_PORTFOLIO_SNAPSHOT = {
+        profile: {
+            name: 'Milan Rathod',
+            role: 'Python Developer',
+            headline: 'Python Developer building clean, scalable & intelligent digital solutions.',
+            bio: 'I build reliable web applications, automation tools, APIs and software solutions using Python and modern development technologies.',
+            aboutBio: "I'm Milan Rathod, a B.Sc. IT graduate from Noble University, Junagadh. I specialize in Python backend development with a strong focus on Django, REST APIs, and backend architecture.",
+            location: 'Gujarat, India',
+            email: 'rathodmilan216@gmail.com',
+            phone: '+91 9327599254',
+            github: 'https://github.com/Milan07xt',
+            linkedin: 'https://linkedin.com/in/milan-rathod07/',
+            instagram: 'https://www.instagram.com/milan._.07xt/',
+            profileImage: 'images/Profile.jpeg',
+            resumeUrl: 'resume/Milankumar_Rathod_Resume.pdf'
+        },
+        recruiter: {
+            role: 'Python Developer · B.Sc. IT · Gujarat, India',
+            summary: 'Specialized in Python backend, Django, and REST APIs. Building production-ready software solutions with clean architecture.',
+            coreSkills: 'Python, Django, FastAPI, REST APIs, SQL, SQLite3, Git, OpenCV'
+        },
+        stats: {
+            projects: '6+',
+            certificates: '9+',
+            technologies: '10+',
+            cgpa: '6.35'
+        },
+        experiences: [
+            {
+                period: '2026 – Present',
+                type: 'Internship',
+                role: 'Python Developer Intern',
+                company: 'Nityam Webtech',
+                description: 'Developing backend services and web solutions using Python and Django, building robust RESTful APIs, optimizing relational databases, and collaborating on production software applications.',
+                technologies: ['Python', 'Django', 'REST API', 'MySQL', 'Git']
+            },
+            {
+                period: '2024 – Present',
+                type: 'Freelance',
+                role: 'Python / Django Developer',
+                company: 'Freelance & Projects',
+                description: 'Developing real-world applications including Gym Management Systems, Hotel Booking Websites, and AI-powered utilities.',
+                technologies: ['Python', 'Django', 'FastAPI', 'REST API', 'SQLite']
+            },
+            {
+                period: '2023 – 2026',
+                type: 'Academic',
+                role: 'B.Sc. Information Technology',
+                company: 'Noble University, Junagadh',
+                description: 'Focusing on advanced computing concepts, relational databases (SQL, SQLite3), and practical Computer Vision. CGPA: 6.35',
+                technologies: ['Data Structures', 'DBMS', 'Networking', 'AI/ML', 'Web Dev']
+            }
+        ],
+        education: [
+            {
+                degree: 'Master of Science in Information Technology',
+                institution: 'Dr. Babasaheb Ambedkar Open University (BAOU) - Ahmedabad',
+                period: '2026 – Present',
+                status: 'PURSUING',
+                mode: 'External Mode',
+                duration: 'Duration: 2 Years'
+            },
+            {
+                degree: 'Bachelor of Science in Information Technology',
+                institution: 'Noble University, Junagadh',
+                period: '2023 – 2026',
+                status: 'COMPLETED',
+                mode: 'Regular Mode',
+                duration: 'CGPA: 6.35'
+            }
+        ],
+        skills: [
+            { name: 'Django', level: '85%', category: 'Web Framework' },
+            { name: 'SQL', level: '80%', category: 'Databases' },
+            { name: 'Git', level: '85%', category: 'Version Control' },
+            { name: 'OpenCV', level: '75%', category: 'Computer Vision' },
+            { name: 'JavaScript', level: '75%', category: 'Frontend Logic' },
+            { name: 'HTML/CSS', level: '85%', category: 'Web Markup' },
+            { name: 'Pandas', level: '70%', category: 'Data Analysis' },
+            { name: 'SQLite3', level: '72%', category: 'Database' },
+            { name: 'Automation', level: '80%', category: 'Scripting' }
+        ],
+        certificates: [],
+        projects: []
     };
+
+    let cachedPortfolioData = null;
+
+    window.addEventListener('portfolioContentUpdated', (e) => {
+        if (e && e.detail) cachedPortfolioData = e.detail;
+    });
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function safeHref(url, fallback = '#') {
+        if (!url || typeof url !== 'string') return fallback;
+        const trimmed = url.trim();
+        if (
+            trimmed.startsWith('https://') ||
+            trimmed.startsWith('http://') ||
+            trimmed.startsWith('mailto:') ||
+            trimmed.startsWith('tel:') ||
+            trimmed.startsWith('#') ||
+            /^[a-zA-Z0-9._/\- ]+$/.test(trimmed)
+        ) {
+            return trimmed;
+        }
+        return fallback;
+    }
+
+    async function getLivePortfolioData() {
+        if (window.__PORTFOLIO_CONTENT__) {
+            cachedPortfolioData = window.__PORTFOLIO_CONTENT__;
+            return cachedPortfolioData;
+        }
+        if (cachedPortfolioData) return cachedPortfolioData;
+
+        try {
+            const localSynced = localStorage.getItem('milan_portfolio_synced_content');
+            if (localSynced) {
+                const parsed = JSON.parse(localSynced);
+                if (parsed && parsed.content) {
+                    cachedPortfolioData = parsed.content;
+                    return cachedPortfolioData;
+                }
+            }
+        } catch (e) {}
+
+        try {
+            const res = await fetch('/api/portfolio-content', { cache: 'no-store' });
+            if (res.ok) {
+                cachedPortfolioData = await res.json();
+                return cachedPortfolioData;
+            }
+        } catch (e) {}
+
+        try {
+            const res = await fetch('portfolio-content.json', { cache: 'no-store' });
+            if (res.ok) {
+                cachedPortfolioData = await res.json();
+                return cachedPortfolioData;
+            }
+        } catch (e) {}
+
+        return DEFAULT_PORTFOLIO_SNAPSHOT;
+    }
+
+    function buildAboutMilanPayload(rawData) {
+        const data = rawData || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, data.profile || {});
+        const s = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.stats, data.stats || {});
+        const r = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.recruiter, data.recruiter || {});
+        const experiences = Array.isArray(data.experiences) && data.experiences.length ? data.experiences : DEFAULT_PORTFOLIO_SNAPSHOT.experiences;
+        const education = Array.isArray(data.education) && data.education.length ? data.education : DEFAULT_PORTFOLIO_SNAPSHOT.education;
+        const skills = Array.isArray(data.skills) && data.skills.length ? data.skills : DEFAULT_PORTFOLIO_SNAPSHOT.skills;
+        const projects = Array.isArray(data.projects) ? data.projects : [];
+        const certificates = Array.isArray(data.certificates) ? data.certificates : [];
+
+        const digits = (p.phone || '+91 9327599254').replace(/\D/g, '');
+        const whatsappUrl = digits ? `https://wa.me/${digits}` : '';
+        const githubHandle = p.github ? p.github.replace(/\/+$/, '').split('/').pop() : 'Milan07xt';
+        const linkedinHandle = p.linkedin ? p.linkedin.replace(/\/+$/, '').split('/').pop() : 'milan-rathod07';
+        const instaHandle = p.instagram ? '@' + (p.instagram.replace(/\/+$/, '').split('/').pop() || 'milan._.07xt') : '@milan._.07xt';
+
+        const expHtml = experiences.map(exp => `
+            <div class="ai-about-item">
+                <div class="ai-about-item-top">
+                    <strong>${escapeHtml(exp.role)}</strong>
+                    <span class="ai-about-badge">${escapeHtml(exp.period || '')}</span>
+                </div>
+                <div class="ai-about-item-sub">${escapeHtml(exp.company || '')}${exp.type ? ` · ${escapeHtml(exp.type)}` : ''}</div>
+                ${exp.description ? `<p class="ai-about-item-desc">${escapeHtml(exp.description)}</p>` : ''}
+                ${Array.isArray(exp.technologies) && exp.technologies.length ? `
+                    <div class="ai-about-mini-tags">
+                        ${exp.technologies.map(t => `<span>${escapeHtml(t)}</span>`).join('')}
+                    </div>
+                ` : ''}
+            </div>
+        `).join('');
+
+        const eduHtml = education.map(edu => `
+            <div class="ai-about-item">
+                <div class="ai-about-item-top">
+                    <strong>${escapeHtml(edu.degree)}</strong>
+                    ${edu.status ? `<span class="ai-about-badge ${String(edu.status).toUpperCase() === 'PURSUING' ? 'pursuing' : 'completed'}">${escapeHtml(edu.status)}</span>` : ''}
+                </div>
+                <div class="ai-about-item-sub">${escapeHtml(edu.institution || '')}</div>
+                <div class="ai-about-item-meta">${[edu.period, edu.mode, edu.duration].filter(Boolean).map(escapeHtml).join(' · ')}</div>
+            </div>
+        `).join('');
+
+        const skillsHtml = skills.map(sk => `
+            <span class="ai-about-chip">${escapeHtml(sk.name)}${sk.level ? ` <em>${escapeHtml(sk.level)}</em>` : ''}</span>
+        `).join('');
+
+        const projHtml = projects.length ? `
+            <div class="ai-about-section">
+                <h6><i class="fa-solid fa-laptop-code"></i> Key Projects (${projects.length})</h6>
+                <div class="ai-about-projects">
+                    ${projects.map(pr => `
+                        <div class="ai-about-proj-row">
+                            <div class="ai-about-proj-info">
+                                <strong>${escapeHtml(pr.title)}</strong>
+                                <span>${escapeHtml(pr.description || '')}</span>
+                            </div>
+                            <div class="ai-about-proj-links">
+                                ${pr.liveUrl ? `<a href="${safeHref(pr.liveUrl)}" target="_blank" rel="noopener noreferrer" title="Live Demo"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>` : ''}
+                                ${pr.codeUrl ? `<a href="${safeHref(pr.codeUrl)}" target="_blank" rel="noopener noreferrer" title="Source Code"><i class="fa-brands fa-github"></i></a>` : ''}
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        const certHtml = certificates.length ? `
+            <div class="ai-about-section">
+                <h6><i class="fa-solid fa-award"></i> Certifications (${certificates.length})</h6>
+                <div class="ai-about-chips">
+                    ${certificates.map(c => `<span class="ai-about-chip cert">${escapeHtml(c.title)}</span>`).join('')}
+                </div>
+            </div>
+        ` : '';
+
+        const html = `
+            <div class="ai-about-card">
+                <div class="ai-about-hero">
+                    <img class="ai-about-avatar" src="${safeHref(p.profileImage, 'images/Profile.jpeg')}" alt="${escapeHtml(p.name)}" onerror="this.style.display='none'">
+                    <div class="ai-about-identity">
+                        <div class="ai-about-name-row">
+                            <h4>${escapeHtml(p.name)}</h4>
+                            <span class="ai-about-status"><span class="status-dot"></span> Open to Work</span>
+                        </div>
+                        <div class="ai-about-role">${escapeHtml(p.role)}</div>
+                        <div class="ai-about-loc"><i class="fa-solid fa-location-dot"></i> ${escapeHtml(p.location)}</div>
+                    </div>
+                </div>
+
+                <div class="ai-about-bio-box">
+                    ${p.headline ? `<div class="ai-about-headline">${escapeHtml(p.headline)}</div>` : ''}
+                    ${p.aboutBio ? `<p>${escapeHtml(p.aboutBio)}</p>` : ''}
+                    ${p.bio ? `<p>${escapeHtml(p.bio)}</p>` : ''}
+                    ${r.summary && r.summary !== p.bio ? `<p class="ai-about-summary-note"><i class="fa-solid fa-bullseye"></i> ${escapeHtml(r.summary)}</p>` : ''}
+                </div>
+
+                <div class="ai-about-stats">
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.projects || `${projects.length || 6}+`)}</strong><span>Projects</span></div>
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.certificates || `${certificates.length || 9}+`)}</strong><span>Certificates</span></div>
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.technologies || '10+')}</strong><span>Technologies</span></div>
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.cgpa || '6.35')}</strong><span>CGPA</span></div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-briefcase"></i> Experience (${experiences.length})</h6>
+                    <div class="ai-about-list">${expHtml}</div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-graduation-cap"></i> Education (${education.length})</h6>
+                    <div class="ai-about-list">${eduHtml}</div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-code"></i> Core Skills & Focus</h6>
+                    <div class="ai-about-chips">${skillsHtml}</div>
+                </div>
+
+                ${projHtml}
+                ${certHtml}
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-address-card"></i> Contact & Links</h6>
+                    <div class="ai-about-links">
+                        ${p.resumeUrl ? `<a class="ai-about-link primary" href="${safeHref(p.resumeUrl)}" download><i class="fa-solid fa-file-pdf"></i> Resume</a>` : ''}
+                        ${p.email ? `<a class="ai-about-link" href="mailto:${escapeHtml(p.email)}"><i class="fa-solid fa-envelope"></i> ${escapeHtml(p.email)}</a>` : ''}
+                        ${whatsappUrl ? `<a class="ai-about-link" href="${whatsappUrl}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> ${escapeHtml(p.phone)}</a>` : ''}
+                        ${p.github ? `<a class="ai-about-link" href="${safeHref(p.github)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> @${escapeHtml(githubHandle)}</a>` : ''}
+                        ${p.linkedin ? `<a class="ai-about-link" href="${safeHref(p.linkedin)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i> ${escapeHtml(linkedinHandle)}</a>` : ''}
+                        ${p.instagram ? `<a class="ai-about-link" href="${safeHref(p.instagram)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> ${escapeHtml(instaHandle)}</a>` : ''}
+                        <a class="ai-about-link" href="#about"><i class="fa-solid fa-arrow-down"></i> Go to About Section</a>
+                    </div>
+                </div>
+            </div>
+        `;
+
+        const copyText = [
+            `${p.name} — ${p.role} (${p.location})`,
+            p.headline,
+            p.aboutBio,
+            p.bio,
+            `Stats: ${s.projects} Projects | ${s.certificates} Certificates | ${s.technologies} Technologies | ${s.cgpa} CGPA`,
+            `Experience:\n` + experiences.map(e => `- ${e.role} at ${e.company} (${e.period}): ${e.description}`).join('\n'),
+            `Education:\n` + education.map(e => `- ${e.degree} — ${e.institution} (${e.period}, ${e.duration || e.status})`).join('\n'),
+            `Skills: ` + skills.map(sk => `${sk.name} (${sk.level})`).join(', '),
+            `Contact: ${p.email} | ${p.phone} | GitHub: ${p.github} | LinkedIn: ${p.linkedin}`
+        ].filter(Boolean).join('\n\n');
+
+        return { html, copyText };
+    }
+
+    function isAboutMilanQuery(text) {
+        const q = (text || '').trim().toLowerCase();
+        return (
+            q === 'about milan' ||
+            q === 'about' ||
+            q === 'about me' ||
+            q === 'who is milan' ||
+            q === 'who is milan rathod' ||
+            q === 'tell me about milan' ||
+            q === 'all about details' ||
+            q === 'milan details' ||
+            q === 'milan about'
+        );
+    }
+
+    function getDynamicResponse(message, data) {
+        const d = data || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, d.profile || {});
+        const skills = Array.isArray(d.skills) && d.skills.length ? d.skills : DEFAULT_PORTFOLIO_SNAPSHOT.skills;
+        const projects = Array.isArray(d.projects) ? d.projects : [];
+        const certificates = Array.isArray(d.certificates) ? d.certificates : [];
+        const education = Array.isArray(d.education) && d.education.length ? d.education : DEFAULT_PORTFOLIO_SNAPSHOT.education;
+        const q = (message || '').toLowerCase();
+
+        if (q.includes('skill')) {
+            const list = skills.map(sk => `- ${sk.name} (${sk.level})`).join('\n');
+            return `### Technical Skills & Core Stack\n**Backend & Python:** Python, Django, FastAPI, REST APIs\n\n${list}\n\nExplore more in the [Skills](#skills) section.`;
+        }
+        if (q.includes('ai journey')) {
+            return `### Milan's AI Journey\nMilan combines Python backend engineering with practical AI & Computer Vision—building systems like the **Face Recognition Attendance System** (OpenCV + Django REST API), **AI Portfolio Assistant**, and **Textbook RAG Assistant** (LLM & semantic search).`;
+        }
+        if (q.includes('data analytics')) {
+            return `### Data Analytics & Databases\nStrong experience with **SQL, SQLite3, MySQL, Pandas, and NumPy** for relational schema design, data cleaning, query optimization, and turning operational records into actionable insights.`;
+        }
+        if (q.includes('show projects')) {
+            const list = projects.map(pr => `- **${pr.title}**: ${pr.description}${pr.liveUrl ? ` ([Live Demo](${pr.liveUrl}))` : ''}`).join('\n');
+            return `### Featured Projects (${projects.length})\n${list || 'Explore all featured projects directly below!'}\n\nJump to the [Projects Section](#projects).`;
+        }
+        if (q.includes('project')) {
+            const list = projects.map(pr => `- **${pr.title}** (${(pr.technologies || []).join(', ')})`).join('\n');
+            return `### Projects (${projects.length})\n${list}\n\nClick [View Projects Section](#projects) to see full details and live demos.`;
+        }
+        if (q.includes('certificate')) {
+            const list = certificates.map(c => `- **${c.title}** — ${c.issuer}`).join('\n');
+            return `### Certifications & Achievements (${certificates.length || '9+'})\n${list || '9+ verified certifications from NASSCOM, Udemy, Microsoft, Tata, and Unstop.'}\n\nView all badges in [Certificates](#certificates).`;
+        }
+        if (q.includes('education')) {
+            const list = education.map(e => `- **${e.degree}** — ${e.institution} (${e.period}${e.duration ? `, ${e.duration}` : ''})`).join('\n');
+            return `### Education & Qualifications\n${list}\n\nSee full academic background in [Education](#education).`;
+        }
+        if (q.includes('resume')) {
+            return `### Official Resume\nYou can view or download Milan's latest resume directly:\n- [Download Resume PDF](${p.resumeUrl || 'resume/Milankumar_Rathod_Resume.pdf'})\n- Or jump to the [About & Resume](#about) section.`;
+        }
+        if (q.includes('career goals')) {
+            return `### Career Goals\nMilan is actively seeking opportunities as a **Python Developer, Django Backend Engineer, or AI/ML Developer** in Gujarat, India or remote teams where he can build clean, scalable software solutions.`;
+        }
+        if (q.includes('gujarat opportunities')) {
+            return `### Opportunities in Gujarat\n${p.name} is based in **${p.location}** and available for Python / Django / AI roles (on-site, hybrid, or remote). Reach out via [Contact Section](#contact) or email **${p.email}**.`;
+        }
+        if (q.includes('gujarat')) {
+            return `Based in **${p.location}** (Junagadh / Rajkot / Ahmedabad tech ecosystem) and open to on-site, hybrid, and remote Python & AI software engineering opportunities.`;
+        }
+        if (q.includes('instagram')) {
+            return `Milan's Instagram account is [@milan._.07xt](${p.instagram || 'https://www.instagram.com/milan._.07xt/'}).`;
+        }
+        if (q.includes('contact') || q.includes('email') || q.includes('phone')) {
+            return `### Connect with ${p.name}\n- **Email**: [${p.email}](mailto:${p.email})\n- **WhatsApp**: [${p.phone}](https://wa.me/${(p.phone || '').replace(/\D/g, '')})\n- **GitHub**: [Milan07xt](${p.github})\n- **LinkedIn**: [milan-rathod07](${p.linkedin})\n- **Instagram**: [@milan._.07xt](${p.instagram})`;
+        }
+
+        return null;
+    }
 
     // Send Message
     const sendMessage = async (message) => {
@@ -196,6 +558,17 @@ function initAIAgent() {
 
         // Show typing indicator
         const typingId = showTypingIndicator();
+
+        // Direct rich render when user clicks or asks for "About Milan"
+        if (isAboutMilanQuery(message)) {
+            const liveData = await getLivePortfolioData();
+            const aboutPayload = buildAboutMilanPayload(liveData);
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                appendMessage(aboutPayload.copyText, 'ai', aboutPayload.html);
+            }, 260);
+            return;
+        }
 
         try {
             const response = await fetch(API_URL, {
@@ -209,26 +582,23 @@ function initAIAgent() {
             }
 
             const data = await response.json();
+            if (!data || !data.answer || data.answer.trim().startsWith('⚠️')) {
+                throw new Error("AI Fallback Triggered");
+            }
+
             removeTypingIndicator(typingId);
             appendMessage(data.answer, 'ai');
             
         } catch (error) {
-            console.warn('API Error, using local fallback:', error);
-            removeTypingIndicator(typingId);
-
-            // Determine best local response
-            let fallbackText = "I'm currently running in offline mode. Please [contact Milan](#contact) directly for more information!";
-            for (const key in localResponses) {
-                if (message.toLowerCase().includes(key.toLowerCase())) {
-                    fallbackText = localResponses[key];
-                    break;
-                }
-            }
+            console.warn('API Error, using live portfolio fallback:', error);
+            const liveData = await getLivePortfolioData();
+            const dynamicAnswer = getDynamicResponse(message, liveData);
+            const fallbackText = dynamicAnswer || "I'm currently running in quick portfolio mode. Click **About Milan**, **Projects**, **Skills**, or [Contact Milan](#contact) directly for full details!";
             
-            // Add a slight delay for realism
             setTimeout(() => {
+                removeTypingIndicator(typingId);
                 appendMessage(fallbackText, 'ai');
-            }, 600);
+            }, 350);
         }
     };
 
@@ -278,7 +648,7 @@ function initAIAgent() {
         toast.classList.add('show');
         setTimeout(() => toast.classList.remove('show'), 2500);
     }
-    function appendMessage(text, sender) {
+    function appendMessage(text, sender, customHtml = null) {
         const msgWrapper = document.createElement('div');
         msgWrapper.className = `message-wrapper ${sender}`;
         
@@ -292,22 +662,47 @@ function initAIAgent() {
             msgWrapper.appendChild(iconWrap);
         }
 
-        // Advanced markdown parsing for structured responses
-        let formattedText = text
-            // Parse custom skill groups e.g. "Python Development:" or "### Python Development"
-            .replace(/#{1,3}\s+(.*)/g, '<h5>$1</h5>') 
-            // Parse bold
-            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-            // Parse links
-            .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank">$1</a>')
-            // Parse list items with chips format (if AI outputs bullet lists for skills)
-            .replace(/-\s+([^\n]+)/g, '<span class="skill-chip-inline">$1</span>');
-        
-        // Clean up breaks
-        formattedText = formattedText.replace(/\n\n/g, '<div class="msg-break"></div>');
-        formattedText = formattedText.replace(/\n/g, '');
+        if (customHtml) {
+            msgDiv.classList.add('rich-card-msg');
+            msgDiv.innerHTML = customHtml;
+        } else {
+            // Advanced markdown parsing for structured responses
+            let formattedText = escapeHtml(text)
+                // Parse custom skill groups e.g. "Python Development:" or "### Python Development"
+                .replace(/#{1,3}\s+(.*)/g, '<h5>$1</h5>')
+                // Parse bold
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                // Parse links (keep internal #section links on same page)
+                .replace(/\[(.*?)\]\((.*?)\)/g, (_, label, href) => {
+                    const cleanHref = safeHref(href, '#');
+                    const isExternal = cleanHref.startsWith('http://') || cleanHref.startsWith('https://');
+                    return `<a href="${cleanHref}"${isExternal ? ' target="_blank" rel="noopener noreferrer"' : ''}>${label}</a>`;
+                })
+                // Parse list items with chips format
+                .replace(/^-\s+([^\n]+)/gm, '<span class="skill-chip-inline">$1</span>');
+            
+            // Clean up breaks
+            formattedText = formattedText.replace(/\n\n/g, '<div class="msg-break"></div>');
+            formattedText = formattedText.replace(/\n/g, '<br>');
+            formattedText = formattedText.replace(/(<\/h5>|<div class="msg-break"><\/div>|<\/span>)\s*<br>/g, '$1');
 
-        msgDiv.innerHTML = formattedText;
+            msgDiv.innerHTML = formattedText;
+        }
+
+        // Smooth scroll for internal #section links inside chat messages
+        msgDiv.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => {
+                const targetId = anchor.getAttribute('href');
+                if (targetId && targetId.length > 1) {
+                    const targetEl = document.querySelector(targetId);
+                    if (targetEl) {
+                        e.preventDefault();
+                        chatWindow.classList.remove('open');
+                        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
         
         if (sender === 'ai') {
             // Add action icons at bottom of AI response
@@ -365,7 +760,11 @@ function initAIAgent() {
 
         msgWrapper.appendChild(msgDiv);
         chatBody.appendChild(msgWrapper);
-        chatBody.scrollTop = chatBody.scrollHeight;
+        if (customHtml) {
+            msgWrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
     }
 
     function showTypingIndicator() {
