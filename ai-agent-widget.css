@@ -1274,6 +1274,121 @@
     box-shadow: 0 4px 12px rgba(16, 185, 129, 0.14);
 }
 
+/* =========================================
+   RICH PROJECTS DETAILS CARD
+   ========================================= */
+.ai-proj-hero-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.16), rgba(139, 92, 246, 0.16));
+    border: 1px solid rgba(99, 102, 241, 0.28);
+    color: var(--ai-primary);
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.14);
+}
+
+.ai-proj-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ai-proj-detail-card {
+    background: white;
+    border: 1px solid rgba(15, 23, 42, 0.07);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.ai-proj-detail-card:hover {
+    border-color: rgba(99, 102, 241, 0.28);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.08);
+}
+
+.ai-proj-detail-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.ai-proj-thumb {
+    width: 56px;
+    height: 44px;
+    border-radius: 9px;
+    object-fit: cover;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+}
+
+.ai-proj-thumb-icon {
+    width: 56px;
+    height: 44px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #6366f1, #3b82f6);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.ai-proj-detail-meta {
+    flex: 1;
+    min-width: 0;
+}
+
+.ai-proj-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 2px;
+}
+
+.ai-proj-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.ai-proj-btn.live {
+    background: rgba(99, 102, 241, 0.1);
+    color: var(--ai-primary);
+    border: 1px solid rgba(99, 102, 241, 0.22);
+}
+
+.ai-proj-btn.live:hover {
+    background: var(--ai-primary);
+    color: white;
+}
+
+.ai-proj-btn.code {
+    background: #f1f5f9;
+    color: var(--ai-text-main);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.ai-proj-btn.code:hover {
+    background: #1e293b;
+    color: white;
+}
+
 @keyframes aiSkillGrow {
     from { width: 0; }
 }

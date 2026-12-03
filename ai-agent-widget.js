@@ -254,7 +254,68 @@ function initAIAgent() {
             { name: 'Automation', level: '80%', category: 'Scripting' }
         ],
         certificates: [],
-        projects: []
+        projects: [
+            {
+                id: 'ai',
+                title: 'AI Portfolio Assistant',
+                description: 'A professional AI assistant built with FastAPI and OpenAI that understands portfolio context and answers visitor questions dynamically.',
+                technologies: ['Python', 'FastAPI', 'OpenAI', 'JS'],
+                image: '',
+                icon: 'fa-robot',
+                liveUrl: '',
+                codeUrl: ''
+            },
+            {
+                id: 'face-attendance',
+                title: 'Face Recognition Attendance System',
+                description: 'Real-time face recognition attendance tracking system with Django REST API backend and automated log recording.',
+                technologies: ['Python', 'Django', 'OpenCV', 'REST API'],
+                image: 'images/face-attendance.png',
+                icon: '',
+                liveUrl: 'https://face-detection-attendance-woad.vercel.app/home/',
+                codeUrl: 'https://github.com/Milan07xt/SEM-06'
+            },
+            {
+                id: 'gym',
+                title: 'Gym Management System',
+                description: 'Comprehensive Django-based system for managing gym memberships, subscription plans, and payment tracking with an admin dashboard.',
+                technologies: ['Python', 'Django', 'SQLite3'],
+                image: 'images/gym.jpeg',
+                icon: '',
+                liveUrl: 'https://django-gym-management-system-websit-one.vercel.app/',
+                codeUrl: 'https://github.com/Milan07xt/Django-Gym-Management-System-Website'
+            },
+            {
+                id: 'hotel',
+                title: 'Hotel Management Website',
+                description: 'Responsive hotel booking website with modern UI design, interactive booking flow, and optimized mobile experience.',
+                technologies: ['HTML5', 'CSS3', 'JavaScript'],
+                image: 'images/hotel.jpeg',
+                icon: '',
+                liveUrl: 'https://hotel-website-project-kappa.vercel.app/index.html',
+                codeUrl: 'https://github.com/Milan07xt/Hotel-Website-Project'
+            },
+            {
+                id: 'salon',
+                title: 'VIP Beauty Salon Rajkot',
+                description: 'A polished salon website for VIP Beauty Salon, presenting services, pricing, salon information, and customer inquiries through a responsive experience.',
+                technologies: ['HTML5', 'CSS3', 'JavaScript', 'Frontend'],
+                image: 'images/vip-beauty-salon-new.png',
+                icon: '',
+                liveUrl: 'https://vip-beauty-salon-rajkot.vercel.app/',
+                codeUrl: 'https://github.com/Milan07xt/VIP_Beauty_Salon_Rajkot'
+            },
+            {
+                id: 'textbook-rag',
+                title: 'Textbook RAG Assistant',
+                description: 'Retrieval-Augmented Generation assistant built with Python for semantic textbook queries and intelligent Q&A responses.',
+                technologies: ['Python', 'RAG', 'LLM', 'NLP'],
+                image: '',
+                icon: 'fa-brain',
+                liveUrl: '',
+                codeUrl: ''
+            }
+        ]
     };
 
     let cachedPortfolioData = null;
@@ -841,6 +902,105 @@ function initAIAgent() {
         );
     }
 
+    function buildProjectsPayload(rawData) {
+        const data = rawData || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, data.profile || {});
+        const s = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.stats, data.stats || {});
+        const projects = Array.isArray(data.projects) && data.projects.length ? data.projects : DEFAULT_PORTFOLIO_SNAPSHOT.projects;
+
+        const projectCardsHtml = projects.map((pr, idx) => {
+            const thumbHtml = pr.image
+                ? `<img class="ai-proj-thumb" src="${safeHref(pr.image)}" alt="${escapeHtml(pr.title)}" onerror="this.style.display='none'">`
+                : `<div class="ai-proj-thumb-icon"><i class="fa-solid ${escapeHtml(pr.icon || 'fa-laptop-code')}"></i></div>`;
+
+            const techChips = Array.isArray(pr.technologies) && pr.technologies.length
+                ? `<div class="ai-about-mini-tags">${pr.technologies.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>`
+                : '';
+
+            const linksHtml = (pr.liveUrl || pr.codeUrl) ? `
+                <div class="ai-proj-actions">
+                    ${pr.liveUrl ? `<a class="ai-proj-btn live" href="${safeHref(pr.liveUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Demo</a>` : ''}
+                    ${pr.codeUrl ? `<a class="ai-proj-btn code" href="${safeHref(pr.codeUrl)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub Code</a>` : ''}
+                </div>
+            ` : '';
+
+            return `
+                <div class="ai-proj-detail-card">
+                    <div class="ai-proj-detail-head">
+                        ${thumbHtml}
+                        <div class="ai-proj-detail-meta">
+                            <div class="ai-about-item-top">
+                                <strong>${escapeHtml(pr.title)}</strong>
+                                <span class="ai-about-badge">#${idx + 1}</span>
+                            </div>
+                            ${pr.description ? `<p class="ai-about-item-desc">${escapeHtml(pr.description)}</p>` : ''}
+                        </div>
+                    </div>
+                    ${techChips}
+                    ${linksHtml}
+                </div>
+            `;
+        }).join('');
+
+        const html = `
+            <div class="ai-about-card ai-projects-card">
+                <div class="ai-about-hero">
+                    <div class="ai-proj-hero-badge">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <div class="ai-about-identity">
+                        <div class="ai-about-name-row">
+                            <h4>${escapeHtml(p.name)}'s Projects</h4>
+                            <span class="ai-about-status"><span class="status-dot"></span> ${escapeHtml(s.projects || `${projects.length}+`)} Projects Built</span>
+                        </div>
+                        <div class="ai-about-role">Python · Django · FastAPI · OpenCV · Full-Stack Web Applications</div>
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-folder-open"></i> All Featured Projects (${projects.length})</h6>
+                    <div class="ai-proj-details-list">
+                        ${projectCardsHtml}
+                    </div>
+                </div>
+
+                <div class="ai-about-links">
+                    <a class="ai-about-link primary" href="#projects"><i class="fa-solid fa-grid-2"></i> Open Projects Section</a>
+                    ${p.github ? `<a class="ai-about-link" href="${safeHref(p.github)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> All GitHub Repos</a>` : ''}
+                    <a class="ai-about-link" href="#contact"><i class="fa-solid fa-paper-plane"></i> Discuss a Project</a>
+                </div>
+            </div>
+        `;
+
+        const copyText = [
+            `${p.name}'s Featured Projects (${projects.length})`,
+            projects.map((pr, idx) => {
+                const tech = Array.isArray(pr.technologies) && pr.technologies.length ? ` [${pr.technologies.join(', ')}]` : '';
+                const links = [pr.liveUrl ? `Live: ${pr.liveUrl}` : '', pr.codeUrl ? `Code: ${pr.codeUrl}` : ''].filter(Boolean).join(' | ');
+                return `${idx + 1}. ${pr.title}${tech}\n   ${pr.description || ''}${links ? `\n   ${links}` : ''}`;
+            }).join('\n\n')
+        ].filter(Boolean).join('\n\n');
+
+        return { html, copyText };
+    }
+
+    function isProjectsQuery(text) {
+        const q = (text || '').trim().toLowerCase();
+        return (
+            q === 'projects' ||
+            q === 'project' ||
+            q === 'show projects' ||
+            q === 'my projects' ||
+            q === 'all projects' ||
+            q === 'projects details' ||
+            q === 'all projects details' ||
+            q === 'project details' ||
+            q === 'featured projects' ||
+            q === 'list projects' ||
+            q === 'portfolio projects'
+        );
+    }
+
     function getDynamicResponse(message, data) {
         const d = data || DEFAULT_PORTFOLIO_SNAPSHOT;
         const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, d.profile || {});
@@ -938,6 +1098,17 @@ function initAIAgent() {
             setTimeout(() => {
                 removeTypingIndicator(typingId);
                 appendMessage(analyticsPayload.copyText, 'ai', analyticsPayload.html);
+            }, 260);
+            return;
+        }
+
+        // Direct rich render when user clicks or asks for "Projects" / "Show Projects"
+        if (isProjectsQuery(message)) {
+            const liveData = await getLivePortfolioData();
+            const projectsPayload = buildProjectsPayload(liveData);
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                appendMessage(projectsPayload.copyText, 'ai', projectsPayload.html);
             }, 260);
             return;
         }
