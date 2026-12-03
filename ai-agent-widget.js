@@ -253,7 +253,89 @@ function initAIAgent() {
             { name: 'SQLite3', level: '72%', category: 'Database' },
             { name: 'Automation', level: '80%', category: 'Scripting' }
         ],
-        certificates: [],
+        certificates: [
+            {
+                id: 'cert-quizoff',
+                title: "QuizOff 2026: India's Biggest AI Quiz",
+                issuer: 'Unstop · CampusCrew',
+                category: 'unstop',
+                image: 'images/certificates/quizoff-2026.png',
+                verifyUrl: 'images/certificates/quizoff-2026.png',
+                tags: ['AI Quiz', 'CampusCrew']
+            },
+            {
+                id: 'cert-chatgpt',
+                title: 'AI For Brand Storytelling Using ChatGPT',
+                issuer: 'Udemy',
+                category: 'udemy',
+                image: 'images/certificates/udemy-chatgpt.jpg',
+                verifyUrl: 'images/certificates/udemy-chatgpt.jpg',
+                tags: ['AI', 'ChatGPT', 'Marketing']
+            },
+            {
+                id: 'cert-copilot',
+                title: 'Microsoft Copilot – AI Tools',
+                issuer: 'Microsoft · Forage',
+                category: 'forage',
+                image: 'images/certificates/copilot.jpg',
+                verifyUrl: 'images/certificates/copilot.jpg',
+                tags: ['Microsoft', 'AI Copilot']
+            },
+            {
+                id: 'cert-tata',
+                title: 'Cyber Security Analyst – Tata',
+                issuer: 'Tata · Forage',
+                category: 'forage',
+                image: 'images/certificates/tata-cybersecurity.jpg',
+                verifyUrl: 'images/certificates/tata-cybersecurity.jpg',
+                tags: ['Cybersecurity', 'Tata']
+            },
+            {
+                id: 'cert-windows',
+                title: 'Windows Command Mastery',
+                issuer: 'Skill India · NASSCOM',
+                category: 'nasscom',
+                image: 'images/certificates/Windows Command Mastery.jpg',
+                verifyUrl: 'images/certificates/Windows Command Mastery.jpg',
+                tags: ['Windows', 'CLI', 'NASSCOM']
+            },
+            {
+                id: 'cert-infosec',
+                title: 'Information Security Analyst',
+                issuer: 'Skill India · NASSCOM',
+                category: 'nasscom',
+                image: 'images/certificates/Information Security Analyst.jpg',
+                verifyUrl: 'images/certificates/Information Security Analyst.jpg',
+                tags: ['Cyber Security', 'NASSCOM']
+            },
+            {
+                id: 'cert-network',
+                title: 'Network Security Engineer',
+                issuer: 'Skill India · NASSCOM',
+                category: 'nasscom',
+                image: 'images/certificates/Network Security Engineer.jpg',
+                verifyUrl: 'images/certificates/Network Security Engineer.jpg',
+                tags: ['Networking', 'Cybersecurity']
+            },
+            {
+                id: 'cert-iot',
+                title: 'IoT Security Analyst',
+                issuer: 'Skill India · NASSCOM',
+                category: 'nasscom',
+                image: 'images/certificates/IoT Security Analyst.jpg',
+                verifyUrl: 'images/certificates/IoT Security Analyst.jpg',
+                tags: ['IoT', 'Security', 'NASSCOM']
+            },
+            {
+                id: 'cert-aidevops',
+                title: 'AI DevOps Analyst',
+                issuer: 'Skill India · NASSCOM',
+                category: 'nasscom',
+                image: 'images/certificates/AI Devops Analyst.jpg',
+                verifyUrl: 'images/certificates/AI Devops Analyst.jpg',
+                tags: ['AI', 'DevOps', 'NASSCOM']
+            }
+        ],
         projects: [
             {
                 id: 'ai',
@@ -1001,6 +1083,105 @@ function initAIAgent() {
         );
     }
 
+    function buildCertificatesPayload(rawData) {
+        const data = rawData || DEFAULT_PORTFOLIO_SNAPSHOT;
+        const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, data.profile || {});
+        const s = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.stats, data.stats || {});
+        const certificates = Array.isArray(data.certificates) && data.certificates.length ? data.certificates : DEFAULT_PORTFOLIO_SNAPSHOT.certificates;
+
+        const certCardsHtml = certificates.map((c, idx) => {
+            const thumbHtml = c.image
+                ? `<img class="ai-cert-thumb" src="${safeHref(c.image)}" alt="${escapeHtml(c.title)}" onerror="this.style.display='none'">`
+                : `<div class="ai-cert-thumb-icon"><i class="fa-solid fa-award"></i></div>`;
+
+            const tagsHtml = Array.isArray(c.tags) && c.tags.length
+                ? `<div class="ai-about-mini-tags">${c.tags.map(t => `<span>${escapeHtml(t)}</span>`).join('')}</div>`
+                : '';
+
+            const verifyLink = c.verifyUrl || c.image;
+            const actionsHtml = verifyLink ? `
+                <div class="ai-proj-actions">
+                    <a class="ai-cert-verify-btn" href="${safeHref(verifyLink)}" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-certificate"></i> View Certificate
+                    </a>
+                </div>
+            ` : '';
+
+            return `
+                <div class="ai-cert-detail-card">
+                    <div class="ai-proj-detail-head">
+                        ${thumbHtml}
+                        <div class="ai-proj-detail-meta">
+                            <div class="ai-about-item-top">
+                                <strong>${escapeHtml(c.title)}</strong>
+                                <span class="ai-cert-cat-badge">${escapeHtml((c.category || 'cert').toUpperCase())} · #${idx + 1}</span>
+                            </div>
+                            <div class="ai-about-item-sub">${escapeHtml(c.issuer || 'Verified Certification')}</div>
+                        </div>
+                    </div>
+                    ${tagsHtml}
+                    ${actionsHtml}
+                </div>
+            `;
+        }).join('');
+
+        const html = `
+            <div class="ai-about-card ai-certs-card">
+                <div class="ai-about-hero">
+                    <div class="ai-cert-hero-badge">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="ai-about-identity">
+                        <div class="ai-about-name-row">
+                            <h4>${escapeHtml(p.name)}'s Certifications</h4>
+                            <span class="ai-about-status"><span class="status-dot"></span> ${escapeHtml(s.certificates || `${certificates.length}+`)} Verified</span>
+                        </div>
+                        <div class="ai-about-role">Skill India · NASSCOM · Microsoft · Tata · Udemy · Unstop</div>
+                    </div>
+                </div>
+
+                <div class="ai-about-section">
+                    <h6><i class="fa-solid fa-award"></i> All Certificates & Achievements (${certificates.length})</h6>
+                    <div class="ai-proj-details-list">
+                        ${certCardsHtml}
+                    </div>
+                </div>
+
+                <div class="ai-about-links">
+                    <a class="ai-about-link primary" href="#certificates"><i class="fa-solid fa-trophy"></i> Open Certificates Gallery</a>
+                    <a class="ai-about-link" href="#about"><i class="fa-solid fa-user"></i> About Milan</a>
+                    ${p.resumeUrl ? `<a class="ai-about-link" href="${safeHref(p.resumeUrl)}" download><i class="fa-solid fa-file-pdf"></i> Resume</a>` : ''}
+                </div>
+            </div>
+        `;
+
+        const copyText = [
+            `${p.name}'s Certifications & Achievements (${certificates.length})`,
+            certificates.map((c, idx) => {
+                const tags = Array.isArray(c.tags) && c.tags.length ? ` [${c.tags.join(', ')}]` : '';
+                return `${idx + 1}. ${c.title} — ${c.issuer || 'Verified'}${tags}`;
+            }).join('\n')
+        ].filter(Boolean).join('\n\n');
+
+        return { html, copyText };
+    }
+
+    function isCertificatesQuery(text) {
+        const q = (text || '').trim().toLowerCase();
+        return (
+            q === 'certificates' ||
+            q === 'certificate' ||
+            q === 'my certificates' ||
+            q === 'all certificates' ||
+            q === 'certificates details' ||
+            q === 'all certificates details' ||
+            q === 'certificate details' ||
+            q === 'certifications' ||
+            q === 'show certificates' ||
+            q === 'achievements'
+        );
+    }
+
     function getDynamicResponse(message, data) {
         const d = data || DEFAULT_PORTFOLIO_SNAPSHOT;
         const p = Object.assign({}, DEFAULT_PORTFOLIO_SNAPSHOT.profile, d.profile || {});
@@ -1109,6 +1290,17 @@ function initAIAgent() {
             setTimeout(() => {
                 removeTypingIndicator(typingId);
                 appendMessage(projectsPayload.copyText, 'ai', projectsPayload.html);
+            }, 260);
+            return;
+        }
+
+        // Direct rich render when user clicks or asks for "Certificates"
+        if (isCertificatesQuery(message)) {
+            const liveData = await getLivePortfolioData();
+            const certsPayload = buildCertificatesPayload(liveData);
+            setTimeout(() => {
+                removeTypingIndicator(typingId);
+                appendMessage(certsPayload.copyText, 'ai', certsPayload.html);
             }, 260);
             return;
         }
