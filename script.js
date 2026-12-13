@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Milan Rathod Premium Python Developer Portfolio
  * script.js Complete Animation & Interaction System
  */
@@ -547,6 +547,17 @@
  const successClose= document.getElementById('successCloseBtn');
  if (!form) return;
 
+ const isLocalHost = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname);
+ let serverEmailConfigured = false;
+ fetch('/api/contact/status', { cache: 'no-store' })
+ .then(r => (r.ok ? r.json() : null))
+ .then(info => {
+ if (info && typeof info.emailConfigured === 'boolean') {
+ serverEmailConfigured = info.emailConfigured;
+ }
+ })
+ .catch(() => {});
+
  form.addEventListener('submit', async (e) => {
  e.preventDefault();
 
@@ -629,10 +640,18 @@
  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
  const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
+ // Open Gmail compose synchronously inside click gesture when local server SMTP is unconfigured
+ let gmailTabOpened = false;
+ if (isLocalHost && !serverEmailConfigured) {
+ const popup = window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+ gmailTabOpened = Boolean(popup);
+ }
+
  let delivered = false;
  let emailDelivered = false;
 
- // 1. Direct FormSubmit Email Service (Delivers directly to rathodmilan216@gmail.com)
+ // 1. Direct FormSubmit Email Service on live domains (FormSubmit rejects localhost)
+ if (!isLocalHost) {
  try {
  const emailPromise = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
  method: 'POST',
@@ -667,11 +686,11 @@
  } catch (emailErr) {
  console.warn('FormSubmit email service notice:', emailErr);
  }
+ }
 
  // 2. Backup Delivery & Database Recording + Server SMTP/Resend
  // Try current host, local backend, and /api/contact
- const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname);
- const candidateUrls = isLocal
+ const candidateUrls = isLocalHost
  ? [
  window.location.origin + '/submit-contact',
  'http://localhost:3000/submit-contact',
@@ -745,7 +764,7 @@
  : `Your message has been saved! Gmail compose for ${targetEmail} is ready below — click "Open in Gmail" or "Mail App" to deliver straight to Milan's inbox.`;
  }
 
- if (!emailDelivered) {
+ if (!emailDelivered && !gmailTabOpened) {
  window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
  }
 
@@ -758,7 +777,9 @@
  status.className = 'form-status success';
  }
  } else {
+ if (!gmailTabOpened) {
  window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+ }
  if (modalTitle) modalTitle.textContent = `Send Directly to ${targetEmail}`;
  if (modalDesc) modalDesc.textContent = `Click "Open in Gmail" or "Mail App" below to send your message directly to ${targetEmail}'s inbox.`;
  if (successModal) {

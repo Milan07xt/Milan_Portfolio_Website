@@ -6,7 +6,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const sqlite3 = require('sqlite3').verbose();
 const { requireAdmin } = require('./lib/admin-auth');
-const { sendContactEmail } = require('./lib/contact-mailer');
+const { sendContactEmail, isEmailDeliveryConfigured } = require('./lib/contact-mailer');
 
 const app = express();
 
@@ -35,8 +35,14 @@ function startAIAgentBackend() {
 }
 
 startAIAgentBackend();
-// Serve static site files so visiting http://localhost:3000 shows your portfolio
-app.use(express.static(__dirname));
+// Serve static site files with no-store cache headers for HTML/JS/CSS so UI updates appear immediately
+app.use(express.static(__dirname, {
+  setHeaders: (res, filePath) => {
+    if (/\.(html|js|css|json)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    }
+  }
+}));
 app.use(cors());
 app.use(express.json({ limit: '6mb' }));
 
@@ -275,8 +281,14 @@ app.post('/api/admin/contacts/clear', requireAuth, (req, res) => {
   });
 });
 
-// Health check
+// Health check & contact email capability check
 app.get('/health', (req, res) => res.send('OK'));
+app.get(['/api/contact/status', '/api/contact'], (req, res) => {
+  res.json({
+    emailConfigured: isEmailDeliveryConfigured(),
+    targetEmail: (process.env.CONTACT_RECIPIENT_EMAIL || process.env.EMAIL_USER || 'rathodmilan216@gmail.com').trim()
+  });
+});
 
 // API Chat endpoint (mirroring Vercel Serverless Function)
 try {

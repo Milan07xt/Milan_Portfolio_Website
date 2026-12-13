@@ -3,7 +3,7 @@
  * Handles contact form submissions on Vercel gracefully.
  */
 
-const { sendContactEmail } = require('../lib/contact-mailer');
+const { sendContactEmail, isEmailDeliveryConfigured } = require('../lib/contact-mailer');
 
 async function handler(req, res) {
   // Enable CORS
@@ -16,6 +16,14 @@ async function handler(req, res) {
   if (req.method === 'OPTIONS') {
     res.status(200).end();
     return;
+  }
+
+  // Status check endpoint
+  if (req.method === 'GET') {
+    return res.status(200).json({
+      emailConfigured: isEmailDeliveryConfigured(),
+      targetEmail: (process.env.CONTACT_RECIPIENT_EMAIL || process.env.EMAIL_USER || 'rathodmilan216@gmail.com').trim()
+    });
   }
 
   // Only accept POST requests

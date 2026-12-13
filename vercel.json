@@ -1,7 +1,16 @@
 {
   "version": 2,
+  "headers": [
+    {
+      "source": "/(.*\\.(html|js|css|json))",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-cache, must-revalidate" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/submit-contact", "destination": "/api/contact" },
+    { "source": "/api/contact/status", "destination": "/api/contact" },
     { "source": "/api/admin/contacts/delete", "destination": "/api/admin/contacts?action=delete" },
     { "source": "/api/admin/contacts/clear", "destination": "/api/admin/contacts?action=clear" }
   ]
