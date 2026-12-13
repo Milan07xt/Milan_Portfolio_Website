@@ -3,7 +3,7 @@
  * This function proxies requests to the Gemini API with portfolio context
  */
 
-const { readContent } = require('../lib/portfolio-content');
+const { fetchStoredContent } = require('../lib/portfolio-content');
 
 const DEFAULT_GEMINI_MODEL = 'gemini-1.5-flash';
 
@@ -240,7 +240,7 @@ async function handler(req, res) {
   // Load live portfolio content (Supabase/Postgres/JSON) with fallback
   let liveData = null;
   try {
-    liveData = await readContent();
+    liveData = await fetchStoredContent();
   } catch (e) {
     liveData = null;
   }

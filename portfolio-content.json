@@ -97,6 +97,26 @@
       "mode": "Regular Mode",
       "duration": "CGPA: 6.35",
       "description": "Focused on software development, programming, data structures, database systems, and emerging technologies."
+    },
+    {
+      "id": "edu-hsc",
+      "degree": "Higher Secondary (HSC)",
+      "institution": "Commerce Stream · GSEB",
+      "period": "2023",
+      "status": "COMPLETED",
+      "mode": "Higher Secondary (12th)",
+      "duration": "Result: 78.41%",
+      "description": "Commerce with Mathematics"
+    },
+    {
+      "id": "edu-ssc",
+      "degree": "Secondary School Certificate (SSC)",
+      "institution": "Gujarat Secondary Education Board (GSEB)",
+      "period": "2021",
+      "status": "COMPLETED",
+      "mode": "Secondary School (10th)",
+      "duration": "Result: 67.49%",
+      "description": "Completed secondary education with strong academic foundation."
     }
   ],
   "skills": [

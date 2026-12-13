@@ -285,14 +285,30 @@
     container.replaceChildren();
 
     const line = document.createElement('div');
-    line.className = 'timeline-line';
+    line.className = 'timeline-line animate';
     container.appendChild(line);
+
+    const themes = [
+      { color: '#8B5CF6', badge: 'purple', icon: 'fa-solid fa-graduation-cap' },
+      { color: '#3B82F6', badge: 'blue', icon: 'fa-solid fa-graduation-cap' },
+      { color: '#F59E0B', badge: 'orange', icon: 'fa-solid fa-book-open', cssVar: 'var(--edu-orange)' },
+      { color: '#10B981', badge: 'green', icon: 'fa-solid fa-file-contract', cssVar: 'var(--edu-green)' }
+    ];
+
+    const semScores = [
+      { sem: 'Sem-1', val: '6.83', pct: 68.3 },
+      { sem: 'Sem-2', val: '5.67', pct: 56.7 },
+      { sem: 'Sem-3', val: '6.09', pct: 60.9 },
+      { sem: 'Sem-4', val: '6.36', pct: 63.6 },
+      { sem: 'Sem-5', val: '6.45', pct: 64.5 },
+      { sem: 'Sem-6', val: '6.67', pct: 66.7 }
+    ];
 
     educationList.forEach((edu, index) => {
       const item = document.createElement('div');
       item.className = 'timeline-item reveal-up revealed';
-      const themeColor = index % 2 === 0 ? '#8B5CF6' : '#3B82F6';
-      item.style.cssText = `--delay:${(index + 1) * 0.1}s; --theme-color: ${themeColor};`;
+      const theme = themes[index % themes.length];
+      item.style.cssText = `--delay:${(index + 1) * 0.1}s; --theme-color: ${theme.color};`;
 
       const node = document.createElement('div');
       node.className = 'timeline-node';
@@ -302,12 +318,71 @@
       card.className = 'edu-card glass-card';
 
       const statusClass = (edu.status || '').toLowerCase() === 'pursuing' ? 'pursuing' : 'completed';
-      const badgeColor = index % 2 === 0 ? 'purple' : 'blue';
+      const badgeColor = theme.badge;
+      const isBsc = edu.id === 'edu-bsc' || /bachelor of science|b\.?\s*sc/i.test(edu.degree || '');
+      const pctMatch = String((edu.duration || '') + ' ' + (edu.description || '')).match(/(\d+(?:\.\d+)?)\s*%/);
+
+      let rightWidgetHtml = '';
+      if (isBsc) {
+        rightWidgetHtml = `
+          <div class="edu-card-right">
+            <div class="cgpa-graph-container">
+              <h4 class="cgpa-graph-title">Semester Performance</h4>
+              <div class="cgpa-graph">
+                ${semScores.map(s => `
+                  <div class="cgpa-bar-wrap">
+                    <div class="cgpa-value">${s.val}</div>
+                    <div class="cgpa-bar">
+                      <div class="cgpa-fill" style="height: ${s.pct}%;"></div>
+                    </div>
+                    <div class="cgpa-label">${s.sem}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (pctMatch) {
+        const pctVal = pctMatch[1];
+        const isHsc = edu.id === 'edu-hsc' || /hsc|12th|higher secondary/i.test((edu.degree || '') + ' ' + (edu.mode || ''));
+        const circleColor = isHsc ? 'orange' : 'green';
+        const strokeColor = isHsc ? 'var(--edu-orange)' : 'var(--edu-green)';
+        const trendTag = isHsc
+          ? '<span class="tag orange">Great Performance! <i class="fa-solid fa-star"></i></span>'
+          : '<span class="tag green">Keep Growing! <i class="fa-solid fa-seedling"></i></span>';
+        const pathD = isHsc
+          ? 'M10,40 Q30,20 50,30 T90,50 T130,20 T170,10 T190,20'
+          : 'M10,50 Q40,30 70,40 T130,20 T160,30 T190,10';
+
+        rightWidgetHtml = `
+          <div class="edu-card-right">
+            <div class="score-display">
+              <div class="score-circle ${circleColor}">
+                <div class="score-text">
+                  <span class="num">${pctVal}<span class="pct">%</span></span>
+                  <span class="lbl">Percentage</span>
+                </div>
+              </div>
+              <div class="score-graph">
+                <div class="graph-header">Performance Trend ${trendTag}</div>
+                <svg viewBox="0 0 200 60" class="trend-line ${circleColor}">
+                  <path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="2"/>
+                  <circle cx="10" cy="${isHsc ? 40 : 50}" r="3" fill="${strokeColor}"/>
+                  <circle cx="${isHsc ? 50 : 70}" cy="${isHsc ? 30 : 40}" r="3" fill="${strokeColor}"/>
+                  <circle cx="130" cy="20" r="3" fill="${strokeColor}"/>
+                  <circle cx="${isHsc ? 170 : 160}" cy="${isHsc ? 10 : 30}" r="3" fill="${strokeColor}"/>
+                  <circle cx="190" cy="${isHsc ? 20 : 10}" r="3" fill="${strokeColor}"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+      }
 
       card.innerHTML = `
         <div class="edu-card-left">
           <div class="edu-card-badge ${badgeColor}">
-            <i class="fa-solid fa-graduation-cap"></i>
+            <i class="${theme.icon}"></i>
             <div class="badge-time"><i class="${statusClass === 'pursuing' ? 'fa-regular fa-clock' : 'fa-solid fa-circle-check'}"></i></div>
           </div>
           <div class="edu-card-year">${edu.period || ''}</div>
@@ -329,6 +404,7 @@
             </div>
           ` : ''}
         </div>
+        ${rightWidgetHtml}
       `;
 
       item.append(node, card);
@@ -744,6 +820,18 @@
       if (localSynced) {
         const parsed = JSON.parse(localSynced);
         if (parsed && parsed.content) {
+          const serverEdu = Array.isArray(loadedContent && loadedContent.education) ? loadedContent.education : [];
+          const syncedEdu = Array.isArray(parsed.content.education) ? parsed.content.education : [];
+          const recoveredKey = 'milan_edu_school_recovered_v1';
+          if (!localStorage.getItem(recoveredKey) && serverEdu.length > syncedEdu.length) {
+            const existingIds = new Set(syncedEdu.map(e => e && e.id));
+            const missingSchool = serverEdu.filter(e => e && (e.id === 'edu-hsc' || e.id === 'edu-ssc') && !existingIds.has(e.id));
+            if (missingSchool.length) {
+              parsed.content.education = syncedEdu.concat(missingSchool);
+              localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
+            }
+            localStorage.setItem(recoveredKey, '1');
+          }
           loadedContent = Object.assign({}, loadedContent || {}, parsed.content);
         }
       }
