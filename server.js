@@ -6,7 +6,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const sqlite3 = require('sqlite3').verbose();
 const { requireAdmin } = require('./lib/admin-auth');
-const { sendContactEmail, isEmailDeliveryConfigured } = require('./lib/contact-mailer');
+const { sendContactEmail } = require('./lib/contact-mailer');
 
 const app = express();
 
@@ -35,14 +35,8 @@ function startAIAgentBackend() {
 }
 
 startAIAgentBackend();
-// Serve static site files with no-store cache headers for HTML/JS/CSS so UI updates appear immediately
-app.use(express.static(__dirname, {
-  setHeaders: (res, filePath) => {
-    if (/\.(html|js|css|json)$/i.test(filePath)) {
-      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
-    }
-  }
-}));
+// Serve static site files so visiting http://localhost:3000 shows your portfolio
+app.use(express.static(__dirname));
 app.use(cors());
 app.use(express.json({ limit: '6mb' }));
 
@@ -121,7 +115,7 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
       db.run(
         `INSERT INTO contacts (name, email, number, subject, message, timestamp) VALUES (?, ?, ?, ?, ?, ?)`,
         [name, email, number || '', subject || '', message || '', timestamp],
-        function(err) {
+        function (err) {
           if (err) reject(err);
           else resolve();
         }
@@ -129,7 +123,7 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
     }).catch(dbErr => {
       console.error('Database insert failed, falling back to CSV:', dbErr.message);
       const fs = require('fs');
-      const csvLine = `"${name.replace(/"/g, '""')}","${email.replace(/"/g, '""')}","${(number||'').replace(/"/g, '""')}","${(subject||'').replace(/"/g, '""')}","${(message||'').replace(/"/g, '""')}","${timestamp}"\n`;
+      const csvLine = `"${name.replace(/"/g, '""')}","${email.replace(/"/g, '""')}","${(number || '').replace(/"/g, '""')}","${(subject || '').replace(/"/g, '""')}","${(message || '').replace(/"/g, '""')}","${timestamp}"\n`;
       fs.appendFileSync(path.join(__dirname, 'contact.csv'), csvLine);
     });
 
@@ -258,7 +252,7 @@ app.post('/api/admin/contacts/delete', requireAuth, (req, res) => {
   const { index } = req.body;
   if (index === undefined) return res.status(400).send('Index is required');
 
-  db.run('DELETE FROM contacts WHERE id = ?', [index], function(err) {
+  db.run('DELETE FROM contacts WHERE id = ?', [index], function (err) {
     if (err) {
       console.error('Failed to delete contact', err);
       return res.status(500).send('Failed to delete');
@@ -269,7 +263,7 @@ app.post('/api/admin/contacts/delete', requireAuth, (req, res) => {
 
 // Clear all contacts
 app.post('/api/admin/contacts/clear', requireAuth, (req, res) => {
-  db.run('DELETE FROM contacts', [], function(err) {
+  db.run('DELETE FROM contacts', [], function (err) {
     if (err) {
       console.error('Failed to clear contacts', err);
       return res.status(500).send('Failed to clear');
@@ -281,14 +275,8 @@ app.post('/api/admin/contacts/clear', requireAuth, (req, res) => {
   });
 });
 
-// Health check & contact email capability check
+// Health check
 app.get('/health', (req, res) => res.send('OK'));
-app.get(['/api/contact/status', '/api/contact'], (req, res) => {
-  res.json({
-    emailConfigured: isEmailDeliveryConfigured(),
-    targetEmail: (process.env.CONTACT_RECIPIENT_EMAIL || process.env.EMAIL_USER || 'rathodmilan216@gmail.com').trim()
-  });
-});
 
 // API Chat endpoint (mirroring Vercel Serverless Function)
 try {
