@@ -3,23 +3,58 @@ const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
-const { spawn } = require('child_process');
+const net = require('net');
+const { spawn, execSync } = require('child_process');
 const sqlite3 = require('sqlite3').verbose();
 const { requireAdmin } = require('./lib/admin-auth');
-const { sendContactEmail } = require('./lib/contact-mailer');
+const { sendContactEmail, isEmailDeliveryConfigured } = require('./lib/contact-mailer');
 
 const app = express();
+let aiBackendProcess = null;
 
-function startAIAgentBackend() {
+function isPortInUse(port) {
+  return new Promise((resolve) => {
+    const tester = net.createServer();
+    tester.once('error', (err) => {
+      resolve(err.code === 'EADDRINUSE');
+    });
+    tester.once('listening', () => {
+      tester.close(() => resolve(false));
+    });
+    tester.listen(port, '0.0.0.0');
+  });
+}
+
+function stopAIAgentBackend() {
+  if (!aiBackendProcess || aiBackendProcess.killed) return;
+  const pid = aiBackendProcess.pid;
+  aiBackendProcess = null;
+  if (!pid) return;
+  try {
+    if (process.platform === 'win32') {
+      execSync(`taskkill /pid ${pid} /T /F`, { stdio: 'ignore' });
+    } else {
+      process.kill(pid, 'SIGTERM');
+    }
+  } catch (e) {}
+}
+
+async function startAIAgentBackend() {
   const backendDir = path.join(__dirname, 'ai-agent', 'backend');
+  if (!fs.existsSync(backendDir)) return null;
+
+  const busy = await isPortInUse(8000);
+  if (busy) {
+    console.log('ℹ️ AI backend already running on http://localhost:8000 (skipping duplicate startup).');
+    return null;
+  }
+
   const pythonExecutable = process.platform === 'win32'
     ? path.join(backendDir, 'venv', 'Scripts', 'python.exe')
     : path.join(backendDir, 'venv', 'bin', 'python');
 
   const command = fs.existsSync(pythonExecutable) ? pythonExecutable : (process.platform === 'win32' ? 'python' : 'python3');
-  const args = fs.existsSync(pythonExecutable)
-    ? ['-m', 'uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8000']
-    : ['-m', 'uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8000'];
+  const args = ['-m', 'uvicorn', 'main:app', '--host', '0.0.0.0', '--port', '8000'];
 
   const child = spawn(command, args, {
     cwd: backendDir,
@@ -27,16 +62,37 @@ function startAIAgentBackend() {
     env: process.env
   });
 
+  aiBackendProcess = child;
+
   child.on('error', (err) => {
     console.error('Failed to start AI backend:', err.message);
+  });
+
+  child.on('exit', () => {
+    if (aiBackendProcess === child) {
+      aiBackendProcess = null;
+    }
   });
 
   return child;
 }
 
+['SIGINT', 'SIGTERM', 'exit'].forEach((signal) => {
+  process.on(signal, () => {
+    stopAIAgentBackend();
+    if (signal !== 'exit') process.exit(0);
+  });
+});
+
 startAIAgentBackend();
-// Serve static site files so visiting http://localhost:3000 shows your portfolio
-app.use(express.static(__dirname));
+// Serve static site files with no-store cache headers for HTML/JS/CSS/JSON
+app.use(express.static(__dirname, {
+  setHeaders: (res, filePath) => {
+    if (/\.(html|js|css|json)$/i.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+    }
+  }
+}));
 app.use(cors());
 app.use(express.json({ limit: '6mb' }));
 
@@ -275,8 +331,14 @@ app.post('/api/admin/contacts/clear', requireAuth, (req, res) => {
   });
 });
 
-// Health check
+// Health check & contact email capability check
 app.get('/health', (req, res) => res.send('OK'));
+app.get(['/api/contact/status', '/api/contact'], (req, res) => {
+  res.json({
+    emailConfigured: isEmailDeliveryConfigured(),
+    targetEmail: (process.env.CONTACT_RECIPIENT_EMAIL || process.env.EMAIL_USER || 'rathodmilan216@gmail.com').trim()
+  });
+});
 
 // API Chat endpoint (mirroring Vercel Serverless Function)
 try {
