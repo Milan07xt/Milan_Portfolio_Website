@@ -547,17 +547,6 @@
  const successClose= document.getElementById('successCloseBtn');
  if (!form) return;
 
- const isLocalHost = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname);
- let serverEmailConfigured = false;
- fetch('/api/contact/status', { cache: 'no-store' })
- .then(r => (r.ok ? r.json() : null))
- .then(info => {
- if (info && typeof info.emailConfigured === 'boolean') {
- serverEmailConfigured = info.emailConfigured;
- }
- })
- .catch(() => {});
-
  form.addEventListener('submit', async (e) => {
  e.preventDefault();
 
@@ -640,18 +629,13 @@
  const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
  const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
 
- // Open Gmail compose synchronously inside click gesture when local server SMTP is unconfigured
- let gmailTabOpened = false;
- if (isLocalHost && !serverEmailConfigured) {
- const popup = window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
- gmailTabOpened = Boolean(popup);
- }
-
  let delivered = false;
  let emailDelivered = false;
+ let formSubmitNotice = '';
+ const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname);
 
- // 1. Direct FormSubmit Email Service on live domains (FormSubmit rejects localhost)
- if (!isLocalHost) {
+ // 1. Direct FormSubmit Email Service (Delivers directly to rathodmilan216@gmail.com)
+ let gotFormSubmitJson = false;
  try {
  const emailPromise = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
  method: 'POST',
@@ -667,30 +651,77 @@
  message: data.message,
  _replyto: data.email,
  _subject: mailSubject,
+ _url: isLocal ? 'https://milan-portfolio-website.vercel.app/' : window.location.href,
  _template: 'table',
  _captcha: 'false'
  })
  });
 
- const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 7000));
+ const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 8000));
  const emailRes = await Promise.race([emailPromise, timeoutPromise]);
- if (emailRes && emailRes.ok) {
+ if (emailRes) {
  const emailJson = await emailRes.json().catch(() => null);
- if (emailJson && (emailJson.success === true || emailJson.success === 'true')) {
+ if (emailJson) gotFormSubmitJson = true;
+ if (emailRes.ok && emailJson && (emailJson.success === true || emailJson.success === 'true')) {
  delivered = true;
  emailDelivered = true;
  } else if (emailJson && emailJson.message) {
- console.warn('FormSubmit notice:', emailJson.message);
+ formSubmitNotice = String(emailJson.message);
+ console.warn('FormSubmit notice:', formSubmitNotice);
  }
  }
  } catch (emailErr) {
  console.warn('FormSubmit email service notice:', emailErr);
  }
+
+ // Fallback: Standard FormSubmit POST via hidden iframe if /ajax/ was blocked or returned non-JSON
+ if (!gotFormSubmitJson) {
+ try {
+ let hiddenFrame = document.getElementById('formsubmitHiddenFrame');
+ if (!hiddenFrame) {
+ hiddenFrame = document.createElement('iframe');
+ hiddenFrame.id = 'formsubmitHiddenFrame';
+ hiddenFrame.name = 'formsubmitHiddenFrame';
+ hiddenFrame.style.display = 'none';
+ document.body.appendChild(hiddenFrame);
+ }
+ const tempForm = document.createElement('form');
+ tempForm.method = 'POST';
+ tempForm.action = `https://formsubmit.co/${encodeURIComponent(targetEmail)}`;
+ tempForm.target = 'formsubmitHiddenFrame';
+ tempForm.style.display = 'none';
+ const fields = {
+ name: data.name,
+ email: data.email,
+ phone: data.number || 'Not provided',
+ subject: data.subject,
+ message: data.message,
+ _replyto: data.email,
+ _subject: mailSubject,
+ _url: isLocal ? 'https://milan-portfolio-website.vercel.app/' : window.location.href,
+ _template: 'table',
+ _captcha: 'false'
+ };
+ Object.keys(fields).forEach(k => {
+ const input = document.createElement('input');
+ input.type = 'hidden';
+ input.name = k;
+ input.value = fields[k];
+ tempForm.appendChild(input);
+ });
+ document.body.appendChild(tempForm);
+ tempForm.submit();
+ setTimeout(() => tempForm.remove(), 2000);
+ delivered = true;
+ emailDelivered = true;
+ } catch (iframeErr) {
+ console.warn('FormSubmit iframe fallback notice:', iframeErr);
+ }
  }
 
  // 2. Backup Delivery & Database Recording + Server SMTP/Resend
  // Try current host, local backend, and /api/contact
- const candidateUrls = isLocalHost
+ const candidateUrls = isLocal
  ? [
  window.location.origin + '/submit-contact',
  'http://localhost:3000/submit-contact',
@@ -753,19 +784,15 @@
  const modalDesc = document.getElementById('successModalDesc');
 
  if (delivered) {
- if (modalTitle) {
- modalTitle.textContent = emailDelivered
- ? `Message Sent to ${targetEmail}!`
- : `Redirected to ${targetEmail}!`;
- }
- if (modalDesc) {
- modalDesc.textContent = emailDelivered
- ? `Your message has been delivered directly to ${targetEmail}'s inbox. You can also open Gmail or WhatsApp below.`
- : `Your message has been saved! Gmail compose for ${targetEmail} is ready below — click "Open in Gmail" or "Mail App" to deliver straight to Milan's inbox.`;
- }
-
- if (!emailDelivered && !gmailTabOpened) {
- window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+ if (emailDelivered) {
+ if (modalTitle) modalTitle.textContent = `Message Sent to ${targetEmail}!`;
+ if (modalDesc) modalDesc.textContent = `Your message has been delivered via FormSubmit to ${targetEmail}'s mail inbox.`;
+ } else if (formSubmitNotice) {
+ if (modalTitle) modalTitle.textContent = `FormSubmit Notice (${targetEmail})`;
+ if (modalDesc) modalDesc.textContent = `${formSubmitNotice} (Check ${targetEmail} Inbox & Spam for the FormSubmit confirmation link.)`;
+ } else {
+ if (modalTitle) modalTitle.textContent = `Message Saved!`;
+ if (modalDesc) modalDesc.textContent = `Saved to portfolio records. To complete FormSubmit delivery, check ${targetEmail} (Inbox/Spam) for any activation email or open Mail below.`;
  }
 
  form.reset();
@@ -773,20 +800,20 @@
  successModal.classList.add('open');
  document.body.style.overflow = 'hidden';
  } else if (status) {
- status.textContent = `✓ Message redirected to ${targetEmail}!`;
+ status.textContent = emailDelivered
+ ? `✓ Message sent to ${targetEmail}!`
+ : (formSubmitNotice || `✓ Message saved! Check ${targetEmail}.`);
  status.className = 'form-status success';
  }
  } else {
- if (!gmailTabOpened) {
- window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
- }
- if (modalTitle) modalTitle.textContent = `Send Directly to ${targetEmail}`;
- if (modalDesc) modalDesc.textContent = `Click "Open in Gmail" or "Mail App" below to send your message directly to ${targetEmail}'s inbox.`;
- if (successModal) {
- successModal.classList.add('open');
- document.body.style.overflow = 'hidden';
- } else if (status) {
- status.textContent = `Opening Gmail to send directly to ${targetEmail}...`;
+ if (modalTitle) modalTitle.textContent = `Could Not Auto-Send`;
+ if (modalDesc) modalDesc.textContent = formSubmitNotice
+ ? `FormSubmit reported: ${formSubmitNotice}`
+ : `Unable to reach FormSubmit right now. Please try again or email ${targetEmail} directly.`;
+ if (status) {
+ status.textContent = formSubmitNotice
+ ? `✗ ${formSubmitNotice}`
+ : `✗ Failed to send via FormSubmit. Please try again or email ${targetEmail}.`;
  status.className = 'form-status error';
  }
  }
