@@ -376,6 +376,31 @@
     })();
 
     // ──────────────────────────────────────────────
+    // 11b. Education Filter (All / Pursuing / Completed)
+    // ──────────────────────────────────────────────
+    (function initEduFilter() {
+        const filterBtns = document.querySelectorAll('[data-edu-filter]');
+        if (!filterBtns.length) return;
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.eduFilter;
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                document.querySelectorAll('#education .timeline-item').forEach(item => {
+                    const status = (item.dataset.eduStatus || '').toLowerCase();
+                    if (filter === 'all' || status === filter) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    })();
+
+    // ──────────────────────────────────────────────
     // 12. Recruiter Mode Toggle
     // ──────────────────────────────────────────────
     (function initRecruiterMode() {

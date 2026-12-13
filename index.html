@@ -25,8 +25,8 @@
  <!-- Font Awesome -->
  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
- <link rel="stylesheet" href="style.css?v=20261213d">
- <link rel="stylesheet" href="ai-agent-widget.css?v=20261213d">
+ <link rel="stylesheet" href="style.css?v=20261213f">
+ <link rel="stylesheet" href="ai-agent-widget.css?v=20261213f">
 </head>
 
 <body>
@@ -933,11 +933,18 @@
  <div class="section-eyebrow reveal-up">Academic</div>
  <h2 class="section-title reveal-up">Education <span class="title-accent">&amp; Qualifications</span></h2>
 
+ <!-- Education Status Filter -->
+ <div class="edu-filters reveal-up" style="--delay:0.1s">
+ <button class="filter-pill active" data-edu-filter="all">All Education (4)</button>
+ <button class="filter-pill" data-edu-filter="pursuing">Pursuing (1)</button>
+ <button class="filter-pill" data-edu-filter="completed">Completed (3)</button>
+ </div>
+
  <div class="timeline-container">
  <div class="timeline-line"></div>
 
  <!-- 01: M.Sc. IT (Pursuing) -->
- <div class="timeline-item reveal-up" style="--delay:0.1s; --theme-color: #8B5CF6;">
+ <div class="timeline-item reveal-up" data-edu-status="pursuing" style="--delay:0.1s; --theme-color: #8B5CF6;">
  <div class="timeline-node">01</div>
  <div class="edu-card glass-card">
  <div class="edu-card-left">
@@ -950,7 +957,10 @@
  <div class="edu-label">Post Graduation</div>
  </div>
  <div class="edu-card-middle">
+ <div class="top-badge-row">
  <h3 class="edu-card-degree">Master of Science in Information Technology</h3>
+ <div class="top-status-badge purple"><i class="fa-regular fa-clock"></i> Pursuing</div>
+ </div>
  <div class="edu-card-school">
  <i class="fa-solid fa-building-columns"></i>
  <span>Dr. Babasaheb Ambedkar Open University (BAOU) - Ahmedabad <br><small>(Government
@@ -976,7 +986,7 @@
  </div>
 
  <!-- 02: B.Sc. IT (Completed) -->
- <div class="timeline-item reveal-up" style="--delay:0.2s; --theme-color: #3B82F6;">
+ <div class="timeline-item reveal-up" data-edu-status="completed" style="--delay:0.2s; --theme-color: #3B82F6;">
  <div class="timeline-node">02</div>
  <div class="edu-card glass-card">
  <div class="edu-card-left">
@@ -1065,7 +1075,7 @@
  </div>
 
  <!-- 03: HSC (Completed) -->
- <div class="timeline-item reveal-up" style="--delay:0.3s; --theme-color: #F59E0B;">
+ <div class="timeline-item reveal-up" data-edu-status="completed" style="--delay:0.3s; --theme-color: #F59E0B;">
  <div class="timeline-node">03</div>
  <div class="edu-card glass-card">
  <div class="edu-card-left">
@@ -1123,7 +1133,7 @@
  </div>
 
  <!-- 04: SSC (Completed) -->
- <div class="timeline-item reveal-up" style="--delay:0.4s; --theme-color: #10B981;">
+ <div class="timeline-item reveal-up" data-edu-status="completed" style="--delay:0.4s; --theme-color: #10B981;">
  <div class="timeline-node">04</div>
  <div class="edu-card glass-card">
  <div class="edu-card-left">
@@ -1184,15 +1194,15 @@
  <div class="summary-item">
  <div class="sum-icon purple"><i class="fa-solid fa-graduation-cap"></i></div>
  <div class="sum-text">
- <strong>2 <span>Degrees</span></strong>
- <span>1 Completed</span>
+ <strong>4 <span>Qualifications</span></strong>
+ <span>3 Completed</span>
  <span class="purple-text">1 Pursuing</span>
  </div>
  </div>
  <div class="summary-item">
  <div class="sum-icon orange"><i class="fa-solid fa-file-contract"></i></div>
  <div class="sum-text">
- <strong>3 <span>Academic Levels</span></strong>
+ <strong>4 <span>Academic Levels</span></strong>
  <span>10th, 12th, Graduation,</span>
  <span>Post Graduation</span>
  </div>
@@ -1211,6 +1221,40 @@
  <strong>Focused Goals</strong>
  <span>Continuous learning</span>
  <span>and skill development</span>
+ </div>
+ </div>
+ </div>
+
+ <!-- 4 Academic Levels Full Details Breakdown -->
+ <div class="academic-levels-panel reveal-up" style="--delay:0.55s">
+ <div class="academic-levels-head">
+ <h3><i class="fa-solid fa-layer-group"></i> All 4 Academic Levels Details</h3>
+ <span>10th (SSC) · 12th (HSC) · Graduation (B.Sc. IT) · Post Graduation (M.Sc. IT)</span>
+ </div>
+ <div class="academic-levels-grid" id="academicLevelsGrid">
+ <div class="academic-level-card glass-card level-purple">
+ <div class="alc-top"><span class="alc-badge purple"><i class="fa-solid fa-graduation-cap"></i> Post Graduation</span><span class="alc-status pursuing">PURSUING</span></div>
+ <strong class="alc-degree">Master of Science in Information Technology</strong>
+ <div class="alc-school">Dr. Babasaheb Ambedkar Open University (BAOU) - Ahmedabad</div>
+ <div class="alc-meta"><span><i class="fa-regular fa-calendar"></i> 2026 – Present</span><span><i class="fa-solid fa-award"></i> Duration: 2 Years</span><span><i class="fa-solid fa-book-open"></i> External Mode</span></div>
+ </div>
+ <div class="academic-level-card glass-card level-blue">
+ <div class="alc-top"><span class="alc-badge blue"><i class="fa-solid fa-user-graduate"></i> Graduation</span><span class="alc-status completed">COMPLETED</span></div>
+ <strong class="alc-degree">Bachelor of Science in Information Technology</strong>
+ <div class="alc-school">Noble University, Junagadh</div>
+ <div class="alc-meta"><span><i class="fa-regular fa-calendar"></i> 2023 – 2026</span><span><i class="fa-solid fa-award"></i> CGPA: 6.35</span><span><i class="fa-solid fa-book-open"></i> Regular Mode</span></div>
+ </div>
+ <div class="academic-level-card glass-card level-orange">
+ <div class="alc-top"><span class="alc-badge orange"><i class="fa-solid fa-book-open"></i> 12th (HSC)</span><span class="alc-status completed">COMPLETED</span></div>
+ <strong class="alc-degree">Higher Secondary (HSC)</strong>
+ <div class="alc-school">Commerce Stream · GSEB</div>
+ <div class="alc-meta"><span><i class="fa-regular fa-calendar"></i> 2023</span><span><i class="fa-solid fa-award"></i> Result: 78.41%</span><span><i class="fa-solid fa-book-open"></i> Commerce with Mathematics</span></div>
+ </div>
+ <div class="academic-level-card glass-card level-green">
+ <div class="alc-top"><span class="alc-badge green"><i class="fa-solid fa-file-contract"></i> 10th (SSC)</span><span class="alc-status completed">COMPLETED</span></div>
+ <strong class="alc-degree">Secondary School Certificate (SSC)</strong>
+ <div class="alc-school">Gujarat Secondary Education Board (GSEB)</div>
+ <div class="alc-meta"><span><i class="fa-regular fa-calendar"></i> 2021</span><span><i class="fa-solid fa-award"></i> Result: 67.49%</span><span><i class="fa-solid fa-book-open"></i> Secondary School</span></div>
  </div>
  </div>
  </div>
@@ -1709,9 +1753,9 @@
  </div>
  </div>
 
- <script src="script.js?v=20261213d"></script>
- <script src="portfolio-content.js?v=20261213d"></script>
- <script src="ai-agent-widget.js?v=20261213d"></script>
+ <script src="script.js?v=20261213f"></script>
+ <script src="portfolio-content.js?v=20261213f"></script>
+ <script src="ai-agent-widget.js?v=20261213f"></script>
 </body>
 
 </html>

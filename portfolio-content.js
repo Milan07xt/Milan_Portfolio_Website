@@ -306,7 +306,9 @@
 
     educationList.forEach((edu, index) => {
       const item = document.createElement('div');
+      const statusClass = (edu.status || '').toLowerCase() === 'pursuing' ? 'pursuing' : 'completed';
       item.className = 'timeline-item reveal-up revealed';
+      item.dataset.eduStatus = statusClass;
       const theme = themes[index % themes.length];
       item.style.cssText = `--delay:${(index + 1) * 0.1}s; --theme-color: ${theme.color};`;
 
@@ -317,7 +319,6 @@
       const card = document.createElement('div');
       card.className = 'edu-card glass-card';
 
-      const statusClass = (edu.status || '').toLowerCase() === 'pursuing' ? 'pursuing' : 'completed';
       const badgeColor = theme.badge;
       const isBsc = edu.id === 'edu-bsc' || /bachelor of science|b\.?\s*sc/i.test(edu.degree || '');
       const pctMatch = String((edu.duration || '') + ' ' + (edu.description || '')).match(/(\d+(?:\.\d+)?)\s*%/);
@@ -392,7 +393,9 @@
         <div class="edu-card-middle">
           <div class="top-badge-row">
             <h3 class="edu-card-degree">${edu.degree || ''}</h3>
-            ${statusClass === 'completed' ? '<div class="top-status-badge green"><i class="fa-solid fa-check"></i> Completed</div>' : ''}
+            ${statusClass === 'pursuing'
+              ? '<div class="top-status-badge purple"><i class="fa-regular fa-clock"></i> Pursuing</div>'
+              : '<div class="top-status-badge green"><i class="fa-solid fa-check"></i> Completed</div>'}
           </div>
           <div class="edu-card-school">${edu.institution || ''}</div>
           <p class="edu-desc">${edu.description || ''}</p>
@@ -410,6 +413,87 @@
       item.append(node, card);
       container.appendChild(item);
     });
+
+    // Update Pursuing / Completed counts in filter tabs & summary cards
+    const pursuingCount = educationList.filter(e => (e.status || '').toLowerCase() === 'pursuing').length;
+    const completedCount = educationList.length - pursuingCount;
+    const activeFilterBtn = document.querySelector('[data-edu-filter].active');
+    const activeFilter = activeFilterBtn ? activeFilterBtn.dataset.eduFilter : 'all';
+
+    document.querySelectorAll('[data-edu-filter]').forEach(btn => {
+      const f = btn.dataset.eduFilter;
+      if (f === 'all') btn.textContent = `All Education (${educationList.length})`;
+      else if (f === 'pursuing') btn.textContent = `Pursuing (${pursuingCount})`;
+      else if (f === 'completed') btn.textContent = `Completed (${completedCount})`;
+    });
+
+    if (activeFilter && activeFilter !== 'all') {
+      container.querySelectorAll('.timeline-item').forEach(item => {
+        item.classList.toggle('hidden', item.dataset.eduStatus !== activeFilter);
+      });
+    }
+
+    const summaryDeg = document.querySelector('#education .academic-summary .summary-item:first-child .sum-text');
+    if (summaryDeg) {
+      summaryDeg.innerHTML = `<strong>${educationList.length} <span>Qualifications</span></strong><span>${completedCount} Completed</span><span class="purple-text">${pursuingCount} Pursuing</span>`;
+    }
+
+    const summaryLevels = document.querySelector('#education .academic-summary .summary-item:nth-child(2) .sum-text');
+    if (summaryLevels) {
+      summaryLevels.innerHTML = `<strong>${educationList.length} <span>Academic Levels</span></strong><span>10th, 12th, Graduation,</span><span>Post Graduation</span>`;
+    }
+
+    const levelsGrid = document.getElementById('academicLevelsGrid');
+    if (levelsGrid) {
+      levelsGrid.replaceChildren();
+      const levelMeta = [
+        { tag: 'Post Graduation', color: 'purple', icon: 'fa-solid fa-graduation-cap' },
+        { tag: 'Graduation', color: 'blue', icon: 'fa-solid fa-user-graduate' },
+        { tag: '12th (HSC)', color: 'orange', icon: 'fa-solid fa-book-open' },
+        { tag: '10th (SSC)', color: 'green', icon: 'fa-solid fa-file-contract' }
+      ];
+
+      educationList.forEach((edu, idx) => {
+        const statusClass = (edu.status || '').toLowerCase() === 'pursuing' ? 'pursuing' : 'completed';
+        const degText = `${edu.degree || ''} ${edu.mode || ''}`.toLowerCase();
+        let meta = levelMeta[idx % levelMeta.length];
+        if (/master|m\.?\s*sc|post graduation/i.test(degText)) meta = levelMeta[0];
+        else if (/bachelor|b\.?\s*sc|graduation/i.test(degText) && !/higher secondary/i.test(degText)) meta = levelMeta[1];
+        else if (/hsc|12th|higher secondary/i.test(degText)) meta = levelMeta[2];
+        else if (/ssc|10th|secondary school/i.test(degText)) meta = levelMeta[3];
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `academic-level-card glass-card level-${meta.color}`;
+        btn.dataset.eduIndex = String(idx);
+        btn.innerHTML = `
+          <div class="alc-top">
+            <span class="alc-badge ${meta.color}"><i class="${meta.icon}"></i> ${meta.tag}</span>
+            <span class="alc-status ${statusClass}">${(edu.status || 'COMPLETED').toUpperCase()}</span>
+          </div>
+          <strong class="alc-degree">${edu.degree || ''}</strong>
+          <div class="alc-school">${edu.institution || ''}</div>
+          <div class="alc-meta">
+            <span><i class="fa-regular fa-calendar"></i> ${edu.period || ''}</span>
+            ${edu.duration ? `<span><i class="fa-solid fa-award"></i> ${edu.duration}</span>` : ''}
+            ${edu.mode ? `<span><i class="fa-solid fa-book-open"></i> ${edu.mode}</span>` : ''}
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          const allFilterBtn = document.querySelector('[data-edu-filter="all"]');
+          if (allFilterBtn && !allFilterBtn.classList.contains('active')) {
+            allFilterBtn.click();
+          }
+          const targetCard = container.querySelectorAll('.timeline-item')[idx];
+          if (targetCard) {
+            targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targetCard.classList.add('edu-highlight-flash');
+            setTimeout(() => targetCard.classList.remove('edu-highlight-flash'), 1400);
+          }
+        });
+        levelsGrid.appendChild(btn);
+      });
+    }
   }
 
   /* Dynamic Skills Galaxy Renderer */
