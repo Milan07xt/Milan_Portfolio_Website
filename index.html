@@ -1527,8 +1527,8 @@
  <div>
  <p class="notice-title"><i class="fa-solid fa-paper-plane"></i> All messages are
  automatically redirected to:</p>
- <p class="notice-detail"><strong>Email:</strong> rathodmilan216@gmail.com</p>
- <p class="notice-detail"><strong>Phone:</strong> +91 9327599254</p>
+ <p class="notice-detail"><strong>Email:</strong> <span data-profile-field="email">rathodmilan216@gmail.com</span></p>
+ <p class="notice-detail"><strong>Phone:</strong> <span data-profile-field="phone">+91 9327599254</span></p>
  <p class="notice-sub">Every submission triggers instant notifications via email and SMS.</p>
  </div>
  </div>
@@ -1615,14 +1615,19 @@
  </svg>
  </div>
  </div>
- <h2>Message Sent Successfully!</h2>
- <p>Thank you for reaching out. Milan will get back to you shortly.</p>
+ <h2 id="successModalTitle">Message Sent to Milan!</h2>
+ <p id="successModalDesc">Your message has been redirected to <strong>rathodmilan216@gmail.com</strong>.</p>
  <div class="success-modal-actions">
- <a class="btn-primary-pill" id="successWhatsappBtn" href="https://wa.me/919327599254" target="_blank"
- rel="noopener noreferrer">
+ <a class="btn-primary-pill" id="successGmailBtn" href="https://mail.google.com/mail/?view=cm&fs=1&to=rathodmilan216@gmail.com" target="_blank" rel="noopener noreferrer">
+ <i class="fa-solid fa-envelope"></i> Open in Gmail
+ </a>
+ <a class="btn-primary-pill success-close-secondary" id="successMailtoBtn" href="mailto:rathodmilan216@gmail.com">
+ <i class="fa-solid fa-inbox"></i> Mail App
+ </a>
+ <a class="btn-primary-pill success-close-secondary" id="successWhatsappBtn" href="https://wa.me/919327599254" target="_blank" rel="noopener noreferrer">
  <i class="fab fa-whatsapp"></i> Open WhatsApp
  </a>
- <button class="btn-primary-pill success-close-secondary" id="successCloseBtn">Close</button>
+ <button class="btn-primary-pill success-close-secondary" id="successCloseBtn" type="button">Close</button>
  </div>
  </div>
  </div>

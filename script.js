@@ -609,11 +609,32 @@
  device: navigator.userAgent,
  };
 
+ const targetEmail = (window.__PORTFOLIO_CONTENT__ && window.__PORTFOLIO_CONTENT__.profile && window.__PORTFOLIO_CONTENT__.profile.email)
+ ? window.__PORTFOLIO_CONTENT__.profile.email.trim()
+ : 'rathodmilan216@gmail.com';
+ const mailSubject = `[Portfolio Message] ${data.subject} — ${data.name}`;
+ const mailBody = [
+ `Hello Milan,`,
+ ``,
+ `You have a new message from your Portfolio Website:`,
+ ``,
+ `Name: ${data.name}`,
+ `Email: ${data.email}`,
+ `Phone: ${data.number || 'Not provided'}`,
+ `Subject: ${data.subject}`,
+ ``,
+ `Message:`,
+ `${data.message}`
+ ].join('\n');
+ const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(targetEmail)}&su=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+ const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(mailSubject)}&body=${encodeURIComponent(mailBody)}`;
+
  let delivered = false;
+ let emailDelivered = false;
 
  // 1. Direct FormSubmit Email Service (Delivers directly to rathodmilan216@gmail.com)
  try {
- const emailPromise = fetch('https://formsubmit.co/ajax/rathodmilan216@gmail.com', {
+ const emailPromise = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
  method: 'POST',
  headers: {
  'Content-Type': 'application/json',
@@ -625,7 +646,8 @@
  phone: data.number || 'Not provided',
  subject: data.subject,
  message: data.message,
- _subject: `New Portfolio Message from ${data.name}: ${data.subject}`,
+ _replyto: data.email,
+ _subject: mailSubject,
  _template: 'table',
  _captcha: 'false'
  })
@@ -634,13 +656,19 @@
  const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout')), 7000));
  const emailRes = await Promise.race([emailPromise, timeoutPromise]);
  if (emailRes && emailRes.ok) {
+ const emailJson = await emailRes.json().catch(() => null);
+ if (emailJson && (emailJson.success === true || emailJson.success === 'true')) {
  delivered = true;
+ emailDelivered = true;
+ } else if (emailJson && emailJson.message) {
+ console.warn('FormSubmit notice:', emailJson.message);
+ }
  }
  } catch (emailErr) {
  console.warn('FormSubmit email service notice:', emailErr);
  }
 
- // 2. Backup Delivery & Database Recording
+ // 2. Backup Delivery & Database Recording + Server SMTP/Resend
  // Try current host, local backend, and /api/contact
  const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname);
  const candidateUrls = isLocal
@@ -663,6 +691,10 @@
  });
  if (res.ok) {
  delivered = true;
+ const resJson = await res.json().catch(() => null);
+ if (resJson && resJson.emailSent) {
+ emailDelivered = true;
+ }
  break;
  }
  } catch (bErr) {
@@ -670,7 +702,12 @@
  }
  }
 
- if (delivered) {
+ const gmailBtn = document.getElementById('successGmailBtn');
+ if (gmailBtn) gmailBtn.href = gmailComposeUrl;
+
+ const mailtoBtn = document.getElementById('successMailtoBtn');
+ if (mailtoBtn) mailtoBtn.href = mailtoUrl;
+
  // Populate WhatsApp notification button so message can be sent directly to Milan's phone
  const waBtn = document.getElementById('successWhatsappBtn');
  if (waBtn) {
@@ -686,11 +723,30 @@
  }
 
  // CallMeBot automatic phone notification (if API key is configured)
- if (window.__CALLMEBOT_APIKEY__) {
+ if (delivered && window.__CALLMEBOT_APIKEY__) {
  const callmebotMsg = encodeURIComponent(
  `Portfolio Contact from ${data.name} (${data.email}): ${data.message.substring(0, 100)}`
  );
  fetch(`https://api.callmebot.com/whatsapp.php?phone=919327599254&text=${callmebotMsg}&apikey=${window.__CALLMEBOT_APIKEY__}`, { mode: 'no-cors' }).catch(() => {});
+ }
+
+ const modalTitle = document.getElementById('successModalTitle');
+ const modalDesc = document.getElementById('successModalDesc');
+
+ if (delivered) {
+ if (modalTitle) {
+ modalTitle.textContent = emailDelivered
+ ? `Message Sent to ${targetEmail}!`
+ : `Redirected to ${targetEmail}!`;
+ }
+ if (modalDesc) {
+ modalDesc.textContent = emailDelivered
+ ? `Your message has been delivered directly to ${targetEmail}'s inbox. You can also open Gmail or WhatsApp below.`
+ : `Your message has been saved! Gmail compose for ${targetEmail} is ready below — click "Open in Gmail" or "Mail App" to deliver straight to Milan's inbox.`;
+ }
+
+ if (!emailDelivered) {
+ window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
  }
 
  form.reset();
@@ -698,12 +754,18 @@
  successModal.classList.add('open');
  document.body.style.overflow = 'hidden';
  } else if (status) {
- status.textContent = '✓ Message sent successfully! Milan will get back to you soon.';
+ status.textContent = `✓ Message redirected to ${targetEmail}!`;
  status.className = 'form-status success';
  }
  } else {
- if (status) {
- status.textContent = '✗ Failed to send. Please email directly: rathodmilan216@gmail.com';
+ window.open(gmailComposeUrl, '_blank', 'noopener,noreferrer');
+ if (modalTitle) modalTitle.textContent = `Send Directly to ${targetEmail}`;
+ if (modalDesc) modalDesc.textContent = `Click "Open in Gmail" or "Mail App" below to send your message directly to ${targetEmail}'s inbox.`;
+ if (successModal) {
+ successModal.classList.add('open');
+ document.body.style.overflow = 'hidden';
+ } else if (status) {
+ status.textContent = `Opening Gmail to send directly to ${targetEmail}...`;
  status.className = 'form-status error';
  }
  }

@@ -3,6 +3,8 @@
  * Handles contact form submissions on Vercel gracefully.
  */
 
+const { sendContactEmail } = require('../lib/contact-mailer');
+
 async function handler(req, res) {
   // Enable CORS
   res.setHeader('Access-Control-Allow-Credentials', 'true');
@@ -63,7 +65,22 @@ async function handler(req, res) {
       }
     }
 
-    return res.status(200).json({ success: true, message: 'Saved' });
+    // Attempt direct server-side email delivery if SMTP / Resend is configured
+    const mailResult = await sendContactEmail({
+      name,
+      email,
+      number,
+      subject,
+      message,
+      timestamp
+    });
+
+    return res.status(200).json({
+      success: true,
+      message: 'Saved',
+      emailSent: Boolean(mailResult && mailResult.emailSent),
+      targetEmail: (mailResult && mailResult.targetEmail) || 'rathodmilan216@gmail.com'
+    });
 
   } catch (error) {
     console.error('Contact API Error:', error);

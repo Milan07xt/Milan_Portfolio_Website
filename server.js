@@ -6,6 +6,7 @@ const path = require('path');
 const { spawn } = require('child_process');
 const sqlite3 = require('sqlite3').verbose();
 const { requireAdmin } = require('./lib/admin-auth');
+const { sendContactEmail } = require('./lib/contact-mailer');
 
 const app = express();
 
@@ -155,8 +156,16 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
 ═══════════════════════════════════════════════════════════════════════════
 `;
 
-    // Send email logic has been moved to the frontend (script.js) 
-    // to bypass Cloudflare's serverless bot protection.
+    // Send email directly to rathodmilan216@gmail.com when SMTP/Resend credentials are configured
+    const mailResult = await sendContactEmail({
+      name,
+      email,
+      number,
+      subject,
+      message,
+      timestamp,
+      meta: { ipAddress, browser, device }
+    });
 
     // Send SMS notification via SMS API (using free SMS service)
     const smsMessage = [
@@ -197,7 +206,12 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
         });
     }
 
-    res.status(200).json({ success: true, message: 'Saved' });
+    res.status(200).json({
+      success: true,
+      message: 'Saved',
+      emailSent: Boolean(mailResult && mailResult.emailSent),
+      targetEmail: (mailResult && mailResult.targetEmail) || 'rathodmilan216@gmail.com'
+    });
   } catch (err) {
     console.error('Unexpected error in /submit-contact', err);
     res.status(500).send('Server error');
