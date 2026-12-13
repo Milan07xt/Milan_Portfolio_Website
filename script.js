@@ -13,19 +13,18 @@
         const icon = themeToggleBtn.querySelector('i');
         if (localStorage.getItem('theme') === 'dark') {
             document.body.classList.add('dark-mode');
-            icon.classList.remove('fa-moon');
-            icon.classList.add('fa-sun');
+            if (icon) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
         }
         themeToggleBtn.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
-            if (document.body.classList.contains('dark-mode')) {
-                localStorage.setItem('theme', 'dark');
-                icon.classList.remove('fa-moon');
-                icon.classList.add('fa-sun');
-            } else {
-                localStorage.setItem('theme', 'light');
-                icon.classList.remove('fa-sun');
-                icon.classList.add('fa-moon');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            if (icon) {
+                icon.classList.toggle('fa-sun', isDark);
+                icon.classList.toggle('fa-moon', !isDark);
             }
         });
     }
@@ -34,20 +33,20 @@
     // 1. Custom Cursor
     // ──────────────────────────────────────────────
     (function initCursor() {
+        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
         const dot = document.getElementById('cursorDot');
         const ring = document.getElementById('cursorRing');
         if (!dot || !ring) return;
 
         let mouseX = 0, mouseY = 0;
         let ringX = 0, ringY = 0;
-        let animId;
 
         function animateRing() {
             ringX += (mouseX - ringX) * 0.12;
             ringY += (mouseY - ringY) * 0.12;
             ring.style.left = ringX + 'px';
             ring.style.top = ringY + 'px';
-            animId = requestAnimationFrame(animateRing);
+            requestAnimationFrame(animateRing);
         }
         animateRing();
 
@@ -58,9 +57,19 @@
             dot.style.top = e.clientY + 'px';
         });
 
-        document.querySelectorAll('a, button, .project-card, .cert-card, .skill-node').forEach(el => {
-            el.addEventListener('mouseenter', () => ring.classList.add('hovering'));
-            el.addEventListener('mouseleave', () => ring.classList.remove('hovering'));
+        document.addEventListener('mouseover', (e) => {
+            const interactive = e.target && typeof e.target.closest === 'function'
+                ? e.target.closest('a, button, .project-card, .cert-card, .skill-node')
+                : null;
+            if (interactive) ring.classList.add('hovering');
+        });
+        document.addEventListener('mouseout', (e) => {
+            const interactive = e.target && typeof e.target.closest === 'function'
+                ? e.target.closest('a, button, .project-card, .cert-card, .skill-node')
+                : null;
+            if (interactive && (!e.relatedTarget || !interactive.contains(e.relatedTarget))) {
+                ring.classList.remove('hovering');
+            }
         });
     })();
 
@@ -70,7 +79,6 @@
     (function initMouseGlow() {
         const glow = document.getElementById('mouseGlow');
         const navLinks = document.querySelectorAll('.nav-link');
-        const projectCards = document.querySelectorAll('.project-card');
 
         document.addEventListener('mousemove', (e) => {
             if (glow) {
@@ -86,14 +94,14 @@
                 link.style.setProperty('--ly', `${y}px`);
             });
 
-            projectCards.forEach(card => {
+            document.querySelectorAll('.project-card').forEach(card => {
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left;
                 const y = e.clientY - rect.top;
                 card.style.setProperty('--card-mouse-x', `${x}px`);
                 card.style.setProperty('--card-mouse-y', `${y}px`);
             });
-        });
+        }, { passive: true });
     })();
 
     // ──────────────────────────────────────────────
@@ -148,6 +156,7 @@
 
         // Hamburger
         function openDrawer() {
+            if (!drawer || !hamburger) return;
             drawer.classList.add('open');
             drawer.removeAttribute('aria-hidden');
             hamburger.classList.add('open');
@@ -155,6 +164,7 @@
             document.body.style.overflow = 'hidden';
         }
         function closeDrawer() {
+            if (!drawer || !hamburger) return;
             drawer.classList.remove('open');
             drawer.setAttribute('aria-hidden', 'true');
             hamburger.classList.remove('open');
@@ -162,13 +172,18 @@
             document.body.style.overflow = '';
         }
 
-        if (hamburger) hamburger.addEventListener('click', openDrawer);
-        if (drawerClose) drawerClose.addEventListener('click', closeDrawer);
+        if (hamburger && drawer) hamburger.addEventListener('click', openDrawer);
+        if (drawerClose && drawer) drawerClose.addEventListener('click', closeDrawer);
 
         mobileLinks.forEach(link => link.addEventListener('click', closeDrawer));
 
         document.addEventListener('click', (e) => {
-            if (drawer && drawer.classList.contains('open') && !drawer.contains(e.target) && !hamburger.contains(e.target)) {
+            if (drawer && hamburger && drawer.classList.contains('open') && !drawer.contains(e.target) && !hamburger.contains(e.target)) {
+                closeDrawer();
+            }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && drawer && drawer.classList.contains('open')) {
                 closeDrawer();
             }
         });
@@ -211,19 +226,9 @@
         const stats = document.querySelectorAll('.stat-num');
         if (!stats.length) return;
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    animateCount(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        stats.forEach(el => observer.observe(el));
-
         function animateCount(el) {
             const target = parseFloat(el.dataset.count || 0);
+            if (Number.isNaN(target)) return;
             const isDecimal = el.dataset.decimal === 'true';
             const duration = 1400;
             const start = performance.now();
@@ -239,61 +244,58 @@
             }
             requestAnimationFrame(step);
         }
-    })();
 
-    // ──────────────────────────────────────────────
-    // 6. CGPA Ring Animation
-    // ──────────────────────────────────────────────
-    (function initCgpaRing() {
-        const ring = document.querySelector('.cgpa-ring-fill');
-        if (!ring) return;
+        if (!('IntersectionObserver' in window)) {
+            stats.forEach(animateCount);
+            return;
+        }
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    ring.classList.add('animate');
+                    animateCount(entry.target);
                     observer.unobserve(entry.target);
                 }
             });
         }, { threshold: 0.3 });
-        observer.observe(ring);
+
+        stats.forEach(el => observer.observe(el));
     })();
+
+    function observeAnimateOnce(elements, threshold = 0.2) {
+        const list = (elements instanceof NodeList || Array.isArray(elements))
+            ? Array.from(elements).filter(Boolean)
+            : (elements ? [elements] : []);
+        if (!list.length) return;
+        if (!('IntersectionObserver' in window)) {
+            list.forEach(el => el.classList.add('animate'));
+            return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold });
+        list.forEach(el => observer.observe(el));
+    }
+
+    // ──────────────────────────────────────────────
+    // 6. CGPA Ring Animation
+    // ──────────────────────────────────────────────
+    observeAnimateOnce(document.querySelector('.cgpa-ring-fill'), 0.3);
 
     // ──────────────────────────────────────────────
     // 7. Semester Bars Animation
     // ──────────────────────────────────────────────
-    (function initSemBars() {
-        const bars = document.querySelectorAll('.sem-fill');
-        if (!bars.length) return;
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.2 });
-        bars.forEach(bar => observer.observe(bar));
-    })();
+    observeAnimateOnce(document.querySelectorAll('.sem-fill'), 0.2);
 
     // ──────────────────────────────────────────────
     // 8. GitHub Language Bars Animation
     // ──────────────────────────────────────────────
-    (function initGlbBars() {
-        const bars = document.querySelectorAll('.glb-fill');
-        if (!bars.length) return;
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.2 });
-        bars.forEach(bar => observer.observe(bar));
-    })();
+    observeAnimateOnce(document.querySelectorAll('.glb-fill'), 0.2);
 
     // ──────────────────────────────────────────────
     // 9. Project 3D Tilt Effect
@@ -303,7 +305,7 @@
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         document.addEventListener('mousemove', (e) => {
-            const card = e.target.closest('.tilt-card');
+            const card = e.target && typeof e.target.closest === 'function' ? e.target.closest('.tilt-card') : null;
             if (!card) return;
             const rect = card.getBoundingClientRect();
             const cx = rect.left + rect.width / 2;
@@ -315,8 +317,8 @@
             card.style.transform = `perspective(900px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-6px)`;
         });
         document.addEventListener('mouseout', e => {
-            const card = e.target.closest('.tilt-card');
-            if (!card || card.contains(e.relatedTarget)) return;
+            const card = e.target && typeof e.target.closest === 'function' ? e.target.closest('.tilt-card') : null;
+            if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
             card.style.transform = '';
         });
     })();
@@ -352,7 +354,6 @@
     // ──────────────────────────────────────────────
     (function initCertFilter() {
         const filterBtns = document.querySelectorAll('[data-cert-filter]');
-        const cards = document.querySelectorAll('.cert-card');
         if (!filterBtns.length) return;
 
         filterBtns.forEach(btn => {
@@ -362,7 +363,7 @@
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
 
-                cards.forEach(card => {
+                document.querySelectorAll('.cert-card').forEach(card => {
                     const tags = (card.dataset.certTags || '');
                     if (filter === 'all' || tags.includes(filter)) {
                         card.classList.remove('hidden');
@@ -505,15 +506,33 @@
         function openModal(key) {
             const data = projectData[key];
             if (!data) return;
-            modalCat.textContent = data.category;
-            modalTitle.textContent = data.title;
-            modalLive.href = data.liveLink;
-            modalCode.href = data.codeLink;
-            modalCode.style.display = data.codeLink ? '' : 'none';
-            modalDesc.textContent = data.desc;
-            modalArch.textContent = data.architecture;
-            modalFeat.innerHTML = data.features.map(f => `<li>${f}</li>`).join('');
-            modalTags.innerHTML = data.tags.map(t => `<span class="ptag">${t}</span>`).join('');
+            if (modalCat) modalCat.textContent = data.category;
+            if (modalTitle) modalTitle.textContent = data.title;
+            if (modalLive) {
+                modalLive.href = data.liveLink || '#';
+                modalLive.style.display = (data.liveLink && data.liveLink !== '#') ? '' : 'none';
+            }
+            if (modalCode) {
+                modalCode.href = data.codeLink || '#';
+                modalCode.style.display = data.codeLink ? '' : 'none';
+            }
+            if (modalDesc) modalDesc.textContent = data.desc;
+            if (modalArch) modalArch.textContent = data.architecture;
+            if (modalFeat) {
+                modalFeat.replaceChildren(...data.features.map(f => {
+                    const li = document.createElement('li');
+                    li.textContent = f;
+                    return li;
+                }));
+            }
+            if (modalTags) {
+                modalTags.replaceChildren(...data.tags.map(t => {
+                    const span = document.createElement('span');
+                    span.className = 'ptag';
+                    span.textContent = t;
+                    return span;
+                }));
+            }
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
         }
@@ -817,7 +836,7 @@
         });
 
         // Close success modal
-        if (successClose) {
+        if (successClose && successModal) {
             successClose.addEventListener('click', () => {
                 successModal.classList.remove('open');
                 document.body.style.overflow = '';
@@ -925,7 +944,9 @@
     // ──────────────────────────────────────────────
     document.querySelectorAll('a[href^="#"]').forEach(link => {
         link.addEventListener('click', (e) => {
-            const target = document.querySelector(link.getAttribute('href'));
+            const href = link.getAttribute('href');
+            if (!href || href === '#') return;
+            const target = document.querySelector(href);
             if (target) {
                 e.preventDefault();
                 target.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -934,7 +955,12 @@
     });
 
     // ──────────────────────────────────────────────
-    // 18. Prefers Reduced Motion guard
+    // 18. Education Timeline Animations
+    // ──────────────────────────────────────────────
+    observeAnimateOnce(document.querySelectorAll('.cgpa-ring-fill, .sem-fill, .timeline-line'), 0.2);
+
+    // ──────────────────────────────────────────────
+    // 19. Prefers Reduced Motion guard
     // ──────────────────────────────────────────────
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.querySelectorAll('.reveal-up, .reveal-fade').forEach(el => el.classList.add('revealed'));
@@ -972,17 +998,3 @@
  `;
     document.head.appendChild(style);
 })();
-
-// Education Timeline Animations
-const eduObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("animate");
-            eduObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.2 });
-
-document.querySelectorAll(".cgpa-ring-fill, .sem-fill, .timeline-line").forEach(el => {
-    eduObserver.observe(el);
-});
