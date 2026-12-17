@@ -2948,6 +2948,7 @@ body.dark-mode .timeline-type.academic {
 }
 
 @keyframes edu-track-shimmer {
+
   0%,
   100% {
     background-position: 0% 0%;
@@ -2982,6 +2983,11 @@ body.dark-mode .timeline-type.academic {
 .timeline-item {
   position: relative;
   margin-bottom: 48px;
+}
+
+#education .timeline-item {
+  display: block;
+  width: 100%;
 }
 
 #education .timeline-item.revealed {
@@ -3097,6 +3103,7 @@ body.dark-mode .timeline-node {
 }
 
 @keyframes edu-node-bob {
+
   0%,
   100% {
     transform: translateY(0) scale(1);
@@ -4105,6 +4112,7 @@ body.dark-mode .timeline-node {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .timeline-line,
   .timeline-line::after,
   .timeline-node,
