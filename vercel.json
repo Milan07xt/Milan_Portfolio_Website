@@ -2,8 +2,8 @@
   "version": 2,
   "rewrites": [
     {
-      "source": "/certificates/:path*",
-      "destination": "/public/certificates/:path*"
+      "source": "/public/certificates/:path*",
+      "destination": "/certificates/:path*"
     },
     {
       "source": "/submit-contact",

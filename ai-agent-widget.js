@@ -477,7 +477,7 @@ function initAIAgent() {
                 date: 'December 17, 2026',
                 recipient: 'Milan Rathod',
                 image: 'images/certificates/claude-code-in-action.svg',
-                pdfUrl: 'public/certificates/Claude_Code_in_Action_Milan_Rathod.pdf',
+                pdfUrl: 'certificates/Claude_Code_in_Action_Milan_Rathod.pdf',
                 verifyUrl: 'https://academy.claude.com/verify/bc955026c0c007e2fa5b759cf18662f7',
                 tags: ['AI Coding', 'Claude Code', 'Claude Academy']
             },

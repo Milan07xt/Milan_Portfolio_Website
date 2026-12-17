@@ -973,12 +973,16 @@
           }
           const serverCerts = Array.isArray(loadedContent && loadedContent.certificates) ? loadedContent.certificates : [];
           const syncedCerts = Array.isArray(parsed.content.certificates) ? parsed.content.certificates : [];
-          const certSyncKey = 'milan_cert_claude_added_v1';
+          const certSyncKey = 'milan_cert_claude_added_v2';
           if (!localStorage.getItem(certSyncKey)) {
             const claudeCert = serverCerts.find(c => c && c.id === 'cert-claude-code');
-            const hasClaude = syncedCerts.some(c => c && (c.id === 'cert-claude-code' || /claude code in action/i.test(c.title || '')));
-            if (claudeCert && !hasClaude) {
-              parsed.content.certificates = [claudeCert, ...syncedCerts];
+            const existingIdx = syncedCerts.findIndex(c => c && (c.id === 'cert-claude-code' || /claude code in action/i.test(c.title || '')));
+            if (claudeCert) {
+              if (existingIdx >= 0) {
+                parsed.content.certificates[existingIdx] = Object.assign({}, syncedCerts[existingIdx], claudeCert);
+              } else {
+                parsed.content.certificates = [claudeCert, ...syncedCerts];
+              }
               if (parsed.content.stats && parsed.content.stats.certificates === '9+') {
                 parsed.content.stats.certificates = '10+';
               }
