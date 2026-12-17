@@ -726,6 +726,12 @@ body.dark-mode .theme-toggle:hover {
   transform: translateY(-2px);
 }
 
+.mobile-social-links a[aria-label="GitHub"]:hover {
+  background: #000000;
+  border-color: #000000;
+  color: var(--white);
+}
+
 .mobile-social-links a[aria-label="Instagram"]:hover {
   background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
   border-color: #dc2743;
@@ -1230,9 +1236,9 @@ body.dark-mode .hero-headline em {
 }
 
 .hero-social .social-btn[aria-label="GitHub"] {
-  --brand-color: #24292e;
-  --brand-rgb: 36, 41, 46;
-  --brand-shadow: rgba(36, 41, 46, 0.35);
+  --brand-color: #000000;
+  --brand-rgb: 0, 0, 0;
+  --brand-shadow: rgba(0, 0, 0, 0.35);
 }
 
 .hero-social .social-btn[aria-label="LinkedIn"] {
@@ -1270,9 +1276,9 @@ body.dark-mode .hero-headline em {
 }
 
 .social-btn[aria-label="GitHub"]:hover {
-  background: #18181b;
-  border-color: #18181b;
-  box-shadow: 0 10px 24px rgba(24, 24, 27, 0.4);
+  background: #000000;
+  border-color: #000000;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
 }
 
 .social-btn[aria-label="LinkedIn"]:hover {
@@ -4602,8 +4608,9 @@ body.dark-mode .contact-cta-wrap {
 }
 
 .contact-quick-btn.github:hover {
-  background: #24292e;
-  border-color: #24292e;
+  background: #000000;
+  border-color: #000000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .contact-quick-btn.instagram:hover {
@@ -4894,6 +4901,13 @@ body.dark-mode .contact-cta-wrap {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(37, 99, 235, .25);
   animation-play-state: paused;
+}
+
+.footer-social a[aria-label="GitHub"]:hover {
+  background: #000000;
+  border-color: #000000;
+  color: var(--white);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
 }
 
 .footer-social a[aria-label="LinkedIn"]:hover {
