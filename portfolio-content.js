@@ -577,14 +577,22 @@
 
       const issuerRow = document.createElement('div');
       issuerRow.className = 'cert-issuer-row';
+      const badgeLabel = cat === 'claude' ? 'Claude Academy' : (cert.category || 'Cert');
       issuerRow.innerHTML = `
         <span class="cert-org">${cert.issuer || ''}</span>
-        <span class="cert-badge ${cat}">${cert.category || 'Cert'}</span>
+        <span class="cert-badge ${cat}">${badgeLabel}</span>
       `;
 
       const name = document.createElement('h3');
       name.className = 'cert-name';
       name.textContent = cert.title || '';
+
+      let metaDate = null;
+      if (cert.date) {
+        metaDate = document.createElement('div');
+        metaDate.className = 'cert-meta-date';
+        metaDate.innerHTML = `<i class="fa-regular fa-calendar-check"></i><span>${cert.date}${cert.recipient ? ` · ${cert.recipient}` : ''}</span>`;
+      }
 
       const tagsRow = document.createElement('div');
       tagsRow.className = 'cert-tags-row';
@@ -594,19 +602,39 @@
         tagsRow.appendChild(span);
       });
 
+      const actionsRow = document.createElement('div');
+      actionsRow.className = 'cert-actions-row';
+
       const viewLink = document.createElement('a');
-      viewLink.href = cert.verifyUrl || cert.image || '#';
+      viewLink.href = cert.pdfUrl || cert.verifyUrl || cert.image || '#';
       viewLink.target = '_blank';
       viewLink.rel = 'noopener noreferrer';
       viewLink.className = 'cert-view-btn';
-      viewLink.innerHTML = '<i class="fa-solid fa-external-link-alt"></i> View Certificate';
+      viewLink.innerHTML = cert.pdfUrl
+        ? '<i class="fa-solid fa-file-pdf"></i> View Certificate'
+        : '<i class="fa-solid fa-external-link-alt"></i> View Certificate';
+      actionsRow.appendChild(viewLink);
 
-      body.append(issuerRow, name, tagsRow, viewLink);
+      if (cert.pdfUrl && cert.verifyUrl && cert.verifyUrl !== cert.pdfUrl) {
+        const verifyLink = document.createElement('a');
+        verifyLink.href = cert.verifyUrl;
+        verifyLink.target = '_blank';
+        verifyLink.rel = 'noopener noreferrer';
+        verifyLink.className = 'cert-verify-btn';
+        verifyLink.innerHTML = '<i class="fa-solid fa-certificate"></i> Verify Certificate';
+        actionsRow.appendChild(verifyLink);
+      }
+
+      if (metaDate) {
+        body.append(issuerRow, name, metaDate, tagsRow, actionsRow);
+      } else {
+        body.append(issuerRow, name, tagsRow, actionsRow);
+      }
       card.append(imgWrap, body);
       grid.appendChild(card);
     });
 
-    const certCounter = document.querySelector('.dash-stat-num[data-stat="certs"]');
+    const certCounter = document.querySelector('.dash-stat-num[data-dash-stat="certificates"], .dash-stat-num[data-stat="certs"]');
     if (certCounter) {
       certCounter.dataset.count = certList.length;
       certCounter.textContent = certList.length;
@@ -847,8 +875,14 @@
     const dashDeg = document.querySelector('[data-dash-stat="degree"]');
     if (dashDeg) {
       const topEdu = (content.education && content.education[0]) ? content.education[0].degree : 'B.Sc. IT';
-      const parts = topEdu.split(' ');
-      dashDeg.textContent = (parts[0] || 'B.Sc.') + ' ' + (parts[1] || 'IT');
+      if (/master|m\.?\s*sc/i.test(topEdu)) {
+        dashDeg.textContent = 'M.Sc. IT';
+      } else if (/bachelor|b\.?\s*sc/i.test(topEdu)) {
+        dashDeg.textContent = 'B.Sc. IT';
+      } else {
+        const parts = topEdu.split(' ');
+        dashDeg.textContent = (parts[0] || 'B.Sc.') + ' ' + (parts[1] || 'IT');
+      }
     }
   }
 
@@ -906,15 +940,51 @@
         if (parsed && parsed.content) {
           const serverEdu = Array.isArray(loadedContent && loadedContent.education) ? loadedContent.education : [];
           const syncedEdu = Array.isArray(parsed.content.education) ? parsed.content.education : [];
-          const recoveredKey = 'milan_edu_school_recovered_v1';
-          if (!localStorage.getItem(recoveredKey) && serverEdu.length > syncedEdu.length) {
-            const existingIds = new Set(syncedEdu.map(e => e && e.id));
-            const missingSchool = serverEdu.filter(e => e && (e.id === 'edu-hsc' || e.id === 'edu-ssc') && !existingIds.has(e.id));
-            if (missingSchool.length) {
-              parsed.content.education = syncedEdu.concat(missingSchool);
+          const recoveredKey = 'milan_edu_all4_recovered_v1';
+          if (!localStorage.getItem(recoveredKey) && serverEdu.length > 0) {
+            const coreOrder = ['edu-msc', 'edu-bsc', 'edu-hsc', 'edu-ssc'];
+            const byId = new Map();
+            syncedEdu.forEach(e => {
+              if (e && e.id) byId.set(e.id, e);
+            });
+            let changed = false;
+            serverEdu.forEach(e => {
+              if (e && e.id && !byId.has(e.id)) {
+                byId.set(e.id, e);
+                changed = true;
+              }
+            });
+            if (changed) {
+              const ordered = [];
+              coreOrder.forEach(id => {
+                if (byId.has(id)) {
+                  ordered.push(byId.get(id));
+                  byId.delete(id);
+                }
+              });
+              byId.forEach(val => ordered.push(val));
+              syncedEdu.forEach(e => {
+                if (e && !e.id) ordered.push(e);
+              });
+              parsed.content.education = ordered;
               localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
             }
             localStorage.setItem(recoveredKey, '1');
+          }
+          const serverCerts = Array.isArray(loadedContent && loadedContent.certificates) ? loadedContent.certificates : [];
+          const syncedCerts = Array.isArray(parsed.content.certificates) ? parsed.content.certificates : [];
+          const certSyncKey = 'milan_cert_claude_added_v1';
+          if (!localStorage.getItem(certSyncKey)) {
+            const claudeCert = serverCerts.find(c => c && c.id === 'cert-claude-code');
+            const hasClaude = syncedCerts.some(c => c && (c.id === 'cert-claude-code' || /claude code in action/i.test(c.title || '')));
+            if (claudeCert && !hasClaude) {
+              parsed.content.certificates = [claudeCert, ...syncedCerts];
+              if (parsed.content.stats && parsed.content.stats.certificates === '9+') {
+                parsed.content.stats.certificates = '10+';
+              }
+              localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
+            }
+            localStorage.setItem(certSyncKey, '1');
           }
           loadedContent = Object.assign({}, loadedContent || {}, parsed.content);
         }

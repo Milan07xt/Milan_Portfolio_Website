@@ -3875,6 +3875,8 @@ body.dark-mode .timeline-type.academic {
  overflow: hidden;
  transition: all var(--transition);
  cursor: pointer;
+ display: flex;
+ flex-direction: column;
 }
 
 .cert-card.hidden {
@@ -3906,6 +3908,9 @@ body.dark-mode .timeline-type.academic {
 
 .cert-card-body {
  padding: 20px;
+ flex: 1;
+ display: flex;
+ flex-direction: column;
 }
 
 .cert-issuer-row {
@@ -3992,6 +3997,103 @@ body.dark-mode .timeline-type.academic {
  background: #2563EB;
  transform: translateY(-1px);
  box-shadow: 0 4px 14px rgba(55, 118, 171, 0.3);
+}
+
+.cert-badge.claude {
+ background: #E6F2EE;
+ color: #1F5B4C;
+}
+
+body.dark-mode .cert-badge.claude {
+ background: rgba(98, 143, 131, 0.25);
+ color: #9CE0CE;
+}
+
+.cert-meta-date {
+ display: flex;
+ align-items: center;
+ gap: 7px;
+ font-size: 0.75rem;
+ font-weight: 600;
+ color: var(--text-sec);
+ margin-bottom: 12px;
+}
+
+.cert-meta-date i {
+ color: #588479;
+ font-size: 0.8rem;
+}
+
+body.dark-mode .cert-meta-date {
+ color: #cbd5e1;
+}
+
+body.dark-mode .cert-meta-date i {
+ color: #9CE0CE;
+}
+
+.cert-actions-row {
+ display: flex;
+ align-items: center;
+ flex-wrap: wrap;
+ gap: 8px;
+ margin-top: auto;
+}
+
+.cert-verify-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ padding: 7px 14px;
+ background: rgba(88, 132, 121, 0.12);
+ color: #1F5B4C;
+ border: 1px solid rgba(88, 132, 121, 0.35);
+ border-radius: var(--radius-pill);
+ font-size: 0.78rem;
+ font-weight: 600;
+ transition: all var(--transition);
+}
+
+.cert-verify-btn:hover {
+ background: #588479;
+ color: var(--white);
+ border-color: #588479;
+ transform: translateY(-1px);
+ box-shadow: 0 4px 14px rgba(88, 132, 121, 0.3);
+}
+
+body.dark-mode .cert-verify-btn {
+ background: rgba(156, 224, 206, 0.12);
+ color: #9CE0CE;
+ border-color: rgba(156, 224, 206, 0.3);
+}
+
+body.dark-mode .cert-verify-btn:hover {
+ background: #588479;
+ color: #ffffff;
+ border-color: #588479;
+}
+
+@media (max-width: 768px) {
+ .cert-grid {
+ grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+ gap: 18px;
+ }
+}
+
+@media (max-width: 480px) {
+ .cert-grid {
+ grid-template-columns: 1fr;
+ }
+ .cert-actions-row {
+ flex-direction: column;
+ align-items: stretch;
+ }
+ .cert-actions-row .cert-view-btn,
+ .cert-actions-row .cert-verify-btn {
+ justify-content: center;
+ width: 100%;
+ }
 }
 
 /* ═══════════════════════════════════════

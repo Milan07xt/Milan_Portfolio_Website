@@ -291,6 +291,9 @@
       const card = document.createElement('article');
       card.className = 'card-item';
       card.dataset.itemId = item.id || `cert-${Date.now()}-${index}`;
+      card.dataset.certDate = item.date || '';
+      card.dataset.certRecipient = item.recipient || '';
+      card.dataset.certPdfUrl = item.pdfUrl || '';
 
       const header = document.createElement('div');
       header.className = 'card-item-header';
@@ -473,6 +476,9 @@
         title,
         issuer: val('issuer') || 'Issuer Platform',
         category: (val('category') || 'other').toLowerCase(),
+        date: card.dataset.certDate || '',
+        recipient: card.dataset.certRecipient || '',
+        pdfUrl: card.dataset.certPdfUrl || '',
         tags: val('tags') ? val('tags').split(',').map(s => s.trim()).filter(Boolean) : [],
         verifyUrl: val('verifyUrl') || '',
         image: val('image') || ''

@@ -419,21 +419,24 @@ function initAIAgent() {
         ],
         education: [
             {
-                degree: 'Master of Science in Information Technology',
-                institution: 'Dr. Babasaheb Ambedkar Open University (BAOU) - Ahmedabad',
+                id: 'edu-msc',
+                degree: 'Master of Science in Information Technology (M.Sc. IT)',
+                institution: 'Dr. Babasaheb Ambedkar Open University (BAOU) - Ahmedabad (Government University)',
                 period: '2026 – Present',
                 status: 'PURSUING',
-                mode: 'External Mode',
-                duration: 'Duration: 2 Years'
+                mode: 'Post Graduation · External Mode',
+                duration: 'Duration: 2 Years',
+                description: 'Pursuing postgraduate specialization in Software Engineering, Advanced DBMS, Distributed Systems, AI & Data Science while gaining industry backend experience.'
             },
             {
                 id: 'edu-bsc',
-                degree: 'Bachelor of Science in Information Technology',
+                degree: 'Bachelor of Science in Information Technology (B.Sc. IT)',
                 institution: 'Noble University, Junagadh',
                 period: '2023 – 2026',
                 status: 'COMPLETED',
-                mode: 'Regular Mode',
-                duration: 'CGPA: 6.35'
+                mode: 'Graduation · Regular Mode',
+                duration: '3 Years · CGPA: 6.35',
+                description: 'Completed 3-year undergraduate degree focused on Python, Django, REST APIs, Data Structures, DBMS, SQL/SQLite3, Computer Networks, and OpenCV Computer Vision.'
             },
             {
                 id: 'edu-hsc',
@@ -466,6 +469,18 @@ function initAIAgent() {
             { name: 'Automation', level: '80%', category: 'Scripting' }
         ],
         certificates: [
+            {
+                id: 'cert-claude-code',
+                title: 'Claude Code in Action',
+                issuer: 'Claude Academy',
+                category: 'claude',
+                date: 'December 17, 2026',
+                recipient: 'Milan Rathod',
+                image: 'images/certificates/claude-code-in-action.svg',
+                pdfUrl: 'public/certificates/Claude_Code_in_Action_Milan_Rathod.pdf',
+                verifyUrl: 'https://academy.claude.com/verify/bc955026c0c007e2fa5b759cf18662f7',
+                tags: ['AI Coding', 'Claude Code', 'Claude Academy']
+            },
             {
                 id: 'cert-quizoff',
                 title: "QuizOff 2026: India's Biggest AI Quiz",
@@ -1313,11 +1328,11 @@ function initAIAgent() {
                 : '';
 
             const verifyLink = c.verifyUrl || c.image;
-            const actionsHtml = verifyLink ? `
+            const viewLink = c.pdfUrl || verifyLink;
+            const actionsHtml = (viewLink || verifyLink) ? `
                 <div class="ai-proj-actions">
-                    <a class="ai-cert-verify-btn" href="${safeHref(verifyLink)}" target="_blank" rel="noopener noreferrer">
-                        <i class="fa-solid fa-certificate"></i> View Certificate
-                    </a>
+                    ${viewLink ? `<a class="ai-cert-verify-btn" href="${safeHref(viewLink)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid ${c.pdfUrl ? 'fa-file-pdf' : 'fa-certificate'}"></i> View Certificate</a>` : ''}
+                    ${c.pdfUrl && verifyLink && verifyLink !== c.pdfUrl ? `<a class="ai-cert-verify-btn" href="${safeHref(verifyLink)}" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-certificate"></i> Verify Certificate</a>` : ''}
                 </div>
             ` : '';
 
@@ -1330,7 +1345,7 @@ function initAIAgent() {
                                 <strong>${escapeHtml(c.title)}</strong>
                                 <span class="ai-cert-cat-badge">${escapeHtml((c.category || 'cert').toUpperCase())} · #${idx + 1}</span>
                             </div>
-                            <div class="ai-about-item-sub">${escapeHtml(c.issuer || 'Verified Certification')}</div>
+                            <div class="ai-about-item-sub">${escapeHtml(c.issuer || 'Verified Certification')}${c.date ? ` · ${escapeHtml(c.date)}` : ''}</div>
                         </div>
                     </div>
                     ${tagsHtml}
@@ -1553,6 +1568,13 @@ function initAIAgent() {
             q === 'academic levels details' ||
             q === '10th and 12th' ||
             q === '10th 12th' ||
+            q === 'graduation' ||
+            q === 'post graduation' ||
+            q === 'graduation details' ||
+            q === 'post graduation details' ||
+            q === 'graduation and post graduation' ||
+            q === 'msc it' ||
+            q === 'bsc it' ||
             q === 'degree' ||
             q === 'degrees' ||
             q === 'cgpa' ||

@@ -93,6 +93,7 @@ app.use(express.static(__dirname, {
     }
   }
 }));
+app.use('/certificates', express.static(path.join(__dirname, 'public', 'certificates')));
 app.use(cors());
 app.use(express.json({ limit: '6mb' }));
 

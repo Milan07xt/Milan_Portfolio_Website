@@ -22,11 +22,11 @@
     "coreSkills": "Python, Django, FastAPI, REST APIs, SQL, SQLite3, Git, OpenCV",
     "bestProjects": "Face Recognition Attendance, Gym Management System, AI Portfolio Assistant, VIP Beauty Salon",
     "educationNote": "B.Sc. IT (Noble University, Junagadh) & M.Sc. IT (BAOU, Pursuing)",
-    "certificationsNote": "9 certificates from NASSCOM, Udemy, Microsoft, Tata, Unstop"
+    "certificationsNote": "10 certificates from Claude Academy, NASSCOM, Udemy, Microsoft, Tata, Unstop"
   },
   "stats": {
     "projects": "6+",
-    "certificates": "9+",
+    "certificates": "10+",
     "technologies": "10+",
     "cgpa": "6.35"
   },
@@ -80,23 +80,23 @@
   "education": [
     {
       "id": "edu-msc",
-      "degree": "Master of Science in Information Technology",
-      "institution": "Dr. Babasaheb Ambedkar Open University (BAOU) - Ahmedabad",
+      "degree": "Master of Science in Information Technology (M.Sc. IT)",
+      "institution": "Dr. Babasaheb Ambedkar Open University (BAOU) - Ahmedabad (Government University)",
       "period": "2026 – Present",
       "status": "PURSUING",
-      "mode": "External Mode",
+      "mode": "Post Graduation · External Mode",
       "duration": "Duration: 2 Years",
-      "description": "Advanced study in computer science, software engineering, and information technology."
+      "description": "Pursuing postgraduate specialization in Software Engineering, Advanced DBMS, Distributed Systems, AI & Data Science while gaining industry backend experience."
     },
     {
       "id": "edu-bsc",
-      "degree": "Bachelor of Science in Information Technology",
+      "degree": "Bachelor of Science in Information Technology (B.Sc. IT)",
       "institution": "Noble University, Junagadh",
       "period": "2023 – 2026",
       "status": "COMPLETED",
-      "mode": "Regular Mode",
-      "duration": "CGPA: 6.35",
-      "description": "Focused on software development, programming, data structures, database systems, and emerging technologies."
+      "mode": "Graduation · Regular Mode",
+      "duration": "3 Years · CGPA: 6.35",
+      "description": "Completed 3-year undergraduate degree focused on Python, Django, REST APIs, Data Structures, DBMS, SQL/SQLite3, Computer Networks, and OpenCV Computer Vision. Semester SGPA: Sem-1 (6.83), Sem-2 (5.67), Sem-3 (6.09), Sem-4 (6.36), Sem-5 (6.45), Sem-6 (6.67)."
     },
     {
       "id": "edu-hsc",
@@ -185,6 +185,22 @@
     }
   ],
   "certificates": [
+    {
+      "id": "cert-claude-code",
+      "title": "Claude Code in Action",
+      "issuer": "Claude Academy",
+      "category": "claude",
+      "date": "December 17, 2026",
+      "recipient": "Milan Rathod",
+      "image": "images/certificates/claude-code-in-action.svg",
+      "pdfUrl": "public/certificates/Claude_Code_in_Action_Milan_Rathod.pdf",
+      "verifyUrl": "https://academy.claude.com/verify/bc955026c0c007e2fa5b759cf18662f7",
+      "tags": [
+        "AI Coding",
+        "Claude Code",
+        "Claude Academy"
+      ]
+    },
     {
       "id": "cert-quizoff",
       "title": "QuizOff 2026: India's Biggest AI Quiz",
