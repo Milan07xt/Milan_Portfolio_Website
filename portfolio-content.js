@@ -330,8 +330,8 @@
             <div class="cgpa-graph-container">
               <h4 class="cgpa-graph-title">Semester Performance</h4>
               <div class="cgpa-graph">
-                ${semScores.map(s => `
-                  <div class="cgpa-bar-wrap">
+                ${semScores.map((s, barIdx) => `
+                  <div class="cgpa-bar-wrap" style="--bar-i: ${barIdx};">
                     <div class="cgpa-value">${s.val}</div>
                     <div class="cgpa-bar">
                       <div class="cgpa-fill" style="height: ${s.pct}%;"></div>
@@ -465,6 +465,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `academic-level-card glass-card level-${meta.color}`;
+        btn.style.setProperty('--level-i', String(idx));
         btn.dataset.eduIndex = String(idx);
         btn.innerHTML = `
           <div class="alc-top">

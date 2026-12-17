@@ -398,12 +398,16 @@
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
 
-                document.querySelectorAll('#education .timeline-item').forEach(item => {
+                document.querySelectorAll('#education .timeline-item').forEach((item, idx) => {
                     const status = (item.dataset.eduStatus || '').toLowerCase();
                     if (filter === 'all' || status === filter) {
-                        item.classList.remove('hidden');
+                        item.classList.remove('hidden', 'edu-filter-enter');
+                        void item.offsetWidth;
+                        item.style.setProperty('--delay', `${idx * 0.07}s`);
+                        item.classList.add('edu-filter-enter');
                     } else {
                         item.classList.add('hidden');
+                        item.classList.remove('edu-filter-enter');
                     }
                 });
             });
