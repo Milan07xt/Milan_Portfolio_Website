@@ -39,6 +39,15 @@
         });
     });
 
+    const recruiterContactLinks = document.querySelectorAll('.recruiter-contact a');
+    recruiterContactLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+            recruiterContactLinks.forEach((contactLink) => {
+                contactLink.classList.toggle('is-selected', contactLink === link);
+            });
+        });
+    });
+
     // ──────────────────────────────────────────────
     // 1. Custom Cursor
     // ──────────────────────────────────────────────

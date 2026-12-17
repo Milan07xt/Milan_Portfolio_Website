@@ -5586,6 +5586,36 @@ body.dark-mode .recruiter-summary-card {
   color: #e1306c;
 }
 
+.recruiter-contact .btn-primary-pill.is-selected {
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+}
+
+.recruiter-contact .btn-glass-pill.is-selected {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+}
+
+.recruiter-contact a.is-selected:nth-child(3) {
+  background: #18181b;
+  border-color: #18181b;
+}
+
+.recruiter-contact a.is-selected:nth-child(4) {
+  background: #0a66c2;
+  border-color: #0a66c2;
+}
+
+.recruiter-contact a.is-selected:nth-child(5) {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  border-color: #dc2743;
+}
+
+.recruiter-contact a.is-selected i {
+  color: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .recruiter-contact .btn-primary-pill::after {
     animation: none !important;
