@@ -5499,8 +5499,7 @@ body.dark-mode .recruiter-summary-card {
   padding-inline: 22px;
   border-radius: 999px;
   box-shadow: 0 8px 22px rgba(55, 118, 171, 0.12);
-  animation: none;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.28s ease, border-color 0.28s ease, color 0.28s ease, box-shadow 0.28s ease;
+  animation: recruiterContactFloat 4s ease-in-out infinite;
 }
 
 .recruiter-contact .btn-glass-pill {
@@ -5510,12 +5509,27 @@ body.dark-mode .recruiter-summary-card {
   -webkit-backdrop-filter: blur(14px);
 }
 
-.recruiter-contact .btn-primary-pill i,
 .recruiter-contact .btn-glass-pill i {
   width: 18px;
   font-size: 1rem;
   text-align: center;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s ease;
+  transition: transform var(--transition), color var(--transition);
+}
+
+.recruiter-contact a:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.recruiter-contact a:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.recruiter-contact a:nth-child(4) {
+  animation-delay: 0.45s;
+}
+
+.recruiter-contact a:nth-child(5) {
+  animation-delay: 0.6s;
 }
 
 .recruiter-contact a:nth-child(2) i {
@@ -5534,98 +5548,31 @@ body.dark-mode .recruiter-summary-card {
   color: #e1306c;
 }
 
-.recruiter-contact .btn-primary-pill:hover,
-.recruiter-contact .btn-primary-pill:focus-visible,
-.recruiter-contact .btn-glass-pill:hover,
-.recruiter-contact .btn-glass-pill:focus-visible {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.2);
-}
-
-.recruiter-contact .btn-glass-pill:hover,
-.recruiter-contact .btn-glass-pill:focus-visible {
-  background: var(--white);
+.recruiter-contact .btn-glass-pill:hover {
   border-color: rgba(37, 99, 235, 0.35);
-  color: var(--py-blue);
+  box-shadow: 0 14px 30px rgba(37, 99, 235, 0.16);
+  animation-play-state: paused;
 }
 
-.recruiter-contact .btn-primary-pill:active,
-.recruiter-contact .btn-glass-pill:active {
-  transform: translateY(-1px) scale(0.98);
+.recruiter-contact .btn-glass-pill:hover i {
+  transform: translateY(-2px) scale(1.12);
 }
 
-.recruiter-contact .btn-primary-pill::after {
-  animation: none;
-}
+@keyframes recruiterContactFloat {
 
-.recruiter-contact .btn-primary-pill:hover::after,
-.recruiter-contact .btn-primary-pill:focus-visible::after {
-  animation: recruiterContactShine 0.7s ease-out;
-}
-
-.recruiter-contact .btn-primary-pill:hover i,
-.recruiter-contact .btn-primary-pill:focus-visible i,
-.recruiter-contact .btn-glass-pill:hover i,
-.recruiter-contact .btn-glass-pill:focus-visible i {
-  transform: translateY(-1px) scale(1.14) rotate(-6deg);
-}
-
-@keyframes recruiterContactShine {
-  from {
-    left: -150%;
+  0%,
+  100% {
+    transform: translateY(0);
   }
 
-  to {
-    left: 150%;
+  50% {
+    transform: translateY(-3px);
   }
 }
 
-.recruiter-contact a[href*="instagram"]:hover,
-.recruiter-contact a[href*="instagram"]:focus-visible {
+.recruiter-contact a[href*="instagram"]:hover {
   border-color: #e1306c;
   color: #e1306c;
-}
-
-.recruiter-contact .btn-primary-pill.is-selected {
-  background: linear-gradient(135deg, #1d4ed8, #1e40af);
-}
-
-.recruiter-contact .btn-glass-pill.is-selected {
-  background: #2563eb;
-  border-color: #2563eb;
-  color: #fff;
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
-}
-
-.recruiter-contact a.is-selected:nth-child(3) {
-  background: #18181b;
-  border-color: #18181b;
-}
-
-.recruiter-contact a.is-selected:nth-child(4) {
-  background: #0a66c2;
-  border-color: #0a66c2;
-}
-
-.recruiter-contact a.is-selected:nth-child(5) {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  border-color: #dc2743;
-}
-
-.recruiter-contact a.is-selected i {
-  color: #fff;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .recruiter-contact .btn-primary-pill::after {
-    animation: none !important;
-  }
-
-  .recruiter-contact .btn-primary-pill i,
-  .recruiter-contact .btn-glass-pill i {
-    transition: none !important;
-    transform: none !important;
-  }
 }
 
 /* ═══════════════════════════════════════
