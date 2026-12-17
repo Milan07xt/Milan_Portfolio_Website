@@ -612,7 +612,7 @@
             document.getElementById('stat-total').textContent = contacts.length;
             
             // Unique emails
-            const emails = new Set(contacts.map(c => c.email.toLowerCase().trim()).filter(Boolean));
+            const emails = new Set(contacts.map(c => (c.email || '').toLowerCase().trim()).filter(Boolean));
             document.getElementById('stat-unique').textContent = emails.size;
 
             // Last submission date
@@ -621,7 +621,7 @@
                 if (latest.timestamp) {
                     const date = new Date(latest.timestamp);
                     document.getElementById('stat-last').innerHTML = `
-                        <strong>${latest.name}</strong><br>
+                        <strong>${escapeHTML(latest.name || 'Visitor')}</strong><br>
                         ${date.toLocaleDateString()} ${date.toLocaleTimeString()}
                     `;
                 } else {
@@ -655,7 +655,7 @@
                     <td class="message-cell">${escapeHTML(contact.message)}</td>
                     <td class="timestamp-cell">${timeString}</td>
                     <td>
-                        <button class="delete-btn" onclick="deleteContact(${contact.index})">
+                        <button class="delete-btn" onclick="deleteContact(${Number(contact.index) || 0})">
                             <i class="fa-solid fa-trash"></i>
                         </button>
                     </td>
@@ -667,7 +667,7 @@
         }
 
         async function deleteContact(index) {
-            if (!confirm('Are you sure you want to delete this submission row from CSV?')) return;
+            if (!confirm('Are you sure you want to delete this contact submission?')) return;
             try {
                 const res = await fetch(`${API_BASE}/api/admin/contacts/delete`, {
                     method: 'POST',

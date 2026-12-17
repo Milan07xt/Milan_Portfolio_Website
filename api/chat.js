@@ -100,12 +100,26 @@ const PORTFOLIO_DATA = {
   ],
   certificates: [
     {
+      name: "Claude Code in Action",
+      issuer: "Claude Academy",
+      date: "December 17, 2026",
+      verifyUrl: "https://academy.claude.com/verify/bc955026c0c007e2fa5b759cf18662f7",
+      pdfUrl: "certificates/Claude_Code_in_Action_Milan_Rathod.pdf",
+      tags: ["Claude Code", "Claude Academy", "AI Coding"]
+    },
+    {
       name: "Information Security Analyst",
       issuer: "Skill India Digital Hub / NASSCOM",
       tags: ["Cyber Security", "Information Security"]
     }
   ],
   education: [
+    {
+      degree: "Master of Science in Information Technology",
+      institution: "Dr. Babasaheb Ambedkar Open University (BAOU) — Ahmedabad",
+      year: "2026 - Present",
+      score: "Pursuing (External Mode)"
+    },
     {
       degree: "B.Sc. Information Technology",
       institution: "Noble University, Junagadh",
@@ -149,7 +163,7 @@ function buildSmartPortfolioReply(message, liveData) {
   const projects = (liveData && liveData.projects) || PORTFOLIO_DATA.projects;
   const certificates = (liveData && liveData.certificates) || PORTFOLIO_DATA.certificates;
   const recruiter = (liveData && liveData.recruiter) || {};
-  const stats = (liveData && liveData.stats) || { projects: '6+', certificates: '9+', technologies: '10+', cgpa: '6.35' };
+  const stats = (liveData && liveData.stats) || { projects: '6+', certificates: '10+', technologies: '10+', cgpa: '6.35' };
 
   const q = String(message || '').trim().toLowerCase();
 
@@ -270,7 +284,7 @@ async function handler(req, res) {
     const skills = (liveData && liveData.skills) || PORTFOLIO_DATA.skills;
     const projects = (liveData && liveData.projects) || PORTFOLIO_DATA.projects;
     const certificates = (liveData && liveData.certificates) || PORTFOLIO_DATA.certificates;
-    const stats = (liveData && liveData.stats) || { projects: '6+', certificates: '9+', technologies: '10+', cgpa: '6.35' };
+    const stats = (liveData && liveData.stats) || { projects: '6+', certificates: '10+', technologies: '10+', cgpa: '6.35' };
     const recruiter = (liveData && liveData.recruiter) || {};
 
     // Build the prompt with full portfolio context

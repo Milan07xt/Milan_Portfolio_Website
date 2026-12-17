@@ -2,7 +2,7 @@ import os
 import json
 from openai import OpenAI
 from dotenv import load_dotenv
-from tools import TOOLS, TOOL_FUNCTIONS
+from tools import TOOLS, TOOL_FUNCTIONS, load_json
 
 load_dotenv(override=True)
 
@@ -37,10 +37,103 @@ def get_candidate_models():
             models.append(m)
     return models
 
+def is_usable_gemini_key(api_key: str) -> bool:
+    if not api_key or not isinstance(api_key, str):
+        return False
+    trimmed = api_key.strip()
+    if not trimmed.startswith("AIza") or len(trimmed) < 30:
+        return False
+    lowered = trimmed.lower()
+    for token in ("your_", "placeholder", "example", "replace", "dummy", "changeme", "xxxx"):
+        if token in lowered:
+            return False
+    return True
+
+
+def build_portfolio_fallback_reply(user_message: str) -> str:
+    q = (user_message or "").strip().lower()
+    profile = load_json("profile.json")
+    skills = load_json("skills.json")
+    projects = load_json("projects.json")
+    certificates = load_json("certificates.json")
+    education = load_json("education.json")
+    experience = load_json("experience.json")
+    contact = load_json("contact.json")
+    resume = load_json("resume.json")
+
+    name = profile.get("name", "Milan Rathod") if isinstance(profile, dict) else "Milan Rathod"
+    role = profile.get("role", "Python / Django Developer") if isinstance(profile, dict) else "Python / Django Developer"
+    bio = profile.get("bio", "") if isinstance(profile, dict) else ""
+    location = profile.get("location", "Gujarat, India") if isinstance(profile, dict) else "Gujarat, India"
+    cert_count = len(certificates) if isinstance(certificates, list) else 10
+    proj_count = len(projects) if isinstance(projects, list) else 6
+
+    if q in ("hi", "hello", "hey", "hii", "namaste"):
+        return (
+            f"Hi! I'm **{name}'s Portfolio Assistant**. I can help with his **skills** (Python, Django, REST APIs, OpenCV), "
+            f"**projects** ({proj_count}), **education** (M.Sc. IT & B.Sc. IT), **certificates** ({cert_count}), "
+            f"**resume**, and **contact details**. What would you like to know?"
+        )
+
+    if any(k in q for k in ("certif", "claude", "achiev")):
+        lines = [f"- **{c.get('name', '')}** — {c.get('issuer', '')}" for c in (certificates if isinstance(certificates, list) else [])]
+        return f"**Certifications & Achievements ({len(lines)}):**\n" + "\n".join(lines)
+
+    if any(k in q for k in ("educat", "degree", "cgpa", "college", "university")):
+        lines = [
+            f"- **{e.get('degree', '')}** — {e.get('institution', '')} ({e.get('duration') or e.get('year', '')})"
+            for e in (education if isinstance(education, list) else [])
+        ]
+        return "**Education & Qualifications:**\n" + "\n".join(lines)
+
+    if "project" in q:
+        lines = []
+        for p in (projects if isinstance(projects, list) else []):
+            tech = ", ".join(p.get("technologies", []))
+            link = p.get("live_demo") or p.get("code_link") or ""
+            suffix = f" — [View]({link})" if link else ""
+            lines.append(f"- **{p.get('name', '')}** ({tech}): {p.get('description', '')}{suffix}")
+        return f"**Featured Projects ({len(lines)}):**\n" + "\n".join(lines)
+
+    if any(k in q for k in ("skill", "tech", "stack", "python", "django")):
+        lines = []
+        if isinstance(skills, dict):
+            for group, items in skills.items():
+                formatted = ", ".join(f"{i.get('name', '')} ({i.get('proficiency', '')})" for i in items)
+                lines.append(f"- **{group}**: {formatted}")
+        return "**Technical Skills:**\n" + "\n".join(lines)
+
+    if any(k in q for k in ("experien", "intern", "work", "job")):
+        lines = [
+            f"- **{e.get('title', '')}** — {e.get('organization', '')} ({e.get('duration', '')}): {e.get('description', '')}"
+            for e in (experience if isinstance(experience, list) else [])
+        ]
+        return "**Experience:**\n" + "\n".join(lines)
+
+    if "resume" in q or "cv" in q:
+        dl = resume.get("download_link", "resume/Milankumar_Rathod_Resume.pdf") if isinstance(resume, dict) else "resume/Milankumar_Rathod_Resume.pdf"
+        return f"**Official Resume:**\n- Download or view Milan's resume PDF: [{dl}]({dl})"
+
+    if any(k in q for k in ("contact", "email", "phone", "linkedin", "github", "location")):
+        email = contact.get("email", "rathodmilan216@gmail.com") if isinstance(contact, dict) else "rathodmilan216@gmail.com"
+        phone = contact.get("phone", "+91 9327599254") if isinstance(contact, dict) else "+91 9327599254"
+        github = contact.get("github", "https://github.com/Milan07xt") if isinstance(contact, dict) else "https://github.com/Milan07xt"
+        linkedin = contact.get("linkedin", "https://linkedin.com/in/milan-rathod07/") if isinstance(contact, dict) else "https://linkedin.com/in/milan-rathod07/"
+        return f"**Contact {name}:**\n- **Email**: [{email}](mailto:{email})\n- **Phone**: {phone}\n- **GitHub**: [Milan07xt]({github})\n- **LinkedIn**: [milan-rathod07]({linkedin})"
+
+    if any(k in q for k in ("about", "who", "bio")):
+        return f"**{name}** — {role} ({location})\n\n{bio}"
+
+    return (
+        f"I can help with **{name}'s portfolio** — **Skills**, **Projects** ({proj_count}), "
+        f"**Education**, **Certificates** ({cert_count}), **Resume**, and **Contact Details**."
+    )
+
+
 def process_chat_message(user_message: str) -> str:
     api_key = os.getenv("GEMINI_API_KEY")
-    if not api_key or api_key.strip() == "" or api_key == "your_gemini_api_key_here":
-        return "⚠️ **Configuration Error:** Gemini API Key is missing. Please add your real Gemini API key to the `ai-agent/backend/.env` file and restart the server."
+    if not is_usable_gemini_key(api_key):
+        return build_portfolio_fallback_reply(user_message)
 
     candidate_models = get_candidate_models()
     client = OpenAI(
@@ -108,11 +201,7 @@ def process_chat_message(user_message: str) -> str:
                 break
 
     if rate_limit_hit:
-        return "⚠️ **Rate Limit Exceeded:** The AI assistant has reached its temporary request limit. Please wait a moment and try again, or use the contact section to reach Milan directly."
+        return build_portfolio_fallback_reply(user_message)
 
-    err_msg = str(last_exception) if last_exception else "Unknown error"
-    if "401" in err_msg or "API_KEY_INVALID" in err_msg or "unauthorized" in err_msg.lower():
-        return "⚠️ **Authentication Error:** Invalid Gemini API key. Please verify your API key in `ai-agent/backend/.env`, or use the contact section to reach Milan."
-    else:
-        return "⚠️ **The AI assistant is currently offline. Please use the contact section to reach Milan directly.**"
+    return build_portfolio_fallback_reply(user_message)
 

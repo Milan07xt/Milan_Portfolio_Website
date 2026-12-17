@@ -84,7 +84,9 @@ async function startAIAgentBackend() {
   });
 });
 
-startAIAgentBackend();
+startAIAgentBackend().catch((err) => {
+  console.error('Failed to initialize AI backend:', err.message);
+});
 // Serve static site files with no-store cache headers for HTML/JS/CSS/JSON
 app.use(express.static(__dirname, {
   setHeaders: (res, filePath) => {
@@ -93,7 +95,7 @@ app.use(express.static(__dirname, {
     }
   }
 }));
-app.use('/certificates', express.static(path.join(__dirname, 'public', 'certificates')));
+app.use('/public/certificates', express.static(path.join(__dirname, 'certificates')));
 app.use(cors());
 app.use(express.json({ limit: '6mb' }));
 
@@ -148,7 +150,7 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
 
     // Capture metadata
     const timestamp = new Date().toISOString();
-    const ipAddress = req.headers['x-forwarded-for'] || req.connection.remoteAddress || 'Unknown';
+    const ipAddress = req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || 'Unknown';
     const userAgent = req.headers['user-agent'] || 'Unknown';
     const referrer = req.headers['referer'] || req.headers['referrer'] || 'Direct';
 
@@ -234,25 +236,29 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
       `Message: ${message || 'No message'}`
     ].join('\n');
 
-    fetch('https://api.sandbox.africastalking.com/version1/messaging', {
-      method: 'POST',
-      headers: {
-        'Accept': 'application/json',
-        'Content-Type': 'application/x-www-form-urlencoded'
-      },
-      body: new URLSearchParams({
-        'username': process.env.SMS_USERNAME || 'sandbox',
-        'APIkey': process.env.SMS_API_KEY || '',
-        'recipients': '+919327599254',
-        'message': smsMessage
-      })
-    }).then(async (response) => {
-      if (response.ok) {
-        console.log('📱 SMS notification sent to 9327599254');
-      }
-    }).catch(error => {
-      // Silently fail if SMS is not configured
-    });
+    // Send SMS notification via SMS API only when real SMS_API_KEY is configured
+    const smsApiKey = (process.env.SMS_API_KEY || '').trim();
+    if (smsApiKey && !/your_|placeholder|example|dummy/i.test(smsApiKey)) {
+      fetch('https://api.sandbox.africastalking.com/version1/messaging', {
+        method: 'POST',
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/x-www-form-urlencoded'
+        },
+        body: new URLSearchParams({
+          'username': process.env.SMS_USERNAME || 'sandbox',
+          'APIkey': smsApiKey,
+          'recipients': '+919327599254',
+          'message': smsMessage
+        })
+      }).then(async (response) => {
+        if (response.ok) {
+          console.log('📱 SMS notification sent to 9327599254');
+        }
+      }).catch(() => {
+        // Silently fail if SMS service is unreachable
+      });
+    }
 
     // CallMeBot delivers a complete WhatsApp notification when CALLMEBOT_API_KEY is configured.
     if (process.env.CALLMEBOT_API_KEY) {

@@ -1,5 +1,18 @@
 [
     {
+        "name": "Claude Code in Action",
+        "issuer": "Claude Academy",
+        "date": "December 17, 2026",
+        "recipient": "Milan Rathod",
+        "pdf_url": "certificates/Claude_Code_in_Action_Milan_Rathod.pdf",
+        "verify_url": "https://academy.claude.com/verify/bc955026c0c007e2fa5b759cf18662f7",
+        "tags": [
+            "Claude Code",
+            "Claude Academy",
+            "AI Coding"
+        ]
+    },
+    {
         "name": "QuizOff 2026: India's Biggest AI Quiz",
         "issuer": "Unstop \u2022 CampusCrew",
         "tags": [

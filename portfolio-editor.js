@@ -136,7 +136,7 @@
   function fillStats(data) {
     const s = data.stats || {};
     const projCount = (data.projects && data.projects.length) ? `${data.projects.length}+` : '6+';
-    const certCount = (data.certificates && data.certificates.length) ? `${data.certificates.length}+` : '9+';
+    const certCount = (data.certificates && data.certificates.length) ? `${data.certificates.length}+` : '10+';
     const techCount = (data.skills && data.skills.length) ? `${Math.max(data.skills.length, 10)}+` : '10+';
     const statProjects = document.getElementById('statProjects');
     const statCertificates = document.getElementById('statCertificates');
@@ -310,7 +310,7 @@
       fields.append(
         createField('Certificate Name / Title', item.title, 'title', 'text', false, 'QuizOff 2026: AI Quiz'),
         createField('Issuer / Organization', item.issuer, 'issuer', 'text', false, 'Unstop · CampusCrew'),
-        createField('Category Filter (unstop / udemy / forage / nasscom / other)', item.category, 'category', 'text', false, 'nasscom'),
+        createField('Category Filter (claude / unstop / udemy / forage / nasscom / other)', item.category, 'category', 'text', false, 'claude'),
         createField('Tags (comma-separated)', (item.tags || []).join(', '), 'tags', 'text', false, 'AI Quiz, CampusCrew'),
         createField('View / Verify URL (optional)', item.verifyUrl, 'verifyUrl', 'text', true, 'images/certificates/... or https://...'),
         createField('Certificate Image URL', item.image, 'image', 'text', true, 'images/certificates/...')
@@ -384,7 +384,7 @@
     if (!value || typeof value !== 'string') return '';
     const trimmed = value.trim();
     if (!trimmed) return '';
-    if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('/') || trimmed.startsWith('images/') || trimmed.startsWith('resume/') || trimmed.startsWith('data:')) {
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('/') || trimmed.startsWith('images/') || trimmed.startsWith('resume/') || trimmed.startsWith('certificates/') || trimmed.startsWith('data:')) {
       return trimmed;
     }
     if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(trimmed)) {
@@ -509,7 +509,7 @@
     const statCgpaEl = document.getElementById('statCgpa');
     const stats = {
       projects: statProjEl ? statProjEl.value.trim() || '6+' : '6+',
-      certificates: statCertEl ? statCertEl.value.trim() || '9+' : '9+',
+      certificates: statCertEl ? statCertEl.value.trim() || '10+' : '10+',
       technologies: statTechEl ? statTechEl.value.trim() || '10+' : '10+',
       cgpa: statCgpaEl ? statCgpaEl.value.trim() || '6.35' : '6.35'
     };
@@ -644,14 +644,15 @@
         const eduSummaries = eduCards.map(c => {
           const degree = (c.querySelector('[data-field="degree"]')?.value || '').trim();
           const inst = (c.querySelector('[data-field="institution"]')?.value || '').trim();
-          return [degree, inst].filter(Boolean).join(' (');
-        }).filter(Boolean).map(s => s + ')');
+          if (degree && inst) return `${degree} (${inst})`;
+          return degree || inst;
+        }).filter(Boolean);
         document.getElementById('recruiterEducationNote').value = eduSummaries.join(' & ');
       }
 
       // 6. Certifications Note
       const certCount = document.querySelectorAll('#certificateList .card-item').length;
-      document.getElementById('recruiterCertificationsNote').value = `${certCount || 9} certificates from NASSCOM, Udemy, Microsoft, Tata, Unstop`;
+      document.getElementById('recruiterCertificationsNote').value = `${certCount || 10} certificates from Claude Academy, NASSCOM, Udemy, Microsoft, Tata, Unstop`;
 
       setStatus(saveStatus, '✓ Recruiter Mode details auto-filled from your portfolio! Click "Save and publish" to apply.', 'success');
     });
@@ -675,7 +676,7 @@
   if (autoCalcStatsBtn) {
     autoCalcStatsBtn.addEventListener('click', () => {
       const projCount = projectList.querySelectorAll('.card-item').length || 6;
-      const certCount = certificateList.querySelectorAll('.card-item').length || 9;
+      const certCount = certificateList.querySelectorAll('.card-item').length || 10;
       const skillCount = skillsList.querySelectorAll('.card-item').length || 10;
 
       let foundCgpa = '6.35';
@@ -838,6 +839,9 @@
         title: val('title'),
         issuer: val('issuer'),
         category: val('category'),
+        date: card.dataset.certDate || '',
+        recipient: card.dataset.certRecipient || '',
+        pdfUrl: card.dataset.certPdfUrl || '',
         tags: val('tags').split(',').map(s => s.trim()).filter(Boolean),
         verifyUrl: val('verifyUrl'),
         image: val('image')

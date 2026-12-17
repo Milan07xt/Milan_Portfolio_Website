@@ -477,7 +477,7 @@ function initAIAgent() {
                 date: 'December 17, 2026',
                 recipient: 'Milan Rathod',
                 image: 'images/certificates/claude-code-in-action.svg',
-                pdfUrl: 'public/certificates/Claude_Code_in_Action_Milan_Rathod.pdf',
+                pdfUrl: 'certificates/Claude_Code_in_Action_Milan_Rathod.pdf',
                 verifyUrl: 'https://academy.claude.com/verify/bc955026c0c007e2fa5b759cf18662f7',
                 tags: ['AI Coding', 'Claude Code', 'Claude Academy']
             },
@@ -797,7 +797,7 @@ function initAIAgent() {
 
                 <div class="ai-about-stats">
                     <div class="ai-about-stat"><strong>${escapeHtml(s.projects || `${projects.length || 6}+`)}</strong><span>Projects</span></div>
-                    <div class="ai-about-stat"><strong>${escapeHtml(s.certificates || `${certificates.length || 9}+`)}</strong><span>Certificates</span></div>
+                    <div class="ai-about-stat"><strong>${escapeHtml(s.certificates || `${certificates.length || 10}+`)}</strong><span>Certificates</span></div>
                     <div class="ai-about-stat"><strong>${escapeHtml(s.technologies || '10+')}</strong><span>Technologies</span></div>
                     <div class="ai-about-stat"><strong>${escapeHtml(s.cgpa || '6.35')}</strong><span>CGPA</span></div>
                 </div>
@@ -1365,7 +1365,7 @@ function initAIAgent() {
                             <h4>${escapeHtml(p.name)}'s Certifications</h4>
                             <span class="ai-about-status"><span class="status-dot"></span> ${escapeHtml(s.certificates || `${certificates.length}+`)} Verified</span>
                         </div>
-                        <div class="ai-about-role">Skill India · NASSCOM · Microsoft · Tata · Udemy · Unstop</div>
+                        <div class="ai-about-role">Claude Academy · Skill India · NASSCOM · Microsoft · Tata · Udemy · Unstop</div>
                     </div>
                 </div>
 
@@ -1926,7 +1926,7 @@ function initAIAgent() {
         }
         if (q.includes('certificate')) {
             const list = certificates.map(c => `- **${c.title}** — ${c.issuer}`).join('\n');
-            return `### Certifications & Achievements (${certificates.length || '9+'})\n${list || '9+ verified certifications from NASSCOM, Udemy, Microsoft, Tata, and Unstop.'}\n\nView all badges in [Certificates](#certificates).`;
+            return `### Certifications & Achievements (${certificates.length || '10+'})\n${list || '10+ verified certifications from Claude Academy, NASSCOM, Udemy, Microsoft, Tata, and Unstop.'}\n\nView all badges in [Certificates](#certificates).`;
         }
         if (q.includes('education')) {
             const list = education.map(e => `- **${e.degree}** — ${e.institution} (${e.period}${e.duration ? `, ${e.duration}` : ''})`).join('\n');
