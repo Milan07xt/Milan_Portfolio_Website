@@ -2984,6 +2984,11 @@ body.dark-mode .timeline-type.academic {
   margin-bottom: 48px;
 }
 
+#education .timeline-item {
+  display: block;
+  width: 100%;
+}
+
 #education .timeline-item.revealed {
   animation: edu-card-glide 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: var(--delay, 0s);
@@ -5915,10 +5920,8 @@ body.dark-mode .recruiter-summary-card {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: var(--theme-color, var(--py-blue));
   background: linear-gradient(to top, var(--theme-color, var(--py-blue)), #60A5FA);
   border-radius: 6px;
-  transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
   transform-origin: bottom center;
   animation: edu-bar-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--bar-i, 0) * 0.09s);
