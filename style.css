@@ -4352,7 +4352,13 @@ body.dark-mode .contact-cta-wrap {
  font-size: 1.1rem;
  color: var(--c, var(--py-blue));
  flex-shrink: 0;
- transition: transform var(--transition), background var(--transition);
+ transition: transform var(--transition), background var(--transition), color var(--transition);
+}
+
+.contact-info-item.is-selected .contact-info-icon {
+ background: var(--c, var(--py-blue));
+ color: #fff;
+ transform: scale(1.08);
 }
 
 .contact-info-label {

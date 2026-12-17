@@ -29,6 +29,16 @@
         });
     }
 
+    // Keep the most recently selected contact icon highlighted.
+    const contactInfoItems = document.querySelectorAll('.contact-info-item');
+    contactInfoItems.forEach((item) => {
+        item.addEventListener('click', () => {
+            contactInfoItems.forEach((contactItem) => {
+                contactItem.classList.toggle('is-selected', contactItem === item);
+            });
+        });
+    });
+
     // ──────────────────────────────────────────────
     // 1. Custom Cursor
     // ──────────────────────────────────────────────

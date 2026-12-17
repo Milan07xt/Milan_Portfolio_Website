@@ -553,12 +553,18 @@
   function renderCertificates(certList) {
     const grid = document.getElementById('certGrid');
     if (!grid || !Array.isArray(certList) || certList.length === 0) return;
+    const activeFilterBtn = document.querySelector('[data-cert-filter].active');
+    const activeFilter = activeFilterBtn ? (activeFilterBtn.dataset.certFilter || 'all').toLowerCase() : 'all';
     grid.replaceChildren();
 
     certList.forEach((cert, index) => {
       const card = document.createElement('div');
+      const cardTags = (cert.category || 'other').toLowerCase();
       card.className = 'cert-card glass-card reveal-up revealed';
-      card.dataset.certTags = (cert.category || 'other').toLowerCase();
+      card.dataset.certTags = cardTags;
+      if (activeFilter !== 'all' && !cardTags.includes(activeFilter)) {
+        card.classList.add('hidden');
+      }
       card.style.setProperty('--delay', `${(index * 0.05).toFixed(2)}s`);
 
       const imgWrap = document.createElement('div');
@@ -973,11 +979,11 @@
           }
           const serverCerts = Array.isArray(loadedContent && loadedContent.certificates) ? loadedContent.certificates : [];
           const syncedCerts = Array.isArray(parsed.content.certificates) ? parsed.content.certificates : [];
-          const certSyncKey = 'milan_cert_claude_added_v2';
+          const certSyncKey = 'milan_cert_claude_jpg_v3';
           if (!localStorage.getItem(certSyncKey)) {
-            const claudeCert = serverCerts.find(c => c && c.id === 'cert-claude-code');
-            const existingIdx = syncedCerts.findIndex(c => c && (c.id === 'cert-claude-code' || /claude code in action/i.test(c.title || '')));
+            const claudeCert = serverCerts.find(c => c && (c.id === 'cert-claude-code' || /claude code in action/i.test(c.title || '')));
             if (claudeCert) {
+              const existingIdx = syncedCerts.findIndex(c => c && (c.id === 'cert-claude-code' || /claude code in action/i.test(c.title || '')));
               if (existingIdx >= 0) {
                 parsed.content.certificates[existingIdx] = Object.assign({}, syncedCerts[existingIdx], claudeCert);
               } else {
@@ -987,8 +993,8 @@
                 parsed.content.stats.certificates = '10+';
               }
               localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
+              localStorage.setItem(certSyncKey, '1');
             }
-            localStorage.setItem(certSyncKey, '1');
           }
           loadedContent = Object.assign({}, loadedContent || {}, parsed.content);
         }
