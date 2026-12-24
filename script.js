@@ -124,10 +124,12 @@
     })();
 
     // ──────────────────────────────────────────────
-    // 3. Navbar Scroll Behavior & Active ScrollSpy
+    // 3. Navbar Scroll Behavior, Active Glider & ScrollSpy
     // ──────────────────────────────────────────────
     (function initNavbar() {
         const header = document.getElementById('navHeader');
+        const navLogo = document.querySelector('.nav-logo');
+        const navLinksContainer = document.getElementById('navLinks');
         const hamburger = document.getElementById('navHamburger');
         const drawer = document.getElementById('mobileDrawer');
         const drawerClose = document.getElementById('mobileDrawerClose');
@@ -136,6 +138,70 @@
         const navLinks = document.querySelectorAll('.nav-link');
         const sections = document.querySelectorAll('section[id]');
         const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+        // Animated Sliding Capsule Glider inside taskbar
+        let glider = null;
+        let hoveredLink = null;
+        if (navLinksContainer) {
+            glider = document.createElement('span');
+            glider.className = 'nav-pill-glider';
+            glider.setAttribute('aria-hidden', 'true');
+            navLinksContainer.prepend(glider);
+        }
+
+        function positionGlider(targetLink) {
+            if (!navLinksContainer || !glider || !targetLink) return;
+            const width = targetLink.offsetWidth;
+            const left = targetLink.offsetLeft;
+            if (!width) return;
+
+            navLinksContainer.classList.add('has-glider');
+            navLinks.forEach(l => l.classList.toggle('glider-target', l === targetLink));
+            glider.style.width = `${width}px`;
+            glider.style.transform = `translateX(${left}px)`;
+            glider.classList.add('visible');
+        }
+
+        function syncActiveGlider() {
+            const target = hoveredLink || navLinksContainer?.querySelector('.nav-link.active') || navLinks[0];
+            if (target) positionGlider(target);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                hoveredLink = link;
+                positionGlider(link);
+            });
+            link.addEventListener('click', () => {
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                hoveredLink = null;
+                positionGlider(link);
+            });
+        });
+
+        if (navLinksContainer) {
+            navLinksContainer.addEventListener('mouseleave', () => {
+                hoveredLink = null;
+                syncActiveGlider();
+            });
+        }
+
+        if (navLogo) {
+            navLogo.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+
+        syncActiveGlider();
+        window.addEventListener('load', syncActiveGlider);
+        window.addEventListener('resize', syncActiveGlider, { passive: true });
+        if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(syncActiveGlider).catch(() => {});
+        }
+        if ('ResizeObserver' in window && navLinksContainer) {
+            new ResizeObserver(syncActiveGlider).observe(navLinksContainer);
+        }
 
         // Scroll progress + back-to-top + spy
         window.addEventListener('scroll', () => {
@@ -158,15 +224,21 @@
             }
 
             // ScrollSpy
-            let current = '';
+            let current = 'home';
             sections.forEach(section => {
-                if (scrollTop >= section.offsetTop - 100) {
+                if (scrollTop >= section.offsetTop - 110) {
                     current = section.getAttribute('id');
                 }
             });
+            let activeChanged = false;
             navLinks.forEach(link => {
-                link.classList.toggle('active', link.dataset.section === current);
+                const isMatch = link.dataset.section === current;
+                if (link.classList.contains('active') !== isMatch) activeChanged = true;
+                link.classList.toggle('active', isMatch);
             });
+            if (activeChanged && !hoveredLink) {
+                syncActiveGlider();
+            }
             mobileLinks.forEach(link => {
                 const href = link.getAttribute('href');
                 link.classList.toggle('active', href === '#' + current);
@@ -612,7 +684,45 @@
         const submitBtn = document.getElementById('contactSubmitBtn');
         const successModal = document.getElementById('contactSuccessModal');
         const successClose = document.getElementById('successCloseBtn');
+        const purposeSelect = document.getElementById('contact-purpose');
+        const purposePills = document.querySelectorAll('#purposePills .purpose-pill');
+        const subjectField = document.getElementById('contact-subject');
         if (!form) return;
+
+        const subjectPlaceholderMap = {
+            'Hiring / Job Opportunity': 'e.g. Python / Django Developer role opportunity',
+            'Freelance / Project Inquiry': 'e.g. Website or custom web app project scope',
+            'Backend / API Development': 'e.g. Django / FastAPI REST API requirement',
+            'AI / ML & Automation': 'e.g. AI assistant, RAG, or automation workflow',
+            'Collaboration / Networking': 'e.g. Open-source or tech collaboration',
+            'General Inquiry': 'e.g. Question or feedback'
+        };
+
+        function syncPurposePills(value) {
+            purposePills.forEach(pill => {
+                pill.classList.toggle('active', pill.dataset.purpose === value);
+            });
+            if (subjectField && subjectPlaceholderMap[value]) {
+                subjectField.placeholder = subjectPlaceholderMap[value];
+            }
+        }
+
+        purposePills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                if (!purposeSelect) return;
+                purposeSelect.value = pill.dataset.purpose || '';
+                syncPurposePills(purposeSelect.value);
+                if (subjectField && !subjectField.value.trim()) {
+                    subjectField.value = purposeSelect.value;
+                }
+            });
+        });
+
+        if (purposeSelect) {
+            purposeSelect.addEventListener('change', () => {
+                syncPurposePills(purposeSelect.value);
+            });
+        }
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -620,12 +730,14 @@
             const nameInput = form.querySelector('[name="name"]');
             const emailInput = form.querySelector('[name="email"]');
             const numberInput = form.querySelector('[name="number"]');
+            const purposeInput = form.querySelector('[name="purpose"]');
             const subjectInput = form.querySelector('[name="subject"]');
             const messageInput = form.querySelector('[name="message"]');
 
             const name = (nameInput?.value || '').trim();
             const email = (emailInput?.value || '').trim();
             const number = (numberInput?.value || '').trim();
+            const purpose = (purposeInput?.value || '').trim();
             const subject = (subjectInput?.value || '').trim();
             const message = (messageInput?.value || '').trim();
 
@@ -645,6 +757,15 @@
                     status.className = 'form-status error';
                 }
                 emailInput?.focus();
+                return;
+            }
+
+            if (purposeInput && !purpose) {
+                if (status) {
+                    status.textContent = '✗ Please select your purpose of contact.';
+                    status.className = 'form-status error';
+                }
+                purposeInput.focus();
                 return;
             }
 
@@ -670,7 +791,8 @@
                 name,
                 email,
                 number,
-                subject: subject || 'Portfolio Contact Inquiry',
+                purpose: purpose || 'General Inquiry',
+                subject: subject || purpose || 'Portfolio Contact Inquiry',
                 message,
                 device: navigator.userAgent,
             };
@@ -678,7 +800,7 @@
             const targetEmail = (window.__PORTFOLIO_CONTENT__ && window.__PORTFOLIO_CONTENT__.profile && window.__PORTFOLIO_CONTENT__.profile.email)
                 ? window.__PORTFOLIO_CONTENT__.profile.email.trim()
                 : 'rathodmilan216@gmail.com';
-            const mailSubject = `[Portfolio Message] ${data.subject} — ${data.name}`;
+            const mailSubject = `[Portfolio — ${data.purpose}] ${data.subject} — ${data.name}`;
             const mailBody = [
                 'Hello Milan,',
                 '',
@@ -687,6 +809,7 @@
                 `Name: ${data.name}`,
                 `Email: ${data.email}`,
                 `Phone: ${data.number || 'Not provided'}`,
+                `Purpose: ${data.purpose}`,
                 `Subject: ${data.subject}`,
                 '',
                 'Message:',
@@ -699,8 +822,9 @@
             let formSubmitNotice = '';
             const isLocal = ['localhost', '127.0.0.1', '0.0.0.0'].includes(window.location.hostname);
 
-            // 1. Direct FormSubmit Email Service (Delivers directly to rathodmilan216@gmail.com)
-            let gotFormSubmitJson = false;
+            // 1. Direct FormSubmit Email Service (AJAX first, then working standard POST fallback)
+            let formSubmitAjaxDelivered = false;
+            let formSubmitIframeSubmitted = false;
             try {
                 const emailPromise = fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
                     method: 'POST',
@@ -712,11 +836,11 @@
                         name: data.name,
                         email: data.email,
                         phone: data.number || 'Not provided',
+                        purpose: data.purpose,
                         subject: data.subject,
                         message: data.message,
                         _replyto: data.email,
                         _subject: mailSubject,
-                        _url: isLocal ? 'https://milan-portfolio-website.vercel.app/' : window.location.href,
                         _template: 'table',
                         _captcha: 'false'
                     })
@@ -726,21 +850,21 @@
                 const emailRes = await Promise.race([emailPromise, timeoutPromise]);
                 if (emailRes) {
                     const emailJson = await emailRes.json().catch(() => null);
-                    if (emailJson) gotFormSubmitJson = true;
                     if (emailRes.ok && emailJson && (emailJson.success === true || emailJson.success === 'true')) {
                         delivered = true;
                         emailDelivered = true;
+                        formSubmitAjaxDelivered = true;
                     } else if (emailJson && emailJson.message) {
                         formSubmitNotice = String(emailJson.message);
-                        console.warn('FormSubmit notice:', formSubmitNotice);
+                        console.warn('FormSubmit AJAX fallback needed:', formSubmitNotice);
                     }
                 }
             } catch (emailErr) {
                 console.warn('FormSubmit email service notice:', emailErr);
             }
 
-            // Fallback: Standard FormSubmit POST via hidden iframe if /ajax/ was blocked or returned non-JSON
-            if (!gotFormSubmitJson) {
+            // Always run standard FormSubmit POST via hidden iframe whenever /ajax/ did not confirm success
+            if (!formSubmitAjaxDelivered) {
                 try {
                     let hiddenFrame = document.getElementById('formsubmitHiddenFrame');
                     if (!hiddenFrame) {
@@ -759,6 +883,7 @@
                         name: data.name,
                         email: data.email,
                         phone: data.number || 'Not provided',
+                        purpose: data.purpose,
                         subject: data.subject,
                         message: data.message,
                         _replyto: data.email,
@@ -778,7 +903,7 @@
                     tempForm.submit();
                     setTimeout(() => tempForm.remove(), 2000);
                     delivered = true;
-                    emailDelivered = true;
+                    formSubmitIframeSubmitted = true;
                 } catch (iframeErr) {
                     console.warn('FormSubmit iframe fallback notice:', iframeErr);
                 }
@@ -826,6 +951,7 @@
                     `👤 *Name:* ${data.name}\n` +
                     `📧 *Email:* ${data.email}\n` +
                     `📞 *Phone:* ${data.number || 'Not provided'}\n` +
+                    `🎯 *Purpose:* ${data.purpose}\n` +
                     `📌 *Subject:* ${data.subject}\n` +
                     `💬 *Message:* ${data.message}`
                 );
@@ -834,7 +960,7 @@
 
             if (delivered && window.__CALLMEBOT_APIKEY__) {
                 const callmebotMsg = encodeURIComponent(
-                    `Portfolio Contact from ${data.name} (${data.email}): ${data.message.substring(0, 100)}`
+                    `Portfolio Contact (${data.purpose}) from ${data.name} (${data.email}): ${data.message.substring(0, 100)}`
                 );
                 fetch(`https://api.callmebot.com/whatsapp.php?phone=919327599254&text=${callmebotMsg}&apikey=${window.__CALLMEBOT_APIKEY__}`, { mode: 'no-cors' }).catch(() => {});
             }
@@ -845,7 +971,10 @@
             if (delivered) {
                 if (emailDelivered) {
                     if (modalTitle) modalTitle.textContent = `Message Sent to ${targetEmail}!`;
-                    if (modalDesc) modalDesc.textContent = `Your message has been delivered via FormSubmit to ${targetEmail}'s mail inbox.`;
+                    if (modalDesc) modalDesc.textContent = `Your message has been delivered to ${targetEmail}'s mail inbox.`;
+                } else if (formSubmitIframeSubmitted) {
+                    if (modalTitle) modalTitle.textContent = `Message Submitted (${targetEmail})`;
+                    if (modalDesc) modalDesc.textContent = `Submitted to FormSubmit and saved in your Admin Dashboard. Check ${targetEmail} (Inbox, Spam & Promotions) for FormSubmit's activation email, or click "Open in Gmail" below.`;
                 } else if (formSubmitNotice) {
                     if (modalTitle) modalTitle.textContent = `FormSubmit Notice (${targetEmail})`;
                     if (modalDesc) modalDesc.textContent = `${formSubmitNotice} (Check ${targetEmail} Inbox & Spam for the FormSubmit confirmation link.)`;
@@ -855,6 +984,7 @@
                 }
 
                 form.reset();
+                syncPurposePills('');
                 if (successModal) {
                     successModal.classList.add('open');
                     document.body.style.overflow = 'hidden';

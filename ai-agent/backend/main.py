@@ -24,6 +24,7 @@ class ContactRequest(BaseModel):
     name: str = ""
     email: str = ""
     number: str = ""
+    purpose: str = ""
     subject: str = ""
     message: str = ""
     device: str = ""

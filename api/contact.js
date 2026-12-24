@@ -32,12 +32,17 @@ async function handler(req, res) {
   }
 
   try {
-    const { name, email, number, subject, message } = req.body || {};
+    const { name, email, number, purpose, subject, message } = req.body || {};
     
     if (!name || !email) {
         return res.status(400).json({ success: false, message: 'Name and email are required' });
     }
 
+    const cleanPurpose = (purpose || '').trim();
+    const cleanSubject = (subject || '').trim();
+    const storedSubject = cleanPurpose
+      ? (cleanSubject && cleanSubject !== cleanPurpose ? `[${cleanPurpose}] ${cleanSubject}` : `[${cleanPurpose}]`)
+      : cleanSubject;
     const timestamp = new Date().toISOString();
 
     // If POSTGRES_URL is configured, try database insertion safely
@@ -52,7 +57,7 @@ async function handler(req, res) {
         await pool.query(
           `INSERT INTO contacts (name, email, number, subject, message, timestamp) 
            VALUES ($1, $2, $3, $4, $5, $6)`,
-          [name, email, number || '', subject || '', message || '', timestamp]
+          [name, email, number || '', storedSubject, message || '', timestamp]
         );
         await pool.end();
       } catch (dbError) {
@@ -64,7 +69,7 @@ async function handler(req, res) {
     if (process.env.CALLMEBOT_API_KEY) {
       try {
         const notifyMsg = encodeURIComponent(
-          `New Portfolio Message\nName: ${name}\nEmail: ${email}\nPhone: ${number || 'N/A'}\nSubject: ${subject || 'N/A'}\nMessage: ${message || 'N/A'}`
+          `New Portfolio Message\nName: ${name}\nEmail: ${email}\nPhone: ${number || 'N/A'}\nPurpose: ${cleanPurpose || 'N/A'}\nSubject: ${cleanSubject || 'N/A'}\nMessage: ${message || 'N/A'}`
         );
         fetch(`https://api.callmebot.com/whatsapp.php?phone=919327599254&text=${notifyMsg}&apikey=${encodeURIComponent(process.env.CALLMEBOT_API_KEY)}`)
           .catch(botErr => console.warn('CallMeBot notification notice:', botErr.message));
@@ -78,7 +83,8 @@ async function handler(req, res) {
       name,
       email,
       number,
-      subject,
+      purpose: cleanPurpose,
+      subject: cleanSubject,
       message,
       timestamp
     });

@@ -370,7 +370,7 @@ function initAIAgent() {
             role: 'Python Developer',
             headline: 'Python Developer building clean, scalable & intelligent digital solutions.',
             bio: 'I build reliable web applications, automation tools, APIs and software solutions using Python and modern development technologies.',
-            aboutBio: "I'm Milan Rathod, a B.Sc. IT graduate from Noble University, Junagadh. I specialize in Python backend development with a strong focus on Django, REST APIs, and backend architecture.",
+            aboutBio: "I'm Milan Rathod, a Python Developer Intern at Nityam Webtech and B.Sc. IT graduate currently pursuing M.Sc. IT at BAOU, Ahmedabad. I build reliable backend services with Python, Django, FastAPI, REST APIs, and AI/ML, focused on clean code and real-world software engineering.",
             location: 'Gujarat, India',
             email: 'rathodmilan216@gmail.com',
             phone: '+91 9327599254',

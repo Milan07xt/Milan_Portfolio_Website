@@ -143,10 +143,15 @@ initDb();
 
 app.post(['/submit-contact', '/api/contact'], async (req, res) => {
   try {
-    const { name, email, number, subject, message } = req.body || {};
+    const { name, email, number, purpose, subject, message } = req.body || {};
     if (!name || !email) {
       return res.status(400).json({ success: false, message: 'Name and email are required' });
     }
+    const cleanPurpose = (purpose || '').trim();
+    const cleanSubject = (subject || '').trim();
+    const storedSubject = cleanPurpose
+      ? (cleanSubject && cleanSubject !== cleanPurpose ? `[${cleanPurpose}] ${cleanSubject}` : `[${cleanPurpose}]`)
+      : cleanSubject;
 
     // Capture metadata
     const timestamp = new Date().toISOString();
@@ -173,7 +178,7 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
     await new Promise((resolve, reject) => {
       db.run(
         `INSERT INTO contacts (name, email, number, subject, message, timestamp) VALUES (?, ?, ?, ?, ?, ?)`,
-        [name, email, number || '', subject || '', message || '', timestamp],
+        [name, email, number || '', storedSubject, message || '', timestamp],
         function (err) {
           if (err) reject(err);
           else resolve();
@@ -182,7 +187,7 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
     }).catch(dbErr => {
       console.error('Database insert failed, falling back to CSV:', dbErr.message);
       const fs = require('fs');
-      const csvLine = `"${name.replace(/"/g, '""')}","${email.replace(/"/g, '""')}","${(number || '').replace(/"/g, '""')}","${(subject || '').replace(/"/g, '""')}","${(message || '').replace(/"/g, '""')}","${timestamp}"\n`;
+      const csvLine = `"${name.replace(/"/g, '""')}","${email.replace(/"/g, '""')}","${(number || '').replace(/"/g, '""')}","${storedSubject.replace(/"/g, '""')}","${(message || '').replace(/"/g, '""')}","${timestamp}"\n`;
       fs.appendFileSync(path.join(__dirname, 'contact.csv'), csvLine);
     });
 
@@ -220,7 +225,8 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
       name,
       email,
       number,
-      subject,
+      purpose: cleanPurpose,
+      subject: cleanSubject,
       message,
       timestamp,
       meta: { ipAddress, browser, device }
@@ -232,9 +238,10 @@ app.post(['/submit-contact', '/api/contact'], async (req, res) => {
       `Name: ${name}`,
       `Email: ${email}`,
       `Phone: ${number || 'Not provided'}`,
-      `Subject: ${subject || 'No subject'}`,
+      cleanPurpose ? `Purpose: ${cleanPurpose}` : '',
+      `Subject: ${cleanSubject || 'No subject'}`,
       `Message: ${message || 'No message'}`
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 
     // Send SMS notification via SMS API only when real SMS_API_KEY is configured
     const smsApiKey = (process.env.SMS_API_KEY || '').trim();

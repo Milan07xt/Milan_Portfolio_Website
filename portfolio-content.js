@@ -81,10 +81,50 @@
       }
     });
 
-    // Detailed About Me Bio
+    // Detailed About Me Bio & Education / Projects Summaries
     if (profile.aboutBio) {
       const aboutFirstP = document.querySelector('.about-bio p');
-      if (aboutFirstP) aboutFirstP.innerHTML = profile.aboutBio;
+      if (aboutFirstP) aboutFirstP.textContent = profile.aboutBio;
+    }
+
+    if (Array.isArray(content.education) && content.education.length > 0) {
+      const miniList = document.querySelector('#about .about-mini-list');
+      if (miniList) {
+        miniList.replaceChildren(...content.education.map(edu => {
+          const li = document.createElement('li');
+          const strong = document.createElement('strong');
+          strong.textContent = edu.degree || 'Qualification';
+          const em = document.createElement('em');
+          const meta = [edu.period, edu.duration || edu.status].filter(Boolean).join(' · ');
+          em.textContent = meta ? ` (${meta})` : '';
+          li.append(strong, document.createTextNode(` — ${edu.institution || ''}`), em);
+          return li;
+        }));
+      }
+      const eduHead = document.querySelector('#about .about-mini-box:first-child .about-mini-head span');
+      if (eduHead) {
+        eduHead.innerHTML = `<i class="fa-solid fa-graduation-cap"></i> Education Summary (${content.education.length} Levels)`;
+      }
+    }
+
+    if (Array.isArray(content.projects) && content.projects.length > 0) {
+      const projChips = document.querySelector('#about .about-proj-chips');
+      if (projChips) {
+        projChips.replaceChildren(...content.projects.map(proj => {
+          const a = document.createElement('a');
+          a.href = '#projects';
+          a.className = 'about-proj-chip';
+          const iconClass = /^fa-[a-z0-9-]+$/.test(proj.icon || '') ? proj.icon : 'fa-code';
+          const iconEl = document.createElement('i');
+          iconEl.className = `fa-solid ${iconClass}`;
+          a.append(iconEl, document.createTextNode(` ${proj.title || 'Project'}`));
+          return a;
+        }));
+      }
+      const projHead = document.querySelector('#about .about-mini-box:nth-child(2) .about-mini-head span');
+      if (projHead) {
+        projHead.innerHTML = `<i class="fa-solid fa-laptop-code"></i> Projects Summary (${content.projects.length} Built)`;
+      }
     }
 
     // Resume Download Links
@@ -996,6 +1036,13 @@
               localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
               localStorage.setItem(certSyncKey, '1');
             }
+          }
+          const aboutSyncKey = 'milan_about_summary_v2';
+          if (!localStorage.getItem(aboutSyncKey) && loadedContent && loadedContent.profile && loadedContent.profile.aboutBio) {
+            if (!parsed.content.profile) parsed.content.profile = {};
+            parsed.content.profile.aboutBio = loadedContent.profile.aboutBio;
+            localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
+            localStorage.setItem(aboutSyncKey, '1');
           }
           loadedContent = Object.assign({}, loadedContent || {}, parsed.content);
         }
