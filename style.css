@@ -183,45 +183,6 @@ button {
   }
 }
 
-/* ── Cursor ─────────────────────────────────────────────── */
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 9999;
-  transition: opacity 0.3s;
-}
-
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--py-blue);
-  transform: translate(-50%, -50%);
-}
-
-.cursor-ring {
-  width: 36px;
-  height: 36px;
-  border: 2px solid rgba(55, 118, 171, 0.4);
-  transform: translate(-50%, -50%);
-  transition: width 0.2s, height 0.2s, border-color 0.2s;
-}
-
-.cursor-ring.hovering {
-  width: 52px;
-  height: 52px;
-  border-color: rgba(55, 118, 171, 0.7);
-}
-
-@media (hover: none) {
-
-  .cursor-dot,
-  .cursor-ring {
-    display: none;
-  }
-}
-
 .glass-card {
   background: var(--bg-glass);
   backdrop-filter: blur(16px);

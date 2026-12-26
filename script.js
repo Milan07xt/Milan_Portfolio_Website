@@ -49,50 +49,6 @@
     });
 
     // ──────────────────────────────────────────────
-    // 1. Custom Cursor
-    // ──────────────────────────────────────────────
-    (function initCursor() {
-        if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) return;
-        const dot = document.getElementById('cursorDot');
-        const ring = document.getElementById('cursorRing');
-        if (!dot || !ring) return;
-
-        let mouseX = 0, mouseY = 0;
-        let ringX = 0, ringY = 0;
-
-        function animateRing() {
-            ringX += (mouseX - ringX) * 0.12;
-            ringY += (mouseY - ringY) * 0.12;
-            ring.style.left = ringX + 'px';
-            ring.style.top = ringY + 'px';
-            requestAnimationFrame(animateRing);
-        }
-        animateRing();
-
-        document.addEventListener('mousemove', (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            dot.style.left = e.clientX + 'px';
-            dot.style.top = e.clientY + 'px';
-        });
-
-        document.addEventListener('mouseover', (e) => {
-            const interactive = e.target && typeof e.target.closest === 'function'
-                ? e.target.closest('a, button, .project-card, .cert-card, .skill-node')
-                : null;
-            if (interactive) ring.classList.add('hovering');
-        });
-        document.addEventListener('mouseout', (e) => {
-            const interactive = e.target && typeof e.target.closest === 'function'
-                ? e.target.closest('a, button, .project-card, .cert-card, .skill-node')
-                : null;
-            if (interactive && (!e.relatedTarget || !interactive.contains(e.relatedTarget))) {
-                ring.classList.remove('hovering');
-            }
-        });
-    })();
-
-    // ──────────────────────────────────────────────
     // 2. Mouse Glow
     // ──────────────────────────────────────────────
     (function initMouseGlow() {
