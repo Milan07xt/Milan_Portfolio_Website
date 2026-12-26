@@ -5389,31 +5389,11 @@ body.dark-mode .contact-cta-wrap {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
-.contact-quick-btn.instagram {
-  background: linear-gradient(135deg, rgba(240, 148, 51, 0.1), rgba(220, 39, 67, 0.1), rgba(131, 58, 180, 0.1));
-  border-color: rgba(225, 48, 108, 0.3);
-  color: #C13584;
-}
-
-.contact-quick-btn.instagram i {
-  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
 .contact-quick-btn.instagram:hover {
   background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
-  background-size: 220% 220%;
-  animation: instaGradientShift 3s ease infinite;
-  border-color: transparent;
-  color: #FFFFFF;
-  box-shadow: 0 10px 26px rgba(225, 48, 108, 0.42);
-}
-
-.contact-quick-btn.instagram:hover i {
-  -webkit-text-fill-color: #FFFFFF;
-  transform: scale(1.15) rotate(-8deg);
+  border-color: #dc2743;
+  color: var(--white);
+  box-shadow: 0 8px 24px rgba(220, 39, 67, 0.35);
 }
 
 .contact-main-grid {
@@ -5712,67 +5692,6 @@ body.dark-mode .contact-info-item.is-selected {
 body.dark-mode .contact-info-icon {
   background: color-mix(in srgb, var(--c, #60A5FA) 18%, rgba(15, 23, 42, 0.9));
   border-color: color-mix(in srgb, var(--c, #60A5FA) 32%, transparent);
-}
-
-/* Signature Instagram Sunset Prism Theme, Animation & Design */
-@keyframes instaPulseAura {
-  0%, 100% {
-    box-shadow: 0 6px 18px -4px rgba(225, 48, 108, 0.38), 0 0 0 0 rgba(225, 48, 108, 0.24);
-  }
-  50% {
-    box-shadow: 0 10px 24px -4px rgba(240, 148, 51, 0.44), 0 0 0 5px rgba(225, 48, 108, 0.08);
-  }
-}
-
-.contact-info-item[data-profile-link="instagram"] {
-  background: linear-gradient(135deg, rgba(255, 241, 242, 0.85), rgba(255, 247, 237, 0.82), rgba(250, 245, 255, 0.85));
-  border-color: rgba(225, 48, 108, 0.28);
-}
-
-.contact-info-item[data-profile-link="instagram"] .contact-info-icon {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 24%, #dc2743 48%, #cc2366 72%, #bc1888 88%, #833ab4 100%) !important;
-  background-size: 220% 220% !important;
-  border-color: rgba(255, 255, 255, 0.45) !important;
-  color: #FFFFFF !important;
-  animation: instaGradientShift 4s ease infinite, instaPulseAura 2.8s ease-in-out infinite;
-}
-
-.contact-info-item[data-profile-link="instagram"] .contact-info-label {
-  color: #BE185D;
-}
-
-.contact-info-item[data-profile-link="instagram"]:hover,
-.contact-info-item[data-profile-link="instagram"].is-selected {
-  transform: translateX(7px) translateY(-2px);
-  border-color: #E1306C;
-  background: linear-gradient(135deg, #FFF1F2, #FFF7ED, #FAF5FF);
-  box-shadow: 0 14px 30px -10px rgba(225, 48, 108, 0.36);
-}
-
-.contact-info-item[data-profile-link="instagram"]:hover .contact-info-icon {
-  transform: scale(1.14) rotate(-8deg);
-  animation-duration: 1.8s, 2.2s;
-}
-
-.contact-info-item[data-profile-link="instagram"]:hover .contact-info-value {
-  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888, #833ab4);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-body.dark-mode .contact-info-item[data-profile-link="instagram"] {
-  background: linear-gradient(135deg, rgba(131, 58, 180, 0.16), rgba(225, 48, 108, 0.14), rgba(15, 23, 42, 0.8));
-  border-color: rgba(244, 114, 182, 0.3);
-}
-
-body.dark-mode .contact-info-item[data-profile-link="instagram"] .contact-info-label {
-  color: #F472B6;
-}
-
-body.dark-mode .contact-info-item[data-profile-link="instagram"]:hover {
-  background: linear-gradient(135deg, rgba(131, 58, 180, 0.24), rgba(225, 48, 108, 0.24));
-  border-color: #F472B6;
 }
 
 .contact-info-label {
@@ -7196,8 +7115,6 @@ body.dark-mode .admin-login-btn {
   .theme-toggle::before,
   .hero-social .social-btn[aria-label="Instagram"]:hover::before,
   .project-card:hover::after,
-  .contact-quick-btn.instagram:hover,
-  .contact-info-item[data-profile-link="instagram"] .contact-info-icon,
   .recruiter-contact a[href*="instagram"] i,
   .recruiter-contact a[href*="instagram"]:hover {
     animation: none !important;
