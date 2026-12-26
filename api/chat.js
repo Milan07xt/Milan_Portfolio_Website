@@ -26,8 +26,8 @@ const PORTFOLIO_DATA = {
   profile: {
     name: "Milan Rathod",
     role: "Python / Django Developer",
-    bio: "B.Sc. IT graduate building backend systems with Python and Django — REST APIs, database-driven applications, and computer-vision tools using OpenCV. Experienced in both freelance project delivery and web development internships.",
-    location: "Junagadh, Gujarat, India",
+    bio: "B.Sc. IT graduate and M.Sc. IT student who completed a Python Developer Internship at Nityam Webtech, building backend systems with Python and Django — REST APIs, database-driven applications, and computer-vision tools using OpenCV. Actively seeking developer roles in Ahmedabad, Rajkot, and across all cities in Gujarat.",
+    location: "Ahmedabad, Rajkot & All Gujarat",
     status: "Available for opportunities (open_to_work)",
     github: "https://github.com/Milan07xt",
     linkedin: "https://linkedin.com/in/milan-rathod07",
@@ -39,9 +39,9 @@ const PORTFOLIO_DATA = {
     {
       role: "Python Developer Intern",
       organization: "Nityam Webtech",
-      period: "2026 — Present",
-      type: "Internship",
-      description: "Developing backend services and web solutions using Python and Django, building robust RESTful APIs, optimizing relational databases, and collaborating on production software applications.",
+      period: "2026 · Completed",
+      type: "Internship · Completed",
+      description: "Completed Python Developer Internship developing backend services and web solutions using Python and Django, building robust RESTful APIs, optimizing relational databases, and collaborating on production software applications.",
       tech: ["Python", "Django", "REST API", "MySQL", "Git"]
     },
     {
@@ -219,8 +219,8 @@ function buildSmartPortfolioReply(message, liveData) {
     return `**Official Resume:**\n- Download or view Milan's resume PDF here: [Milankumar_Rathod_Resume.pdf](${p.resumeUrl || 'resume/Milankumar_Rathod_Resume.pdf'})\n- Summary: ${recruiter.summary || p.aboutBio || p.bio}`;
   }
 
-  if (q.includes('career') || q.includes('goal') || q.includes('gujarat') || q.includes('opportun') || q.includes('hire')) {
-    return `**Career Goals & Availability:**\n${p.name} is based in **${p.location}** and is **Open to Work** (on-site, hybrid, or remote) for **Python Developer, Django Backend Engineer, and AI/ML Developer** roles.\n\nReach out directly at **${p.email}** or **${p.phone}**.`;
+  if (q.includes('career') || q.includes('goal') || q.includes('gujarat') || q.includes('ahmedabad') || q.includes('rajkot') || q.includes('opportun') || q.includes('hire') || q.includes('job')) {
+    return `**Career Goals & Availability:**\nHaving completed his **Python Developer Internship at Nityam Webtech**, ${p.name} is **Open to Work** and actively seeking roles in **Ahmedabad, Rajkot, Gandhinagar, Vadodara, Surat, Junagadh, and across all cities in Gujarat** (on-site, hybrid, or remote) for **Python Developer, Django Backend Engineer, FastAPI, and AI/ML Developer** positions.\n\nReach out directly at **${p.email}** or **${p.phone}**.`;
   }
 
   if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('whatsapp') || q.includes('github') || q.includes('linkedin') || q.includes('instagram')) {

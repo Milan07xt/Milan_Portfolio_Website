@@ -278,7 +278,9 @@
 
       const dot = document.createElement('div');
       dot.className = 'timeline-dot';
-      const typeKey = (exp.type || '').toLowerCase();
+      const typeKey = (exp.type || '').toLowerCase().includes('intern')
+        ? 'internship'
+        : ((exp.type || '').toLowerCase().includes('freelance') ? 'freelance' : ((exp.type || '').toLowerCase().includes('academic') ? 'academic' : ''));
       const iconClass = icons[typeKey] || 'fa-solid fa-briefcase';
       dot.innerHTML = `<i class="${iconClass}"></i>`;
 
@@ -683,8 +685,21 @@
 
     const certCounter = document.querySelector('.dash-stat-num[data-dash-stat="certificates"], .dash-stat-num[data-stat="certs"]');
     if (certCounter) {
+      if (certCounter._countRaf) {
+        cancelAnimationFrame(certCounter._countRaf);
+        certCounter._countRaf = null;
+      }
       certCounter.dataset.count = certList.length;
       certCounter.textContent = certList.length;
+    }
+    const heroCertCounter = document.querySelector('.hero-stat-num[data-stat="certificates"]');
+    if (heroCertCounter) {
+      if (heroCertCounter._countRaf) {
+        cancelAnimationFrame(heroCertCounter._countRaf);
+        heroCertCounter._countRaf = null;
+      }
+      heroCertCounter.dataset.count = certList.length;
+      heroCertCounter.textContent = certList.length;
     }
   }
 
@@ -801,13 +816,21 @@
       grid.appendChild(card);
     });
 
-    const count = document.querySelector('.hero-stat-num[data-count]');
+    const count = document.querySelector('.hero-stat-num[data-stat="projects"], .hero-stat-num[data-count]');
     if (count) {
+      if (count._countRaf) {
+        cancelAnimationFrame(count._countRaf);
+        count._countRaf = null;
+      }
       count.dataset.count = projects.length;
       count.textContent = projects.length;
     }
-    const dashboardCount = document.querySelector('.dash-stat-num[data-count]');
+    const dashboardCount = document.querySelector('.dash-stat-num[data-dash-stat="projects"], .dash-stat-num[data-count]');
     if (dashboardCount) {
+      if (dashboardCount._countRaf) {
+        cancelAnimationFrame(dashboardCount._countRaf);
+        dashboardCount._countRaf = null;
+      }
       dashboardCount.dataset.count = projects.length;
       dashboardCount.textContent = projects.length;
     }
@@ -1020,27 +1043,48 @@
           }
           const serverCerts = Array.isArray(loadedContent && loadedContent.certificates) ? loadedContent.certificates : [];
           const syncedCerts = Array.isArray(parsed.content.certificates) ? parsed.content.certificates : [];
-          const certSyncKey = 'milan_cert_claude_jpg_v3';
-          if (!localStorage.getItem(certSyncKey)) {
-            const claudeCert = serverCerts.find(c => c && (c.id === 'cert-claude-code' || /claude code in action/i.test(c.title || '')));
-            if (claudeCert) {
-              const existingIdx = syncedCerts.findIndex(c => c && (c.id === 'cert-claude-code' || /claude code in action/i.test(c.title || '')));
-              if (existingIdx >= 0) {
-                parsed.content.certificates[existingIdx] = Object.assign({}, syncedCerts[existingIdx], claudeCert);
-              } else {
-                parsed.content.certificates = [claudeCert, ...syncedCerts];
+          const certSyncKey = 'milan_certs_all10_recovered_v4';
+          if (!localStorage.getItem(certSyncKey) && serverCerts.length > 0) {
+            const byKey = new Map();
+            syncedCerts.forEach(c => {
+              if (!c) return;
+              const k = c.id || (c.title || '').toLowerCase();
+              if (k) byKey.set(k, c);
+            });
+            const mergedCerts = serverCerts.map(sc => {
+              if (!sc) return sc;
+              const k = sc.id || (sc.title || '').toLowerCase();
+              const existing = k ? byKey.get(k) : null;
+              if (existing) {
+                byKey.delete(k);
+                return Object.assign({}, existing, sc);
               }
-              if (parsed.content.stats && parsed.content.stats.certificates === '9+') {
-                parsed.content.stats.certificates = '10+';
-              }
-              localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
-              localStorage.setItem(certSyncKey, '1');
-            }
+              return sc;
+            });
+            byKey.forEach(extra => mergedCerts.push(extra));
+            parsed.content.certificates = mergedCerts;
+            if (!parsed.content.stats) parsed.content.stats = {};
+            parsed.content.stats.certificates = `${mergedCerts.length}+`;
+            localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
+            localStorage.setItem(certSyncKey, '1');
           }
-          const aboutSyncKey = 'milan_about_summary_v2';
-          if (!localStorage.getItem(aboutSyncKey) && loadedContent && loadedContent.profile && loadedContent.profile.aboutBio) {
+          const aboutSyncKey = 'milan_exp_nityam_gujarat_v5';
+          if (!localStorage.getItem(aboutSyncKey) && loadedContent) {
             if (!parsed.content.profile) parsed.content.profile = {};
-            parsed.content.profile.aboutBio = loadedContent.profile.aboutBio;
+            if (loadedContent.profile) {
+              if (loadedContent.profile.aboutBio) parsed.content.profile.aboutBio = loadedContent.profile.aboutBio;
+              if (loadedContent.profile.location) parsed.content.profile.location = loadedContent.profile.location;
+            }
+            if (loadedContent.recruiter) {
+              parsed.content.recruiter = Object.assign({}, parsed.content.recruiter || {}, loadedContent.recruiter);
+            }
+            if (Array.isArray(loadedContent.experiences)) {
+              const serverNityam = loadedContent.experiences.find(e => e && (e.id === 'exp-nityam' || /nityam/i.test(e.company || '')));
+              if (serverNityam && Array.isArray(parsed.content.experiences)) {
+                const idx = parsed.content.experiences.findIndex(e => e && (e.id === 'exp-nityam' || /nityam/i.test(e.company || '')));
+                if (idx >= 0) parsed.content.experiences[idx] = serverNityam;
+              }
+            }
             localStorage.setItem('milan_portfolio_synced_content', JSON.stringify(parsed));
             localStorage.setItem(aboutSyncKey, '1');
           }

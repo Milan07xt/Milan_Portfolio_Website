@@ -320,20 +320,27 @@
         function animateCount(el) {
             const target = parseFloat(el.dataset.count || 0);
             if (Number.isNaN(target)) return;
+            if (el._countRaf) cancelAnimationFrame(el._countRaf);
             const isDecimal = el.dataset.decimal === 'true';
-            const duration = 1400;
+            const duration = 1100;
             const start = performance.now();
 
             function step(now) {
+                const liveTarget = parseFloat(el.dataset.count || target);
+                const finalTarget = Number.isNaN(liveTarget) ? target : liveTarget;
                 const pct = Math.min((now - start) / duration, 1);
                 const eased = 1 - Math.pow(1 - pct, 3);
                 el.textContent = isDecimal
-                    ? (target * eased).toFixed(2)
-                    : Math.floor(target * eased);
-                if (pct < 1) requestAnimationFrame(step);
-                else el.textContent = isDecimal ? target.toFixed(2) : target;
+                    ? (finalTarget * eased).toFixed(2)
+                    : Math.floor(finalTarget * eased);
+                if (pct < 1) {
+                    el._countRaf = requestAnimationFrame(step);
+                } else {
+                    el._countRaf = null;
+                    el.textContent = isDecimal ? finalTarget.toFixed(2) : finalTarget;
+                }
             }
-            requestAnimationFrame(step);
+            el._countRaf = requestAnimationFrame(step);
         }
 
         if (!('IntersectionObserver' in window)) {

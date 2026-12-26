@@ -370,8 +370,8 @@ function initAIAgent() {
             role: 'Python Developer',
             headline: 'Python Developer building clean, scalable & intelligent digital solutions.',
             bio: 'I build reliable web applications, automation tools, APIs and software solutions using Python and modern development technologies.',
-            aboutBio: "I'm Milan Rathod, a Python Developer Intern at Nityam Webtech and B.Sc. IT graduate currently pursuing M.Sc. IT at BAOU, Ahmedabad. I build reliable backend services with Python, Django, FastAPI, REST APIs, and AI/ML, focused on clean code and real-world software engineering.",
-            location: 'Gujarat, India',
+            aboutBio: "I'm Milan Rathod, a B.Sc. IT graduate pursuing M.Sc. IT at BAOU, Ahmedabad, who has completed a Python Developer Internship at Nityam Webtech. I build reliable backend services with Python, Django, FastAPI, REST APIs, and AI/ML, and am actively seeking roles in Ahmedabad, Rajkot, and across Gujarat.",
+            location: 'Ahmedabad, Rajkot & All Gujarat',
             email: 'rathodmilan216@gmail.com',
             phone: '+91 9327599254',
             github: 'https://github.com/Milan07xt',
@@ -381,7 +381,7 @@ function initAIAgent() {
             resumeUrl: 'resume/Milankumar_Rathod_Resume.pdf'
         },
         recruiter: {
-            role: 'Python Developer · B.Sc. IT · Gujarat, India',
+            role: 'Python Developer · B.Sc. IT · Ahmedabad, Rajkot & All Gujarat',
             summary: 'Specialized in Python backend, Django, and REST APIs. Building production-ready software solutions with clean architecture.',
             coreSkills: 'Python, Django, FastAPI, REST APIs, SQL, SQLite3, Git, OpenCV'
         },
@@ -393,11 +393,11 @@ function initAIAgent() {
         },
         experiences: [
             {
-                period: '2026 – Present',
-                type: 'Internship',
+                period: '2026 · Completed',
+                type: 'Internship · Completed',
                 role: 'Python Developer Intern',
                 company: 'Nityam Webtech',
-                description: 'Developing backend services and web solutions using Python and Django, building robust RESTful APIs, optimizing relational databases, and collaborating on production software applications.',
+                description: 'Completed Python Developer Internship developing backend services and web solutions using Python and Django, building robust RESTful APIs, optimizing relational databases, and collaborating on production software applications.',
                 technologies: ['Python', 'Django', 'REST API', 'MySQL', 'Git']
             },
             {
@@ -1830,12 +1830,12 @@ function initAIAgent() {
                         <strong>On-Site · Hybrid · Remote</strong>
                     </div>
                     <div class="ai-goal-pill">
-                        <span>Base Location</span>
-                        <strong>${escapeHtml(p.location || 'Gujarat, India')}</strong>
+                        <span>Target Cities</span>
+                        <strong>${escapeHtml(p.location || 'Ahmedabad, Rajkot & All Gujarat')}</strong>
                     </div>
                     <div class="ai-goal-pill">
                         <span>Current Track</span>
-                        <strong>M.Sc. IT + Backend Intern</strong>
+                        <strong>M.Sc. IT · Seeking Gujarat Roles</strong>
                     </div>
                 </div>
 
@@ -1936,13 +1936,13 @@ function initAIAgent() {
             return `### Official Resume\nYou can view or download Milan's latest resume directly:\n- [Download Resume PDF](${p.resumeUrl || 'resume/Milankumar_Rathod_Resume.pdf'})\n- Or jump to the [About & Resume](#about) section.`;
         }
         if (q.includes('career goals')) {
-            return `### Career Goals\nMilan is actively seeking opportunities as a **Python Developer, Django Backend Engineer, or AI/ML Developer** in Gujarat, India or remote teams where he can build clean, scalable software solutions.`;
+            return `### Career Goals\nHaving completed his Python Developer Internship at **Nityam Webtech**, Milan is actively seeking full-time opportunities as a **Python Developer, Django Backend Engineer, or AI/ML Developer** in **Ahmedabad, Rajkot, and all other cities across Gujarat** (or remote).`;
         }
         if (q.includes('gujarat opportunities')) {
-            return `### Opportunities in Gujarat\n${p.name} is based in **${p.location}** and available for Python / Django / AI roles (on-site, hybrid, or remote). Reach out via [Contact Section](#contact) or email **${p.email}**.`;
+            return `### Opportunities in Ahmedabad, Rajkot & All Gujarat\n${p.name} has completed his Nityam Webtech internship and is actively looking for Python / Django / AI Developer roles across **Ahmedabad, Rajkot, Gandhinagar, Vadodara, Surat, Junagadh, and all cities in Gujarat** (on-site, hybrid, or remote). Reach out via [Contact Section](#contact) or email **${p.email}**.`;
         }
         if (q.includes('gujarat')) {
-            return `Based in **${p.location}** (Junagadh / Rajkot / Ahmedabad tech ecosystem) and open to on-site, hybrid, and remote Python & AI software engineering opportunities.`;
+            return `Having completed his Python Developer Internship at Nityam Webtech, Milan is actively seeking Python, Django & AI roles in **Ahmedabad, Rajkot, and across all cities in Gujarat** (on-site, hybrid, or remote).`;
         }
         if (q.includes('instagram')) {
             return `Milan's Instagram account is [@milan._.07xt](${p.instagram || 'https://www.instagram.com/milan._.07xt/'}).`;

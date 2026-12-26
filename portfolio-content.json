@@ -5,7 +5,7 @@
     "role": "Python Developer",
     "headline": "Python Developer building clean, scalable & intelligent digital solutions.",
     "bio": "I build reliable web applications, automation tools, APIs and software solutions using Python and modern development technologies.",
-    "location": "Gujarat, India",
+    "location": "Ahmedabad, Rajkot & All Gujarat",
     "email": "rathodmilan216@gmail.com",
     "phone": "+91 9327599254",
     "github": "https://github.com/Milan07xt",
@@ -14,11 +14,11 @@
     "profileImage": "images/Profile.jpeg",
     "avatarImage": "images/profile-transparent.png",
     "resumeUrl": "resume/Milankumar_Rathod_Resume.pdf",
-    "aboutBio": "I'm Milan Rathod, a Python Developer Intern at Nityam Webtech and B.Sc. IT graduate currently pursuing M.Sc. IT at BAOU, Ahmedabad. I build reliable backend services with Python, Django, FastAPI, REST APIs, and AI/ML, focused on clean code and real-world software engineering."
+    "aboutBio": "I'm Milan Rathod, a B.Sc. IT graduate currently pursuing M.Sc. IT at BAOU, Ahmedabad, with completed Python Developer internship experience at Nityam Webtech. I build reliable backend services with Python, Django, FastAPI, REST APIs, and AI/ML, and I'm actively looking for full-time opportunities in Ahmedabad, Rajkot, and across all cities in Gujarat."
   },
   "recruiter": {
-    "role": "Python Developer · B.Sc. IT · Gujarat, India",
-    "summary": "Specialized in Python backend, Django, and REST APIs. Building production-ready software solutions with clean architecture.",
+    "role": "Python Developer · B.Sc. IT · Ahmedabad, Rajkot & All Gujarat",
+    "summary": "Completed Python Developer Internship at Nityam Webtech. Specialized in Python backend, Django, FastAPI, and REST APIs. Actively seeking developer opportunities in Ahmedabad, Rajkot, and across all cities in Gujarat.",
     "coreSkills": "Python, Django, FastAPI, REST APIs, SQL, SQLite3, Git, OpenCV",
     "bestProjects": "Face Recognition Attendance, Gym Management System, AI Portfolio Assistant, VIP Beauty Salon",
     "educationNote": "B.Sc. IT (Noble University, Junagadh) & M.Sc. IT (BAOU, Pursuing)",
@@ -33,11 +33,11 @@
   "experiences": [
     {
       "id": "exp-nityam",
-      "period": "2026 – Present",
-      "type": "Internship",
+      "period": "2026 · Completed",
+      "type": "Internship · Completed",
       "role": "Python Developer Intern",
       "company": "Nityam Webtech",
-      "description": "Developing backend services and web solutions using Python and Django, building robust RESTful APIs, optimizing relational databases, and collaborating on production software applications.",
+      "description": "Completed Python & Django internship developing backend services and web solutions, building robust RESTful APIs, optimizing relational databases (MySQL), and collaborating on production software applications.",
       "technologies": [
         "Python",
         "Django",
