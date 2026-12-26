@@ -813,7 +813,7 @@
         });
         const detailsButton = document.createElement('button');
         detailsButton.type = 'button';
-        detailsButton.className = 'proj-btn proj-btn-ghost';
+        detailsButton.className = 'proj-btn proj-btn-details';
         detailsButton.innerHTML = '<i class="fa-solid fa-circle-info"></i> Details';
         detailsButton.addEventListener('click', () => {
           if (window.openAICaseStudy) window.openAICaseStudy();
@@ -829,7 +829,7 @@
         if (modalOpener && !codeLink) {
           const detailsButton = document.createElement('button');
           detailsButton.type = 'button';
-          detailsButton.className = 'proj-btn proj-btn-ghost';
+          detailsButton.className = 'proj-btn proj-btn-details';
           detailsButton.innerHTML = '<i class="fa-solid fa-circle-info"></i> Details';
           detailsButton.addEventListener('click', modalOpener);
           actions.appendChild(detailsButton);

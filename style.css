@@ -3147,6 +3147,103 @@ body.dark-mode .proj-btn-ghost:hover i {
   border-color: transparent;
 }
 
+/* Details / Case Study Button — Azure-Teal Frosted Info Capsule */
+.proj-btn-details {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 7px 15px 7px 8px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ECFEFF 0%, #EFF6FF 100%);
+  color: #0369A1;
+  border: 1.5px solid rgba(14, 165, 233, 0.34);
+  font-weight: 700;
+  box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.16), inset 0 1px 0 #FFFFFF;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.26s ease, border-color 0.26s ease, box-shadow 0.3s ease;
+}
+
+.proj-btn-details::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(125deg, #0284C7 0%, #0D9488 55%, #2563EB 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.proj-btn-details::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+  transform: translateX(-135%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.proj-btn-details i {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0284C7, #0D9488);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  box-shadow: 0 3px 8px rgba(2, 132, 199, 0.28);
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.proj-btn-details:hover {
+  color: #FFFFFF;
+  border-color: transparent;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 12px 24px -6px rgba(13, 148, 136, 0.42);
+}
+
+.proj-btn-details:hover::before {
+  transform: scaleX(1);
+}
+
+.proj-btn-details:hover::after {
+  transform: translateX(135%);
+}
+
+.proj-btn-details:hover i {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  box-shadow: none;
+  transform: scale(1.16) rotate(12deg);
+}
+
+.proj-btn-details:active {
+  transform: translateY(0) scale(0.98);
+}
+
+body.dark-mode .proj-btn-details {
+  background: linear-gradient(135deg, rgba(14, 116, 144, 0.22), rgba(30, 41, 59, 0.92));
+  border-color: rgba(56, 189, 248, 0.36);
+  color: #7DD3FC;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34);
+}
+
+body.dark-mode .proj-btn-details i {
+  background: linear-gradient(135deg, #0EA5E9, #14B8A6);
+  color: #FFFFFF;
+}
+
+body.dark-mode .proj-btn-details:hover {
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 12px 26px -6px rgba(14, 165, 233, 0.48);
+}
+
 /* 3D Tilt */
 .tilt-card {
   transform-style: preserve-3d;
@@ -7597,6 +7694,10 @@ body.dark-mode .admin-login-btn {
   .proj-btn-ghost::after,
   .proj-btn-ghost i,
   .proj-btn-ghost:hover,
+  .proj-btn-details,
+  .proj-btn-details::before,
+  .proj-btn-details::after,
+  .proj-btn-details i,
   .modal-container,
   .modal-container::before,
   .modal-overlay.open .modal-header,
