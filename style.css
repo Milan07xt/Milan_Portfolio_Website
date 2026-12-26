@@ -641,8 +641,13 @@ body.dark-mode .nav-links.has-glider .nav-link.active:not(.glider-target) {
 
 /* ── Modern Celestial Aurora Theme Toggle ── */
 @keyframes themeOrbSpin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .theme-toggle {
@@ -1612,9 +1617,17 @@ body.dark-mode .hero-social .social-btn[aria-label="GitHub"] {
 }
 
 @keyframes instaGradientShift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 .hero-social .social-btn[aria-label="Instagram"] {
@@ -3287,14 +3300,37 @@ body.dark-mode .proj-btn-ghost:hover i {
   animation-delay: calc(var(--chip-index, 0) * 0.18s);
 }
 
-.stack-chip:nth-child(2) { --chip-index: 1; }
-.stack-chip:nth-child(3) { --chip-index: 2; }
-.stack-chip:nth-child(4) { --chip-index: 3; }
-.stack-chip:nth-child(5) { --chip-index: 4; }
-.stack-chip:nth-child(6) { --chip-index: 5; }
-.stack-chip:nth-child(7) { --chip-index: 6; }
-.stack-chip:nth-child(8) { --chip-index: 7; }
-.stack-chip:nth-child(9) { --chip-index: 8; }
+.stack-chip:nth-child(2) {
+  --chip-index: 1;
+}
+
+.stack-chip:nth-child(3) {
+  --chip-index: 2;
+}
+
+.stack-chip:nth-child(4) {
+  --chip-index: 3;
+}
+
+.stack-chip:nth-child(5) {
+  --chip-index: 4;
+}
+
+.stack-chip:nth-child(6) {
+  --chip-index: 5;
+}
+
+.stack-chip:nth-child(7) {
+  --chip-index: 6;
+}
+
+.stack-chip:nth-child(8) {
+  --chip-index: 7;
+}
+
+.stack-chip:nth-child(9) {
+  --chip-index: 8;
+}
 
 .stack-chip::after {
   content: '';
@@ -4812,8 +4848,15 @@ body.dark-mode .alc-meta span {
 }
 
 @keyframes pursuingPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.25); }
-  50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12); }
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.12);
+  }
 }
 
 .alc-status.completed {
@@ -5473,19 +5516,38 @@ body.dark-mode .contact-cta-wrap {
 }
 
 .purpose-pill[data-purpose="Hiring / Job"] {
-  --pill-accent: #4F46E5; --pill-accent-2: #2563EB; --pill-tint: #EEF2FF; --pill-border: rgba(79, 70, 229, 0.3);
+  --pill-accent: #4F46E5;
+  --pill-accent-2: #2563EB;
+  --pill-tint: #EEF2FF;
+  --pill-border: rgba(79, 70, 229, 0.3);
 }
+
 .purpose-pill[data-purpose="Freelance Project"] {
-  --pill-accent: #0891B2; --pill-accent-2: #38BDF8; --pill-tint: #ECFEFF; --pill-border: rgba(8, 145, 178, 0.3);
+  --pill-accent: #0891B2;
+  --pill-accent-2: #38BDF8;
+  --pill-tint: #ECFEFF;
+  --pill-border: rgba(8, 145, 178, 0.3);
 }
+
 .purpose-pill[data-purpose="Backend / API"] {
-  --pill-accent: #059669; --pill-accent-2: #14B8A6; --pill-tint: #ECFDF5; --pill-border: rgba(5, 150, 105, 0.3);
+  --pill-accent: #059669;
+  --pill-accent-2: #14B8A6;
+  --pill-tint: #ECFDF5;
+  --pill-border: rgba(5, 150, 105, 0.3);
 }
+
 .purpose-pill[data-purpose="AI / Automation"] {
-  --pill-accent: #7C3AED; --pill-accent-2: #EC4899; --pill-tint: #F5F3FF; --pill-border: rgba(124, 58, 237, 0.3);
+  --pill-accent: #7C3AED;
+  --pill-accent-2: #EC4899;
+  --pill-tint: #F5F3FF;
+  --pill-border: rgba(124, 58, 237, 0.3);
 }
+
 .purpose-pill[data-purpose="Collaboration"] {
-  --pill-accent: #EA580C; --pill-accent-2: #F59E0B; --pill-tint: #FFF7ED; --pill-border: rgba(234, 88, 12, 0.3);
+  --pill-accent: #EA580C;
+  --pill-accent-2: #F59E0B;
+  --pill-tint: #FFF7ED;
+  --pill-border: rgba(234, 88, 12, 0.3);
 }
 
 .purpose-pill::after {
@@ -5917,6 +5979,7 @@ body.dark-mode .contact-info-icon {
     opacity: 0;
     transform: translateY(10px);
   }
+
   100% {
     opacity: 1;
     transform: translateY(0);
@@ -5989,9 +6052,17 @@ body.dark-mode .modal-container {
   animation: modalItemRise 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.modal-overlay.open .modal-body-left { animation-delay: 0.06s; }
-.modal-overlay.open .modal-arch-card { animation-delay: 0.1s; }
-.modal-overlay.open .modal-stack-card { animation-delay: 0.16s; }
+.modal-overlay.open .modal-body-left {
+  animation-delay: 0.06s;
+}
+
+.modal-overlay.open .modal-arch-card {
+  animation-delay: 0.1s;
+}
+
+.modal-overlay.open .modal-stack-card {
+  animation-delay: 0.16s;
+}
 
 .modal-close {
   position: absolute;
@@ -6263,10 +6334,29 @@ body.dark-mode .modal-stack-card {
   transition: transform 0.24s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.24s ease;
 }
 
-.modal-tags-row span:nth-child(2) { background: linear-gradient(135deg, #ECFEFF, #CFFAFE); color: #0E7490; border-color: rgba(6, 182, 212, 0.28); }
-.modal-tags-row span:nth-child(3) { background: linear-gradient(135deg, #F5F3FF, #EDE9FE); color: #6D28D9; border-color: rgba(139, 92, 246, 0.28); }
-.modal-tags-row span:nth-child(4) { background: linear-gradient(135deg, #ECFDF5, #D1FAE5); color: #047857; border-color: rgba(16, 185, 129, 0.28); }
-.modal-tags-row span:nth-child(5) { background: linear-gradient(135deg, #FFF7ED, #FFEDD5); color: #C2410C; border-color: rgba(234, 88, 12, 0.28); }
+.modal-tags-row span:nth-child(2) {
+  background: linear-gradient(135deg, #ECFEFF, #CFFAFE);
+  color: #0E7490;
+  border-color: rgba(6, 182, 212, 0.28);
+}
+
+.modal-tags-row span:nth-child(3) {
+  background: linear-gradient(135deg, #F5F3FF, #EDE9FE);
+  color: #6D28D9;
+  border-color: rgba(139, 92, 246, 0.28);
+}
+
+.modal-tags-row span:nth-child(4) {
+  background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+  color: #047857;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+.modal-tags-row span:nth-child(5) {
+  background: linear-gradient(135deg, #FFF7ED, #FFEDD5);
+  color: #C2410C;
+  border-color: rgba(234, 88, 12, 0.28);
+}
 
 .modal-tags-row span:hover {
   transform: translateY(-2px) scale(1.05);
@@ -6657,14 +6747,37 @@ body.dark-mode .recruiter-summary-card {
   }
 }
 
-.rc-chip:nth-child(1) { animation-delay: 0.03s; }
-.rc-chip:nth-child(2) { animation-delay: 0.06s; }
-.rc-chip:nth-child(3) { animation-delay: 0.09s; }
-.rc-chip:nth-child(4) { animation-delay: 0.12s; }
-.rc-chip:nth-child(5) { animation-delay: 0.15s; }
-.rc-chip:nth-child(6) { animation-delay: 0.18s; }
-.rc-chip:nth-child(7) { animation-delay: 0.21s; }
-.rc-chip:nth-child(8) { animation-delay: 0.24s; }
+.rc-chip:nth-child(1) {
+  animation-delay: 0.03s;
+}
+
+.rc-chip:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.rc-chip:nth-child(3) {
+  animation-delay: 0.09s;
+}
+
+.rc-chip:nth-child(4) {
+  animation-delay: 0.12s;
+}
+
+.rc-chip:nth-child(5) {
+  animation-delay: 0.15s;
+}
+
+.rc-chip:nth-child(6) {
+  animation-delay: 0.18s;
+}
+
+.rc-chip:nth-child(7) {
+  animation-delay: 0.21s;
+}
+
+.rc-chip:nth-child(8) {
+  animation-delay: 0.24s;
+}
 
 .rc-chip.python {
   background: rgba(55, 118, 171, 0.12);
@@ -6715,14 +6828,41 @@ body.dark-mode .rc-chip {
   color: #E2E8F0;
 }
 
-body.dark-mode .rc-chip.python { color: #93C5FD; border-color: rgba(59, 130, 246, 0.38); }
-body.dark-mode .rc-chip.django { color: #6EE7B7; border-color: rgba(16, 185, 129, 0.38); }
-body.dark-mode .rc-chip.fastapi { color: #67E8F9; border-color: rgba(6, 182, 212, 0.38); }
-body.dark-mode .rc-chip.restapis { color: #C4B5FD; border-color: rgba(139, 92, 246, 0.38); }
+body.dark-mode .rc-chip.python {
+  color: #93C5FD;
+  border-color: rgba(59, 130, 246, 0.38);
+}
+
+body.dark-mode .rc-chip.django {
+  color: #6EE7B7;
+  border-color: rgba(16, 185, 129, 0.38);
+}
+
+body.dark-mode .rc-chip.fastapi {
+  color: #67E8F9;
+  border-color: rgba(6, 182, 212, 0.38);
+}
+
+body.dark-mode .rc-chip.restapis {
+  color: #C4B5FD;
+  border-color: rgba(139, 92, 246, 0.38);
+}
+
 body.dark-mode .rc-chip.sql,
-body.dark-mode .rc-chip.sqlite3 { color: #FCD34D; border-color: rgba(245, 158, 11, 0.38); }
-body.dark-mode .rc-chip.git { color: #FCA5A5; border-color: rgba(239, 68, 68, 0.35); }
-body.dark-mode .rc-chip.opencv { color: #A5B4FC; border-color: rgba(99, 102, 241, 0.38); }
+body.dark-mode .rc-chip.sqlite3 {
+  color: #FCD34D;
+  border-color: rgba(245, 158, 11, 0.38);
+}
+
+body.dark-mode .rc-chip.git {
+  color: #FCA5A5;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+body.dark-mode .rc-chip.opencv {
+  color: #A5B4FC;
+  border-color: rgba(99, 102, 241, 0.38);
+}
 
 .recruiter-projects-list {
   display: flex;
