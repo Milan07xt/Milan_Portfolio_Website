@@ -422,6 +422,33 @@
         `;
       }
 
+      const rawDuration = String(edu.duration || '').trim();
+      const rawMode = String(edu.mode || 'Regular').trim();
+      const cleanMode = rawMode.includes('·')
+        ? rawMode.split('·').pop().replace(/\s*Mode$/i, '').trim()
+        : rawMode.replace(/^(Higher Secondary|Secondary School)\s*\(([^)]+)\)$/i, '$2 · GSEB');
+      const statusTitle = statusClass === 'pursuing' ? 'Pursuing' : 'Completed';
+      const detailBoxes = [];
+
+      if (/CGPA:/i.test(rawDuration) && rawDuration.includes('·')) {
+        const [durPart, resPart] = rawDuration.split('·').map(s => s.trim());
+        const cgpaVal = resPart.replace(/^CGPA:\s*/i, '').trim();
+        detailBoxes.push({ icon: 'fa-regular fa-calendar', label: 'Duration', val: durPart });
+        detailBoxes.push({ icon: 'fa-solid fa-award', label: 'Result', val: `${cgpaVal} CGPA` });
+        detailBoxes.push({ icon: 'fa-solid fa-book-open', label: 'Mode', val: cleanMode || 'Regular' });
+        detailBoxes.push({ icon: 'fa-solid fa-graduation-cap', label: 'Status', val: statusTitle });
+      } else if (/^Result:/i.test(rawDuration)) {
+        const resVal = rawDuration.replace(/^Result:\s*/i, '').trim();
+        detailBoxes.push({ icon: 'fa-solid fa-award', label: 'Result', val: resVal });
+        detailBoxes.push({ icon: 'fa-solid fa-book-open', label: 'Level', val: cleanMode || 'Completed' });
+        detailBoxes.push({ icon: 'fa-solid fa-graduation-cap', label: 'Status', val: statusTitle });
+      } else {
+        const durVal = rawDuration.replace(/^Duration:\s*/i, '').trim();
+        if (durVal) detailBoxes.push({ icon: 'fa-regular fa-calendar', label: 'Duration', val: durVal });
+        detailBoxes.push({ icon: 'fa-solid fa-book-open', label: 'Mode', val: cleanMode || 'Regular' });
+        detailBoxes.push({ icon: 'fa-solid fa-graduation-cap', label: 'Status', val: statusTitle });
+      }
+
       card.innerHTML = `
         <div class="edu-card-left">
           <div class="edu-card-badge ${badgeColor}">
@@ -441,11 +468,9 @@
           </div>
           <div class="edu-card-school">${edu.institution || ''}</div>
           <p class="edu-desc">${edu.description || ''}</p>
-          ${edu.duration ? `
+          ${detailBoxes.length ? `
             <div class="edu-details-row">
-              <div class="detail-item"><i class="fa-regular fa-calendar"></i><div><span>Details</span><strong>${edu.duration}</strong></div></div>
-              <div class="detail-item"><i class="fa-solid fa-book-open"></i><div><span>Mode</span><strong>${edu.mode || 'Regular'}</strong></div></div>
-              <div class="detail-item"><i class="fa-solid fa-graduation-cap"></i><div><span>Status</span><strong>${edu.status || 'Completed'}</strong></div></div>
+              ${detailBoxes.map(b => `<div class="detail-item"><i class="${b.icon}"></i><div><span>${b.label}</span><strong>${b.val}</strong></div></div>`).join('')}
             </div>
           ` : ''}
         </div>

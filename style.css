@@ -4155,38 +4155,44 @@ body.dark-mode .timeline-node {
 
 .edu-details-row {
   display: flex;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: auto;
 }
 
 .detail-item {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   background: var(--bg-sec);
-  padding: 12px 16px;
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  padding: 11px 14px;
   border-radius: 14px;
-  flex: 1;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  flex: 1 1 125px;
+  min-width: 115px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.25s ease;
 }
 
 .detail-item:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
 }
 
 .detail-item i {
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   color: var(--theme-color, #3B82F6);
+  flex-shrink: 0;
 }
 
 .detail-item div {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .detail-item span {
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   color: var(--text-muted);
   font-weight: 600;
   text-transform: uppercase;
@@ -4194,16 +4200,23 @@ body.dark-mode .timeline-node {
 }
 
 .detail-item strong {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-primary);
   font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+body.dark-mode .detail-item {
+  background: rgba(15, 23, 42, 0.65);
+  border-color: rgba(148, 163, 184, 0.16);
 }
 
 /* ── Card Right (Scores / Subjects) ───── */
 .edu-card-right {
-  width: 260px;
+  width: 240px;
   border-left: 1px dashed rgba(0, 0, 0, 0.08);
-  padding-left: 30px;
+  padding-left: 24px;
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
