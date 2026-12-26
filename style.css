@@ -3044,34 +3044,38 @@ body.dark-mode .project-card-desc {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: 7px 15px 7px 8px;
-  border-radius: 12px;
-  background: #FFFFFF;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
   color: #0F172A;
-  border: 1.5px solid rgba(15, 23, 42, 0.22);
+  border: 1.5px solid rgba(148, 163, 184, 0.55);
   font-weight: 700;
-  box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.1), inset 0 -1px 0 rgba(15, 23, 42, 0.06);
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.26s ease, border-color 0.26s ease, box-shadow 0.3s ease;
+  box-shadow: 0 3px 10px -3px rgba(15, 23, 42, 0.08), inset 0 1px 0 #FFFFFF;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.28s ease, color 0.26s ease, border-color 0.28s ease, box-shadow 0.3s ease;
 }
 
 .proj-btn-ghost::before {
   content: '';
   position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #000000 0%, #111827 100%);
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10B981, #06B6D4);
   transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: -1;
+  transform-origin: center;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
 }
 
 .proj-btn-ghost::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.28) 50%, transparent 80%);
+  background: linear-gradient(115deg, transparent 20%, rgba(16, 185, 129, 0.14) 50%, transparent 80%);
   transform: translateX(-135%);
-  transition: transform 0.65s ease;
+  transition: transform 0.6s ease;
   pointer-events: none;
   z-index: -1;
 }
@@ -3079,24 +3083,18 @@ body.dark-mode .project-card-desc {
 .proj-btn-ghost i {
   position: relative;
   z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
-  background: #000000;
-  color: #FFFFFF;
-  font-size: 0.78rem;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);
-  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.26s ease, color 0.26s ease, box-shadow 0.26s ease;
+  background: transparent;
+  color: #000000;
+  font-size: 0.95rem;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.24s ease;
 }
 
 .proj-btn-ghost:hover {
-  color: #FFFFFF;
-  border-color: #000000;
-  transform: translateY(-2px) scale(1.03);
-  box-shadow: 0 10px 22px -6px rgba(0, 0, 0, 0.38);
+  background: linear-gradient(135deg, #ECFDF5 0%, #F0FDFA 100%);
+  color: #065F46;
+  border-color: rgba(16, 185, 129, 0.55);
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 10px 22px -6px rgba(16, 185, 129, 0.28);
 }
 
 .proj-btn-ghost:hover::before {
@@ -3108,10 +3106,8 @@ body.dark-mode .project-card-desc {
 }
 
 .proj-btn-ghost:hover i {
-  background: #FFFFFF;
   color: #000000;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-  transform: scale(1.08);
+  transform: scale(1.18) rotate(-12deg);
 }
 
 .proj-btn-ghost:active {
@@ -3119,32 +3115,29 @@ body.dark-mode .project-card-desc {
 }
 
 body.dark-mode .proj-btn-ghost {
-  background: #0B1120;
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #F8FAFC;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38);
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(148, 163, 184, 0.28);
+  color: #F1F5F9;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.34);
 }
 
 body.dark-mode .proj-btn-ghost::before {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 100%);
+  background: linear-gradient(90deg, #34D399, #22D3EE);
 }
 
 body.dark-mode .proj-btn-ghost i {
-  background: #000000;
   color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 body.dark-mode .proj-btn-ghost:hover {
-  color: #000000;
-  border-color: #FFFFFF;
-  box-shadow: 0 10px 24px -6px rgba(255, 255, 255, 0.28);
+  background: rgba(16, 185, 129, 0.16);
+  color: #6EE7B7;
+  border-color: rgba(52, 211, 153, 0.55);
+  box-shadow: 0 10px 24px -6px rgba(16, 185, 129, 0.3);
 }
 
 body.dark-mode .proj-btn-ghost:hover i {
-  background: #000000;
   color: #FFFFFF;
-  border-color: transparent;
 }
 
 /* Details / Case Study Button — Azure-Teal Frosted Info Capsule */
