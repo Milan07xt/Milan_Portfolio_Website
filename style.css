@@ -6616,6 +6616,26 @@ body.dark-mode .form-field select {
   box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--c, #2563EB) 55%, transparent);
 }
 
+.contact-info-item[data-profile-link="email"] .contact-info-icon {
+  --c: #EA4335;
+  background: rgba(234, 67, 53, 0.12);
+  border-color: rgba(234, 67, 53, 0.28);
+  color: #EA4335;
+}
+
+.contact-info-item[data-profile-link="email"]:hover {
+  border-color: #EA4335;
+  box-shadow: 0 10px 24px -10px rgba(234, 67, 53, 0.38);
+}
+
+.contact-info-item[data-profile-link="email"]:hover .contact-info-icon,
+.contact-info-item[data-profile-link="email"].is-selected .contact-info-icon {
+  background: linear-gradient(135deg, #EA4335, #DC2626);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 8px 20px -4px rgba(234, 67, 53, 0.52);
+}
+
 .contact-info-item[data-profile-link="instagram"] .contact-info-icon {
   background: linear-gradient(135deg, rgba(253, 244, 151, 0.24), rgba(253, 89, 73, 0.14), rgba(214, 36, 159, 0.16), rgba(40, 90, 235, 0.14));
   border-color: rgba(214, 36, 159, 0.32);
