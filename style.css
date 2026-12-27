@@ -2750,9 +2750,31 @@ body.dark-mode .about-info-card:hover .info-card-icon {
 
 @keyframes googleMapPinBounce {
   0% { transform: translateY(0) scale(1); }
-  35% { transform: translateY(-5px) scale(1.16); }
-  70% { transform: translateY(1px) scale(1.06); }
-  100% { transform: translateY(-1px) scale(1.12); }
+  35% { transform: translateY(-5px) scale(1.18) rotate(-3deg); }
+  70% { transform: translateY(1px) scale(1.06) rotate(2deg); }
+  100% { transform: translateY(-1px) scale(1.12) rotate(0deg); }
+}
+
+@keyframes gmapSonarPing {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  100% { transform: scale(1.45); opacity: 0; }
+}
+
+.gmap-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.gmap-brand-svg {
+  width: auto;
+  height: 1.15em;
+  display: block;
+  transform-origin: center bottom;
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
 }
 
 .profile-kv-list li:nth-child(2) .kv-key i {
@@ -2762,11 +2784,9 @@ body.dark-mode .about-info-card:hover .info-card-icon {
   box-shadow: 0 3px 10px -2px rgba(66, 133, 244, 0.25);
 }
 
-.profile-kv-list li:nth-child(2) .kv-key i::before {
-  background: linear-gradient(150deg, #EA4335 0% 34%, #4285F4 34% 62%, #34A853 62% 82%, #FBBC05 82% 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.profile-kv-list li:nth-child(2) .kv-key .gmap-brand-svg {
+  height: 15px;
+  filter: drop-shadow(0 1px 3px rgba(66, 133, 244, 0.22));
 }
 
 .profile-kv-list li:nth-child(2):hover {
@@ -2778,10 +2798,10 @@ body.dark-mode .about-info-card:hover .info-card-icon {
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
     conic-gradient(from 90deg, #EA4335, #4285F4, #34A853, #FBBC05, #EA4335) border-box;
   transform: scale(1.12);
-  box-shadow: 0 6px 16px -3px rgba(66, 133, 244, 0.42), 0 3px 10px -2px rgba(234, 67, 53, 0.25);
+  box-shadow: 0 6px 16px -3px rgba(66, 133, 244, 0.42), 0 3px 10px -2px rgba(52, 168, 83, 0.24);
 }
 
-.profile-kv-list li:nth-child(2):hover .kv-key i::before {
+.profile-kv-list li:nth-child(2):hover .gmap-brand-svg {
   animation: googleMapPinBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
@@ -7098,20 +7118,29 @@ body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contac
   box-shadow: 0 10px 24px -4px rgba(214, 36, 159, 0.5), 0 4px 12px -2px rgba(253, 89, 73, 0.35);
 }
 
-/* Google Maps 4-Color Theme, Map-Tile Design & Pin-Drop Bounce */
+/* Google Maps 4-Color Theme, Conic Map-Tile & Pin-Drop Bounce */
 .contact-info-item[data-profile-link="location"] .contact-info-icon {
   --c: #4285F4;
+  position: relative;
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
     conic-gradient(from 0deg, #EA4335 0deg 90deg, #4285F4 90deg 180deg, #34A853 180deg 270deg, #FBBC05 270deg 360deg) border-box;
   border: 2px solid transparent;
   box-shadow: 0 6px 16px -4px rgba(66, 133, 244, 0.28), 0 3px 8px -2px rgba(52, 168, 83, 0.16);
 }
 
-.contact-info-item[data-profile-link="location"] .contact-info-icon i::before {
-  background: linear-gradient(150deg, #EA4335 0% 34%, #4285F4 34% 62%, #34A853 62% 82%, #FBBC05 82% 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+.contact-info-item[data-profile-link="location"] .contact-info-icon::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 17px;
+  border: 2px solid rgba(66, 133, 244, 0.45);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.contact-info-item[data-profile-link="location"] .contact-info-icon .gmap-brand-svg {
+  height: 23px;
+  filter: drop-shadow(0 2px 5px rgba(66, 133, 244, 0.22));
 }
 
 .contact-info-item[data-profile-link="location"]:hover {
@@ -7125,16 +7154,22 @@ body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contac
     conic-gradient(from 90deg, #EA4335, #4285F4, #34A853, #FBBC05, #EA4335) border-box !important;
   border: 2px solid transparent !important;
   transform: scale(1.12);
-  box-shadow: 0 10px 24px -4px rgba(66, 133, 244, 0.44), 0 4px 12px -2px rgba(234, 67, 53, 0.28);
+  box-shadow: 0 10px 24px -4px rgba(66, 133, 244, 0.44), 0 4px 12px -2px rgba(52, 168, 83, 0.28);
 }
 
-.contact-info-item[data-profile-link="location"]:hover .contact-info-icon i::before,
-.contact-info-item[data-profile-link="location"].is-selected .contact-info-icon i::before {
+.contact-info-item[data-profile-link="location"]:hover .contact-info-icon::after,
+.contact-info-item[data-profile-link="location"].is-selected .contact-info-icon::after {
+  animation: gmapSonarPing 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-info-item[data-profile-link="location"]:hover .gmap-brand-svg,
+.contact-info-item[data-profile-link="location"].is-selected .gmap-brand-svg {
   animation: googleMapPinBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 body.dark-mode .contact-info-item[data-profile-link="location"] .contact-info-icon,
-body.dark-mode .contact-info-item[data-profile-link="location"]:hover .contact-info-icon {
+body.dark-mode .contact-info-item[data-profile-link="location"]:hover .contact-info-icon,
+body.dark-mode .contact-info-item[data-profile-link="location"].is-selected .contact-info-icon {
   background: linear-gradient(#0F172A, #0F172A) padding-box,
     conic-gradient(from 0deg, #EA4335 0deg 90deg, #4285F4 90deg 180deg, #34A853 180deg 270deg, #FBBC05 270deg 360deg) border-box !important;
 }
@@ -9036,8 +9071,11 @@ body.dark-mode .admin-login-btn {
   .purpose-pill,
   .contact-info-item,
   .contact-info-icon,
-  .contact-info-item[data-profile-link="location"]:hover .contact-info-icon i::before,
-  .profile-kv-list li:nth-child(2):hover .kv-key i::before,
+  .gmap-brand-svg,
+  .contact-info-item[data-profile-link="location"] .contact-info-icon::after,
+  .contact-info-item[data-profile-link="location"]:hover .gmap-brand-svg,
+  .contact-info-item[data-profile-link="location"].is-selected .gmap-brand-svg,
+  .profile-kv-list li:nth-child(2):hover .gmap-brand-svg,
   .gmail-brand-svg,
   .contact-info-item[data-profile-link="email"]:hover .gmail-brand-svg,
   .profile-kv-list li:nth-child(3):hover .gmail-brand-svg,
