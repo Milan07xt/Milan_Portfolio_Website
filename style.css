@@ -2679,7 +2679,32 @@ body.dark-mode .about-info-card:hover .info-card-icon {
 .profile-kv-list li:nth-child(3) { --kv-c: #EA4335; }
 .profile-kv-list li:nth-child(4) { --kv-c: #111827; }
 .profile-kv-list li:nth-child(5) { --kv-c: #0a66c2; }
-.profile-kv-list li:nth-child(6) { --kv-c: #e1306c; }
+.profile-kv-list li:nth-child(6) { --kv-c: #d6249f; }
+
+.profile-kv-list li:nth-child(6) .kv-key i {
+  background: linear-gradient(135deg, rgba(253, 244, 151, 0.28), rgba(253, 89, 73, 0.16), rgba(214, 36, 159, 0.18), rgba(40, 90, 235, 0.16));
+  border-color: rgba(214, 36, 159, 0.34);
+  color: #d6249f;
+}
+
+.profile-kv-list li:nth-child(6):hover {
+  border-color: rgba(214, 36, 159, 0.55);
+  box-shadow: 0 8px 22px -8px rgba(214, 36, 159, 0.34), 0 4px 12px -4px rgba(253, 89, 73, 0.24);
+}
+
+.profile-kv-list li:nth-child(6):hover .kv-key i {
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+  color: #FFFFFF;
+  border-color: transparent;
+  box-shadow: 0 6px 16px -3px rgba(214, 36, 159, 0.48);
+}
+
+.profile-kv-list li:nth-child(6):hover .kv-link {
+  background: linear-gradient(45deg, #f09433, #dc2743, #bc1888, #285AEB);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
 body.dark-mode .profile-kv-list li {
   background: rgba(15, 23, 42, 0.65);
@@ -6583,15 +6608,24 @@ body.dark-mode .form-field select {
   box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--c, #2563EB) 55%, transparent);
 }
 
+.contact-info-item[data-profile-link="instagram"] .contact-info-icon {
+  background: linear-gradient(135deg, rgba(253, 244, 151, 0.24), rgba(253, 89, 73, 0.14), rgba(214, 36, 159, 0.16), rgba(40, 90, 235, 0.14));
+  border-color: rgba(214, 36, 159, 0.32);
+  color: #d6249f;
+}
+
+.contact-info-item[data-profile-link="instagram"]:hover {
+  border-color: rgba(214, 36, 159, 0.55);
+  box-shadow: 0 10px 26px -8px rgba(214, 36, 159, 0.36);
+}
+
 .contact-info-item[data-profile-link="instagram"]:hover .contact-info-icon,
 .contact-info-item[data-profile-link="instagram"].is-selected .contact-info-icon {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 24%, #dc2743 48%, #cc2366 72%, #bc1888 88%, #833ab4 100%) !important;
-  background-size: 220% 220% !important;
-  animation: instaGradientShift 2.4s ease infinite;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%) !important;
   color: #FFFFFF !important;
   border-color: transparent !important;
   transform: scale(1.14) rotate(-8deg);
-  box-shadow: 0 10px 22px -4px rgba(225, 48, 108, 0.48);
+  box-shadow: 0 10px 24px -4px rgba(214, 36, 159, 0.5), 0 4px 12px -2px rgba(253, 89, 73, 0.35);
 }
 
 .contact-info-icon {
