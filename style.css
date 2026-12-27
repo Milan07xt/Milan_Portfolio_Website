@@ -7110,58 +7110,34 @@ body.dark-mode .form-field select {
 }
 
 .contact-info-item {
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 15px;
-  padding: 10px 12px;
-  border-radius: 16px;
+  padding: 12px 14px;
+  border-radius: 18px;
   background: rgba(248, 250, 252, 0.72);
-  border: 1px solid rgba(226, 232, 240, 0.75);
+  border: 1.5px solid rgba(226, 232, 240, 0.78);
   text-decoration: none;
   transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.26s ease, border-color 0.26s ease, box-shadow 0.28s ease;
 }
 
-.contact-info-item:hover {
-  transform: translateX(4px) translateY(-1px);
-  background: #FFFFFF;
-  border-color: var(--c, #2563EB);
-  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--c, #2563EB) 35%, transparent);
-}
-
-.contact-info-item:hover .contact-info-icon {
-  transform: scale(1.08);
-  background: var(--c, var(--py-blue));
-  color: #FFFFFF;
-  box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--c, #2563EB) 55%, transparent);
-}
-
-/* Google Mail (Gmail) 4-Color Bento Card, Orbiting Rim & Envelope Pop */
-.contact-info-item[data-profile-link="email"],
-.contact-info-item[data-profile-link="location"] {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
-  padding: 12px 14px;
-}
-
-.contact-info-item[data-profile-link="email"]::before,
-.contact-info-item[data-profile-link="location"]::before {
+.contact-info-item::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.65) 50%, transparent 75%);
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.68) 50%, transparent 75%);
   transform: translateX(-110%);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
-.contact-info-item[data-profile-link="email"]:hover::before,
-.contact-info-item[data-profile-link="location"]:hover::before {
+.contact-info-item:hover::before {
   transform: translateX(110%);
 }
 
-.contact-info-item[data-profile-link="email"]::after,
-.contact-info-item[data-profile-link="location"]::after {
+.contact-info-item::after {
   content: '\2197';
   margin-left: auto;
   width: 26px;
@@ -7172,10 +7148,41 @@ body.dark-mode .form-field select {
   justify-content: center;
   font-size: 0.78rem;
   font-weight: 700;
-  opacity: 0.55;
+  opacity: 0.58;
   flex-shrink: 0;
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--c, #2563EB);
   transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, background 0.25s ease, color 0.25s ease;
 }
+
+.contact-info-item .contact-info-label {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  margin-bottom: 3px;
+}
+
+.contact-info-item:hover {
+  transform: translateX(4px) translateY(-1px);
+  background: #FFFFFF;
+  border-color: var(--c, #2563EB);
+  box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--c, #2563EB) 34%, transparent);
+}
+
+.contact-info-item:hover::after {
+  opacity: 1;
+  transform: translate(2px, -2px) scale(1.08);
+}
+
+.contact-info-item:hover .contact-info-icon {
+  transform: scale(1.08);
+  background: var(--c, var(--py-blue));
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--c, #2563EB) 55%, transparent);
+}
+
+/* Google Mail (Gmail) 4-Color Bento Card, Orbiting Rim & Envelope Pop */
 
 .contact-info-item[data-profile-link="email"] {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(254, 242, 242, 0.52));
@@ -7257,15 +7264,113 @@ body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contac
     conic-gradient(from var(--google-angle, 45deg), #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box !important;
 }
 
-.contact-info-item[data-profile-link="instagram"] .contact-info-icon {
-  background: linear-gradient(135deg, rgba(253, 244, 151, 0.24), rgba(253, 89, 73, 0.14), rgba(214, 36, 159, 0.16), rgba(40, 90, 235, 0.14));
-  border-color: rgba(214, 36, 159, 0.32);
+@keyframes phoneRingJitter {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  20% { transform: rotate(-14deg) scale(1.12); }
+  40% { transform: rotate(12deg) scale(1.14); }
+  60% { transform: rotate(-10deg) scale(1.12); }
+  80% { transform: rotate(8deg) scale(1.08); }
+}
+
+/* Emerald Phone Bento Card */
+.contact-info-item[data-profile-link="phone"] {
+  --c: #10B981;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(236, 253, 245, 0.74));
+  border-color: rgba(16, 185, 129, 0.24);
+}
+
+.contact-info-item[data-profile-link="phone"]::after {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+}
+
+.contact-info-item[data-profile-link="phone"] .contact-info-label {
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+}
+
+.contact-info-item[data-profile-link="phone"] .contact-info-icon {
+  background: linear-gradient(145deg, #FFFFFF 0%, #ECFDF5 100%) padding-box,
+    linear-gradient(135deg, #10B981, #34D399, #059669) border-box;
+  border: 2px solid transparent;
+  color: #059669;
+  box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.24);
+}
+
+.contact-info-item[data-profile-link="phone"]:hover {
+  border-color: rgba(16, 185, 129, 0.56);
+  background: linear-gradient(135deg, #FFFFFF, rgba(236, 253, 245, 0.94));
+  box-shadow: 0 12px 26px -10px rgba(16, 185, 129, 0.34);
+}
+
+.contact-info-item[data-profile-link="phone"]:hover::after {
+  background: linear-gradient(135deg, #10B981, #059669);
+  color: #FFFFFF;
+}
+
+.contact-info-item[data-profile-link="phone"]:hover .contact-info-icon,
+.contact-info-item[data-profile-link="phone"].is-selected .contact-info-icon {
+  background: linear-gradient(135deg, #10B981, #059669) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: 0 10px 22px -4px rgba(16, 185, 129, 0.44);
+}
+
+.contact-info-item[data-profile-link="phone"]:hover .contact-info-icon i,
+.contact-info-item[data-profile-link="phone"].is-selected .contact-info-icon i {
+  animation: phoneRingJitter 0.55s ease;
+}
+
+body.dark-mode .contact-info-item[data-profile-link="phone"] {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(6, 78, 59, 0.28));
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+body.dark-mode .contact-info-item[data-profile-link="phone"] .contact-info-label {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6EE7B7;
+}
+
+body.dark-mode .contact-info-item[data-profile-link="phone"] .contact-info-icon {
+  background: linear-gradient(#0F172A, #0F172A) padding-box,
+    linear-gradient(135deg, #10B981, #34D399, #059669) border-box;
+  color: #34D399;
+}
+
+/* Instagram Aurora Bento Card */
+.contact-info-item[data-profile-link="instagram"] {
+  --c: #d6249f;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(253, 242, 248, 0.72), rgba(255, 247, 237, 0.62));
+  border-color: rgba(214, 36, 159, 0.24);
+}
+
+.contact-info-item[data-profile-link="instagram"]::after {
+  background: rgba(214, 36, 159, 0.1);
   color: #d6249f;
+}
+
+.contact-info-item[data-profile-link="instagram"] .contact-info-label {
+  background: rgba(214, 36, 159, 0.1);
+  color: #BE185D;
+}
+
+.contact-info-item[data-profile-link="instagram"] .contact-info-icon {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FDF2F8 100%) padding-box,
+    radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 65%, #285AEB 95%) border-box;
+  border: 2px solid transparent;
+  color: #d6249f;
+  box-shadow: 0 6px 16px -4px rgba(214, 36, 159, 0.24);
 }
 
 .contact-info-item[data-profile-link="instagram"]:hover {
   border-color: rgba(214, 36, 159, 0.55);
-  box-shadow: 0 10px 26px -8px rgba(214, 36, 159, 0.36);
+  background: linear-gradient(135deg, #FFFFFF, rgba(253, 242, 248, 0.94));
+  box-shadow: 0 12px 26px -10px rgba(214, 36, 159, 0.36);
+}
+
+.contact-info-item[data-profile-link="instagram"]:hover::after {
+  background: linear-gradient(135deg, #f09433, #dc2743, #bc1888);
+  color: #FFFFFF;
 }
 
 .contact-info-item[data-profile-link="instagram"]:hover .contact-info-icon,
@@ -7273,8 +7378,24 @@ body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contac
   background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%) !important;
   color: #FFFFFF !important;
   border-color: transparent !important;
-  transform: scale(1.14) rotate(-8deg);
-  box-shadow: 0 10px 24px -4px rgba(214, 36, 159, 0.5), 0 4px 12px -2px rgba(253, 89, 73, 0.35);
+  transform: scale(1.08);
+  box-shadow: 0 10px 24px -4px rgba(214, 36, 159, 0.48), 0 4px 12px -2px rgba(253, 89, 73, 0.34);
+}
+
+body.dark-mode .contact-info-item[data-profile-link="instagram"] {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(131, 24, 67, 0.26));
+  border-color: rgba(244, 114, 182, 0.3);
+}
+
+body.dark-mode .contact-info-item[data-profile-link="instagram"] .contact-info-label {
+  background: rgba(214, 36, 159, 0.22);
+  color: #F9A8D4;
+}
+
+body.dark-mode .contact-info-item[data-profile-link="instagram"] .contact-info-icon {
+  background: linear-gradient(#0F172A, #0F172A) padding-box,
+    radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 65%, #285AEB 95%) border-box;
+  color: #F472B6;
 }
 
 /* Google Maps 4-Color Bento Card, Orbiting Map-Tile & Pin-Drop Bounce */
@@ -9488,10 +9609,10 @@ body.dark-mode .admin-login-btn {
   .purpose-pill,
   .contact-info-item,
   .contact-info-icon,
-  .contact-info-item[data-profile-link="email"]::before,
-  .contact-info-item[data-profile-link="location"]::before,
-  .contact-info-item[data-profile-link="email"]::after,
-  .contact-info-item[data-profile-link="location"]::after,
+  .contact-info-item::before,
+  .contact-info-item::after,
+  .contact-info-item[data-profile-link="phone"]:hover .contact-info-icon i,
+  .contact-info-item[data-profile-link="phone"].is-selected .contact-info-icon i,
   .contact-info-item[data-profile-link="email"] .contact-info-icon,
   .contact-info-item[data-profile-link="location"] .contact-info-icon,
   .profile-kv-list li:nth-child(2) .kv-key i,
