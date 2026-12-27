@@ -961,10 +961,53 @@ body.dark-mode .theme-toggle:hover i {
   color: var(--white);
 }
 
+.mobile-social-links a[aria-label="Email"] {
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 3px 10px -2px rgba(234, 67, 53, 0.24), 0 2px 6px -2px rgba(66, 133, 244, 0.2);
+}
+
 .mobile-social-links a[aria-label="Email"]:hover {
-  background: #EA4335;
-  border-color: #EA4335;
-  color: var(--white);
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
+  border-color: transparent;
+  transform: translateY(-2px) scale(1.08);
+  box-shadow: 0 8px 18px -4px rgba(234, 67, 53, 0.36), 0 4px 10px -2px rgba(66, 133, 244, 0.28);
+}
+
+body.dark-mode .mobile-social-links a[aria-label="Email"],
+body.dark-mode .mobile-social-links a[aria-label="Email"]:hover {
+  background: linear-gradient(#0F172A, #0F172A) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
+}
+
+.mobile-nav-link .gmail-icon {
+  margin-right: 2px;
+}
+
+.gmail-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.gmail-brand-svg {
+  width: 1.08em;
+  height: auto;
+  display: block;
+  transform-origin: center;
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
+}
+
+@keyframes gmailEnvelopePop {
+  0% { transform: scale(1) rotate(0deg); }
+  35% { transform: translateY(-2px) scale(1.22) rotate(-6deg); }
+  70% { transform: translateY(0) scale(1.1) rotate(4deg); }
+  100% { transform: translateY(-1px) scale(1.14) rotate(0deg); }
 }
 
 /* ═══════════════════════════════════════
@@ -1738,10 +1781,35 @@ body.dark-mode .hero-social .social-btn[aria-label="GitHub"] {
 }
 
 .hero-social .social-btn[aria-label="Email"] {
-  --brand-color: #ea4335;
-  --brand-fill: linear-gradient(135deg, #ea4335, #dc2626);
+  --brand-color: #EA4335;
+  --brand-fill: linear-gradient(135deg, #FFFFFF, #F8FAFC);
   --brand-rgb: 234, 67, 53;
-  --brand-shadow: rgba(234, 67, 53, 0.38);
+  --brand-shadow: rgba(234, 67, 53, 0.34);
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
+  border: 1.5px solid transparent;
+}
+
+.hero-social .social-btn[aria-label="Email"]:hover {
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
+  border-color: transparent;
+  box-shadow: 0 12px 26px -4px rgba(234, 67, 53, 0.34), 0 6px 14px -4px rgba(66, 133, 244, 0.28);
+}
+
+.hero-social .social-btn[aria-label="Email"]:hover .gmail-brand-svg {
+  animation: gmailEnvelopePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.hero-social .social-btn[aria-label="Email"]:hover::after {
+  background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC04, #34A853);
+}
+
+body.dark-mode .hero-social .social-btn[aria-label="Email"],
+body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
+  --brand-fill: linear-gradient(135deg, #0F172A, #1E293B);
+  background: linear-gradient(#0F172A, #0F172A) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
 }
 
 .hero-social .social-btn[aria-label="WhatsApp"] {
@@ -2721,6 +2789,47 @@ body.dark-mode .profile-kv-list li:nth-child(2) .kv-key i,
 body.dark-mode .profile-kv-list li:nth-child(2):hover .kv-key i {
   background: linear-gradient(#0F172A, #0F172A) padding-box,
     conic-gradient(from 0deg, #EA4335 0deg 90deg, #4285F4 90deg 180deg, #34A853 180deg 270deg, #FBBC05 270deg 360deg) border-box;
+}
+
+/* Gmail 4-Color Icon Theme for About Email Row */
+.profile-kv-list li:nth-child(3) .kv-key i {
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
+  border: 1.5px solid transparent;
+  box-shadow: 0 3px 10px -2px rgba(234, 67, 53, 0.22), 0 2px 6px -2px rgba(66, 133, 244, 0.18);
+}
+
+.profile-kv-list li:nth-child(3) .kv-key .gmail-brand-svg {
+  width: 13px;
+}
+
+.profile-kv-list li:nth-child(3):hover {
+  border-color: rgba(234, 67, 53, 0.52);
+  box-shadow: 0 8px 22px -8px rgba(234, 67, 53, 0.3), 0 4px 12px -4px rgba(66, 133, 244, 0.22);
+}
+
+.profile-kv-list li:nth-child(3):hover .kv-key i {
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
+  transform: scale(1.12);
+  box-shadow: 0 6px 16px -3px rgba(234, 67, 53, 0.38), 0 3px 10px -2px rgba(66, 133, 244, 0.26);
+}
+
+.profile-kv-list li:nth-child(3):hover .gmail-brand-svg {
+  animation: gmailEnvelopePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.profile-kv-list li:nth-child(3):hover .kv-link {
+  background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC04, #34A853);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.dark-mode .profile-kv-list li:nth-child(3) .kv-key i,
+body.dark-mode .profile-kv-list li:nth-child(3):hover .kv-key i {
+  background: linear-gradient(#0F172A, #0F172A) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
 }
 
 .profile-kv-list li:nth-child(6) .kv-key i {
@@ -6586,12 +6695,48 @@ body.dark-mode .contact-cta-wrap {
   transform: translateY(-1px) scale(0.98);
 }
 
+.contact-quick-btn.email {
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 45deg, rgba(66, 133, 244, 0.55) 0deg 90deg, rgba(234, 67, 53, 0.55) 90deg 180deg, rgba(251, 188, 4, 0.55) 180deg 270deg, rgba(52, 168, 83, 0.55) 270deg 360deg) border-box;
+  border: 1.5px solid transparent;
+}
+
 .contact-quick-btn.email:hover,
 .contact-quick-btn[href^="mailto:"]:hover {
-  background: #EA4335;
-  border-color: #EA4335;
-  color: var(--white);
-  box-shadow: 0 8px 24px rgba(234, 67, 53, 0.35);
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
+  border-color: transparent;
+  color: #0F172A;
+  box-shadow: 0 10px 24px -4px rgba(234, 67, 53, 0.28), 0 4px 12px -2px rgba(66, 133, 244, 0.24);
+}
+
+.contact-quick-btn.email:hover .gmail-brand-svg,
+.contact-quick-btn[href^="mailto:"]:hover .gmail-brand-svg {
+  animation: gmailEnvelopePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+body.dark-mode .contact-quick-btn.email,
+body.dark-mode .contact-quick-btn.email:hover,
+body.dark-mode .contact-quick-btn[href^="mailto:"]:hover {
+  background: linear-gradient(#0F172A, #0F172A) padding-box,
+    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
+  color: #F8FAFC;
+}
+
+#successGmailBtn .gmail-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+
+#successGmailBtn .gmail-brand-svg {
+  width: 14px;
+}
+
+.recruiter-contact a[href^="mailto:"]:hover .gmail-brand-svg {
+  animation: gmailEnvelopePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
 .contact-quick-btn.whatsapp:hover {
@@ -6892,24 +7037,45 @@ body.dark-mode .form-field select {
   box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--c, #2563EB) 55%, transparent);
 }
 
+/* Google Mail (Gmail) 4-Color Theme, Conic Squircle & Envelope Pop */
 .contact-info-item[data-profile-link="email"] .contact-info-icon {
   --c: #EA4335;
-  background: rgba(234, 67, 53, 0.12);
-  border-color: rgba(234, 67, 53, 0.28);
-  color: #EA4335;
+  position: relative;
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
+  border: 2px solid transparent;
+  box-shadow: 0 6px 16px -4px rgba(234, 67, 53, 0.24), 0 3px 8px -2px rgba(66, 133, 244, 0.18);
+}
+
+.contact-info-item[data-profile-link="email"] .contact-info-icon .gmail-brand-svg {
+  width: 22px;
+  filter: drop-shadow(0 2px 5px rgba(234, 67, 53, 0.16));
 }
 
 .contact-info-item[data-profile-link="email"]:hover {
-  border-color: #EA4335;
-  box-shadow: 0 10px 24px -10px rgba(234, 67, 53, 0.38);
+  border-color: rgba(234, 67, 53, 0.55);
+  box-shadow: 0 12px 26px -10px rgba(234, 67, 53, 0.34), 0 6px 14px -6px rgba(66, 133, 244, 0.24);
 }
 
 .contact-info-item[data-profile-link="email"]:hover .contact-info-icon,
 .contact-info-item[data-profile-link="email"].is-selected .contact-info-icon {
-  background: linear-gradient(135deg, #EA4335, #DC2626);
-  color: #FFFFFF;
-  border-color: transparent;
-  box-shadow: 0 8px 20px -4px rgba(234, 67, 53, 0.52);
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box !important;
+  border: 2px solid transparent !important;
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 10px 24px -4px rgba(234, 67, 53, 0.4), 0 4px 12px -2px rgba(66, 133, 244, 0.28);
+}
+
+.contact-info-item[data-profile-link="email"]:hover .gmail-brand-svg,
+.contact-info-item[data-profile-link="email"].is-selected .gmail-brand-svg {
+  animation: gmailEnvelopePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+body.dark-mode .contact-info-item[data-profile-link="email"] .contact-info-icon,
+body.dark-mode .contact-info-item[data-profile-link="email"]:hover .contact-info-icon,
+body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contact-info-icon {
+  background: linear-gradient(#0F172A, #0F172A) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box !important;
 }
 
 .contact-info-item[data-profile-link="instagram"] .contact-info-icon {
@@ -7190,11 +7356,27 @@ body.dark-mode .contact-info-icon {
   color: var(--white);
 }
 
+.footer-social a[aria-label="Email"] {
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
+  border: 1.5px solid transparent;
+}
+
 .footer-social a[aria-label="Email"]:hover {
-  background: #EA4335;
-  border-color: #EA4335;
-  color: var(--white);
-  box-shadow: 0 8px 20px rgba(234, 67, 53, 0.35);
+  background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
+  border-color: transparent;
+  box-shadow: 0 8px 20px -2px rgba(234, 67, 53, 0.32), 0 4px 10px -2px rgba(66, 133, 244, 0.24);
+}
+
+.footer-social a[aria-label="Email"]:hover .gmail-brand-svg {
+  animation: gmailEnvelopePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+body.dark-mode .footer-social a[aria-label="Email"],
+body.dark-mode .footer-social a[aria-label="Email"]:hover {
+  background: linear-gradient(#0F172A, #0F172A) padding-box,
+    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
 }
 
 .footer-copy {
@@ -8856,6 +9038,13 @@ body.dark-mode .admin-login-btn {
   .contact-info-icon,
   .contact-info-item[data-profile-link="location"]:hover .contact-info-icon i::before,
   .profile-kv-list li:nth-child(2):hover .kv-key i::before,
+  .gmail-brand-svg,
+  .contact-info-item[data-profile-link="email"]:hover .gmail-brand-svg,
+  .profile-kv-list li:nth-child(3):hover .gmail-brand-svg,
+  .hero-social .social-btn[aria-label="Email"]:hover .gmail-brand-svg,
+  .contact-quick-btn.email:hover .gmail-brand-svg,
+  .footer-social a[aria-label="Email"]:hover .gmail-brand-svg,
+  .recruiter-contact a[href^="mailto:"]:hover .gmail-brand-svg,
   .theme-toggle::before,
   .hero-social .social-btn[aria-label="Instagram"]:hover::before,
   .ptag,
