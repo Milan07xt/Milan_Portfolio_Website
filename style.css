@@ -2748,6 +2748,17 @@ body.dark-mode .about-info-card:hover .info-card-icon {
 .profile-kv-list li:nth-child(5) { --kv-c: #0a66c2; }
 .profile-kv-list li:nth-child(6) { --kv-c: #d6249f; }
 
+@property --google-angle {
+  syntax: '<angle>';
+  initial-value: 45deg;
+  inherits: false;
+}
+
+@keyframes googleOrbitAngle {
+  0% { --google-angle: 0deg; }
+  100% { --google-angle: 360deg; }
+}
+
 @keyframes googleMapPinBounce {
   0% { transform: translateY(0) scale(1); }
   35% { transform: translateY(-5px) scale(1.18) rotate(-3deg); }
@@ -2777,11 +2788,17 @@ body.dark-mode .about-info-card:hover .info-card-icon {
   transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.3s ease;
 }
 
+.profile-kv-list li:nth-child(2) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(239, 246, 255, 0.72));
+  border-color: rgba(66, 133, 244, 0.24);
+}
+
 .profile-kv-list li:nth-child(2) .kv-key i {
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-    conic-gradient(from 0deg, #EA4335 0deg 90deg, #4285F4 90deg 180deg, #34A853 180deg 270deg, #FBBC05 270deg 360deg) border-box;
-  border: 1.5px solid transparent;
+    conic-gradient(from var(--google-angle, 0deg), #EA4335 0deg, #4285F4 90deg, #34A853 180deg, #FBBC05 270deg, #EA4335 360deg) border-box;
+  border: 1.75px solid transparent;
   box-shadow: 0 3px 10px -2px rgba(66, 133, 244, 0.25);
+  animation: googleOrbitAngle 8s linear infinite;
 }
 
 .profile-kv-list li:nth-child(2) .kv-key .gmap-brand-svg {
@@ -2790,14 +2807,16 @@ body.dark-mode .about-info-card:hover .info-card-icon {
 }
 
 .profile-kv-list li:nth-child(2):hover {
-  border-color: rgba(66, 133, 244, 0.55);
-  box-shadow: 0 8px 22px -8px rgba(66, 133, 244, 0.34), 0 4px 12px -4px rgba(52, 168, 83, 0.22);
+  border-color: rgba(66, 133, 244, 0.58);
+  background: linear-gradient(135deg, #FFFFFF, rgba(239, 246, 255, 0.95));
+  box-shadow: 0 10px 24px -8px rgba(66, 133, 244, 0.34), 0 4px 12px -4px rgba(52, 168, 83, 0.22);
 }
 
 .profile-kv-list li:nth-child(2):hover .kv-key i {
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-    conic-gradient(from 90deg, #EA4335, #4285F4, #34A853, #FBBC05, #EA4335) border-box;
-  transform: scale(1.12);
+    conic-gradient(from var(--google-angle, 90deg), #EA4335, #4285F4, #34A853, #FBBC05, #EA4335) border-box;
+  animation-duration: 2.2s;
+  transform: scale(1.14);
   box-shadow: 0 6px 16px -3px rgba(66, 133, 244, 0.42), 0 3px 10px -2px rgba(52, 168, 83, 0.24);
 }
 
@@ -2805,18 +2824,29 @@ body.dark-mode .about-info-card:hover .info-card-icon {
   animation: googleMapPinBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+body.dark-mode .profile-kv-list li:nth-child(2) {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(30, 58, 138, 0.26));
+  border-color: rgba(96, 165, 250, 0.26);
+}
+
 body.dark-mode .profile-kv-list li:nth-child(2) .kv-key i,
 body.dark-mode .profile-kv-list li:nth-child(2):hover .kv-key i {
   background: linear-gradient(#0F172A, #0F172A) padding-box,
-    conic-gradient(from 0deg, #EA4335 0deg 90deg, #4285F4 90deg 180deg, #34A853 180deg 270deg, #FBBC05 270deg 360deg) border-box;
+    conic-gradient(from var(--google-angle, 0deg), #EA4335, #4285F4, #34A853, #FBBC05, #EA4335) border-box;
 }
 
 /* Gmail 4-Color Icon Theme for About Email Row */
+.profile-kv-list li:nth-child(3) {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.94), rgba(254, 242, 242, 0.72));
+  border-color: rgba(234, 67, 53, 0.22);
+}
+
 .profile-kv-list li:nth-child(3) .kv-key i {
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
-  border: 1.5px solid transparent;
+    conic-gradient(from var(--google-angle, 45deg), #4285F4 0deg, #EA4335 90deg, #FBBC04 180deg, #34A853 270deg, #4285F4 360deg) border-box;
+  border: 1.75px solid transparent;
   box-shadow: 0 3px 10px -2px rgba(234, 67, 53, 0.22), 0 2px 6px -2px rgba(66, 133, 244, 0.18);
+  animation: googleOrbitAngle 8s linear infinite reverse;
 }
 
 .profile-kv-list li:nth-child(3) .kv-key .gmail-brand-svg {
@@ -2824,14 +2854,16 @@ body.dark-mode .profile-kv-list li:nth-child(2):hover .kv-key i {
 }
 
 .profile-kv-list li:nth-child(3):hover {
-  border-color: rgba(234, 67, 53, 0.52);
-  box-shadow: 0 8px 22px -8px rgba(234, 67, 53, 0.3), 0 4px 12px -4px rgba(66, 133, 244, 0.22);
+  border-color: rgba(234, 67, 53, 0.54);
+  background: linear-gradient(135deg, #FFFFFF, rgba(254, 242, 242, 0.95));
+  box-shadow: 0 10px 24px -8px rgba(234, 67, 53, 0.32), 0 4px 12px -4px rgba(66, 133, 244, 0.22);
 }
 
 .profile-kv-list li:nth-child(3):hover .kv-key i {
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
-  transform: scale(1.12);
+    conic-gradient(from var(--google-angle, 135deg), #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
+  animation-duration: 2.2s;
+  transform: scale(1.14);
   box-shadow: 0 6px 16px -3px rgba(234, 67, 53, 0.38), 0 3px 10px -2px rgba(66, 133, 244, 0.26);
 }
 
@@ -2846,10 +2878,15 @@ body.dark-mode .profile-kv-list li:nth-child(2):hover .kv-key i {
   -webkit-text-fill-color: transparent;
 }
 
+body.dark-mode .profile-kv-list li:nth-child(3) {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(127, 29, 29, 0.22));
+  border-color: rgba(248, 113, 113, 0.26);
+}
+
 body.dark-mode .profile-kv-list li:nth-child(3) .kv-key i,
 body.dark-mode .profile-kv-list li:nth-child(3):hover .kv-key i {
   background: linear-gradient(#0F172A, #0F172A) padding-box,
-    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
+    conic-gradient(from var(--google-angle, 45deg), #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box;
 }
 
 .profile-kv-list li:nth-child(6) .kv-key i {
@@ -7057,14 +7094,76 @@ body.dark-mode .form-field select {
   box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--c, #2563EB) 55%, transparent);
 }
 
-/* Google Mail (Gmail) 4-Color Theme, Conic Squircle & Envelope Pop */
+/* Google Mail (Gmail) 4-Color Bento Card, Orbiting Rim & Envelope Pop */
+.contact-info-item[data-profile-link="email"],
+.contact-info-item[data-profile-link="location"] {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 12px 14px;
+}
+
+.contact-info-item[data-profile-link="email"]::before,
+.contact-info-item[data-profile-link="location"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.65) 50%, transparent 75%);
+  transform: translateX(-110%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.contact-info-item[data-profile-link="email"]:hover::before,
+.contact-info-item[data-profile-link="location"]:hover::before {
+  transform: translateX(110%);
+}
+
+.contact-info-item[data-profile-link="email"]::after,
+.contact-info-item[data-profile-link="location"]::after {
+  content: '\2197';
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.contact-info-item[data-profile-link="email"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(254, 242, 242, 0.72));
+  border: 1.5px solid rgba(234, 67, 53, 0.2);
+}
+
+.contact-info-item[data-profile-link="email"]::after {
+  background: rgba(234, 67, 53, 0.08);
+  color: #EA4335;
+}
+
+.contact-info-item[data-profile-link="email"] .contact-info-label {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(234, 67, 53, 0.1);
+  color: #DC2626;
+  font-size: 0.66rem;
+  margin-bottom: 3px;
+}
+
 .contact-info-item[data-profile-link="email"] .contact-info-icon {
   --c: #EA4335;
   position: relative;
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box;
+    conic-gradient(from var(--google-angle, 45deg), #4285F4 0deg, #EA4335 90deg, #FBBC04 180deg, #34A853 270deg, #4285F4 360deg) border-box;
   border: 2px solid transparent;
   box-shadow: 0 6px 16px -4px rgba(234, 67, 53, 0.24), 0 3px 8px -2px rgba(66, 133, 244, 0.18);
+  animation: googleOrbitAngle 8s linear infinite reverse;
 }
 
 .contact-info-item[data-profile-link="email"] .contact-info-icon .gmail-brand-svg {
@@ -7073,17 +7172,26 @@ body.dark-mode .form-field select {
 }
 
 .contact-info-item[data-profile-link="email"]:hover {
-  border-color: rgba(234, 67, 53, 0.55);
-  box-shadow: 0 12px 26px -10px rgba(234, 67, 53, 0.34), 0 6px 14px -6px rgba(66, 133, 244, 0.24);
+  border-color: rgba(234, 67, 53, 0.56);
+  background: linear-gradient(135deg, #FFFFFF, rgba(254, 242, 242, 0.94));
+  box-shadow: 0 14px 28px -10px rgba(234, 67, 53, 0.36), 0 6px 16px -6px rgba(66, 133, 244, 0.24);
+}
+
+.contact-info-item[data-profile-link="email"]:hover::after {
+  opacity: 1;
+  background: linear-gradient(135deg, #EA4335, #FBBC04);
+  color: #FFFFFF;
+  transform: translate(2px, -2px) scale(1.08);
 }
 
 .contact-info-item[data-profile-link="email"]:hover .contact-info-icon,
 .contact-info-item[data-profile-link="email"].is-selected .contact-info-icon {
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-    conic-gradient(from 135deg, #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box !important;
+    conic-gradient(from var(--google-angle, 135deg), #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box !important;
   border: 2px solid transparent !important;
+  animation-duration: 2.2s;
   transform: scale(1.12) rotate(-4deg);
-  box-shadow: 0 10px 24px -4px rgba(234, 67, 53, 0.4), 0 4px 12px -2px rgba(66, 133, 244, 0.28);
+  box-shadow: 0 10px 24px -4px rgba(234, 67, 53, 0.42), 0 4px 12px -2px rgba(66, 133, 244, 0.28);
 }
 
 .contact-info-item[data-profile-link="email"]:hover .gmail-brand-svg,
@@ -7091,11 +7199,21 @@ body.dark-mode .form-field select {
   animation: gmailEnvelopePop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+body.dark-mode .contact-info-item[data-profile-link="email"] {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(127, 29, 29, 0.22));
+  border-color: rgba(248, 113, 113, 0.28);
+}
+
+body.dark-mode .contact-info-item[data-profile-link="email"] .contact-info-label {
+  background: rgba(234, 67, 53, 0.2);
+  color: #FCA5A5;
+}
+
 body.dark-mode .contact-info-item[data-profile-link="email"] .contact-info-icon,
 body.dark-mode .contact-info-item[data-profile-link="email"]:hover .contact-info-icon,
 body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contact-info-icon {
   background: linear-gradient(#0F172A, #0F172A) padding-box,
-    conic-gradient(from 45deg, #4285F4 0deg 90deg, #EA4335 90deg 180deg, #FBBC04 180deg 270deg, #34A853 270deg 360deg) border-box !important;
+    conic-gradient(from var(--google-angle, 45deg), #4285F4, #EA4335, #FBBC04, #34A853, #4285F4) border-box !important;
 }
 
 .contact-info-item[data-profile-link="instagram"] .contact-info-icon {
@@ -7118,14 +7236,35 @@ body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contac
   box-shadow: 0 10px 24px -4px rgba(214, 36, 159, 0.5), 0 4px 12px -2px rgba(253, 89, 73, 0.35);
 }
 
-/* Google Maps 4-Color Theme, Conic Map-Tile & Pin-Drop Bounce */
+/* Google Maps 4-Color Bento Card, Orbiting Map-Tile & Pin-Drop Bounce */
+.contact-info-item[data-profile-link="location"] {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 255, 0.74));
+  border: 1.5px solid rgba(66, 133, 244, 0.22);
+}
+
+.contact-info-item[data-profile-link="location"]::after {
+  background: rgba(66, 133, 244, 0.1);
+  color: #1A73E8;
+}
+
+.contact-info-item[data-profile-link="location"] .contact-info-label {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(66, 133, 244, 0.1);
+  color: #1D4ED8;
+  font-size: 0.66rem;
+  margin-bottom: 3px;
+}
+
 .contact-info-item[data-profile-link="location"] .contact-info-icon {
   --c: #4285F4;
   position: relative;
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-    conic-gradient(from 0deg, #EA4335 0deg 90deg, #4285F4 90deg 180deg, #34A853 180deg 270deg, #FBBC05 270deg 360deg) border-box;
+    conic-gradient(from var(--google-angle, 0deg), #EA4335 0deg, #4285F4 90deg, #34A853 180deg, #FBBC05 270deg, #EA4335 360deg) border-box;
   border: 2px solid transparent;
   box-shadow: 0 6px 16px -4px rgba(66, 133, 244, 0.28), 0 3px 8px -2px rgba(52, 168, 83, 0.16);
+  animation: googleOrbitAngle 8s linear infinite;
 }
 
 .contact-info-item[data-profile-link="location"] .contact-info-icon::after {
@@ -7145,14 +7284,23 @@ body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contac
 
 .contact-info-item[data-profile-link="location"]:hover {
   border-color: rgba(66, 133, 244, 0.58);
-  box-shadow: 0 12px 26px -10px rgba(66, 133, 244, 0.38), 0 6px 14px -6px rgba(52, 168, 83, 0.24);
+  background: linear-gradient(135deg, #FFFFFF, rgba(239, 246, 255, 0.94));
+  box-shadow: 0 14px 28px -10px rgba(66, 133, 244, 0.38), 0 6px 16px -6px rgba(52, 168, 83, 0.24);
+}
+
+.contact-info-item[data-profile-link="location"]:hover::after {
+  opacity: 1;
+  background: linear-gradient(135deg, #4285F4, #34A853);
+  color: #FFFFFF;
+  transform: translate(2px, -2px) scale(1.08);
 }
 
 .contact-info-item[data-profile-link="location"]:hover .contact-info-icon,
 .contact-info-item[data-profile-link="location"].is-selected .contact-info-icon {
   background: linear-gradient(#FFFFFF, #FFFFFF) padding-box,
-    conic-gradient(from 90deg, #EA4335, #4285F4, #34A853, #FBBC05, #EA4335) border-box !important;
+    conic-gradient(from var(--google-angle, 90deg), #EA4335, #4285F4, #34A853, #FBBC05, #EA4335) border-box !important;
   border: 2px solid transparent !important;
+  animation-duration: 2.2s;
   transform: scale(1.12);
   box-shadow: 0 10px 24px -4px rgba(66, 133, 244, 0.44), 0 4px 12px -2px rgba(52, 168, 83, 0.28);
 }
@@ -7167,11 +7315,21 @@ body.dark-mode .contact-info-item[data-profile-link="email"].is-selected .contac
   animation: googleMapPinBounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+body.dark-mode .contact-info-item[data-profile-link="location"] {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 58, 138, 0.24));
+  border-color: rgba(96, 165, 250, 0.28);
+}
+
+body.dark-mode .contact-info-item[data-profile-link="location"] .contact-info-label {
+  background: rgba(66, 133, 244, 0.2);
+  color: #93C5FD;
+}
+
 body.dark-mode .contact-info-item[data-profile-link="location"] .contact-info-icon,
 body.dark-mode .contact-info-item[data-profile-link="location"]:hover .contact-info-icon,
 body.dark-mode .contact-info-item[data-profile-link="location"].is-selected .contact-info-icon {
   background: linear-gradient(#0F172A, #0F172A) padding-box,
-    conic-gradient(from 0deg, #EA4335 0deg 90deg, #4285F4 90deg 180deg, #34A853 180deg 270deg, #FBBC05 270deg 360deg) border-box !important;
+    conic-gradient(from var(--google-angle, 0deg), #EA4335, #4285F4, #34A853, #FBBC05, #EA4335) border-box !important;
 }
 
 .contact-info-icon {
@@ -9071,6 +9229,14 @@ body.dark-mode .admin-login-btn {
   .purpose-pill,
   .contact-info-item,
   .contact-info-icon,
+  .contact-info-item[data-profile-link="email"]::before,
+  .contact-info-item[data-profile-link="location"]::before,
+  .contact-info-item[data-profile-link="email"]::after,
+  .contact-info-item[data-profile-link="location"]::after,
+  .contact-info-item[data-profile-link="email"] .contact-info-icon,
+  .contact-info-item[data-profile-link="location"] .contact-info-icon,
+  .profile-kv-list li:nth-child(2) .kv-key i,
+  .profile-kv-list li:nth-child(3) .kv-key i,
   .gmap-brand-svg,
   .contact-info-item[data-profile-link="location"] .contact-info-icon::after,
   .contact-info-item[data-profile-link="location"]:hover .gmap-brand-svg,
