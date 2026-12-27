@@ -3680,13 +3680,75 @@ body.dark-mode .stack-chip.fastapi {
   max-width: 760px;
 }
 
+@keyframes timelineTrackFlow {
+  0% {
+    top: -18%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: 108%;
+    opacity: 0;
+  }
+}
+
+@keyframes timelineDotFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 0 4px var(--py-blue-light), 0 6px 16px rgba(37, 99, 235, 0.28);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.2), 0 12px 24px rgba(37, 99, 235, 0.36);
+  }
+}
+
+@keyframes timelineSonarRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.58);
+    opacity: 0;
+  }
+}
+
+@keyframes timelineHaloSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 .timeline-track {
   position: absolute;
-  left: 23px;
+  left: 22.5px;
   top: 0;
   bottom: 0;
-  width: 2px;
-  background: linear-gradient(to bottom, var(--py-blue), rgba(55, 118, 171, 0.1));
+  width: 3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--py-blue), rgba(55, 118, 171, 0.24), rgba(55, 118, 171, 0.06));
+}
+
+.timeline-track::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 76px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, transparent, #38BDF8, #2563EB, #FFFFFF, transparent);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  animation: timelineTrackFlow 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .timeline-item {
@@ -3697,6 +3759,7 @@ body.dark-mode .stack-chip.fastapi {
 }
 
 .timeline-dot {
+  position: relative;
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -3706,9 +3769,67 @@ body.dark-mode .stack-chip.fastapi {
   justify-content: center;
   color: var(--white);
   font-size: 1rem;
-  box-shadow: 0 0 0 4px var(--py-blue-light);
+  box-shadow: 0 0 0 4px var(--py-blue-light), 0 6px 16px rgba(37, 99, 235, 0.28);
   flex-shrink: 0;
+  z-index: 2;
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+  animation: timelineDotFloat 3.6s ease-in-out infinite;
+}
+
+.timeline-item:nth-child(2) .timeline-dot { animation-delay: 0s; }
+.timeline-item:nth-child(3) .timeline-dot { animation-delay: 0.7s; }
+.timeline-item:nth-child(4) .timeline-dot { animation-delay: 1.4s; }
+
+.timeline-dot::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid rgba(37, 99, 235, 0.45);
+  pointer-events: none;
+  animation: timelineSonarRing 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.timeline-item:nth-child(3) .timeline-dot::before { animation-delay: 0.7s; }
+.timeline-item:nth-child(4) .timeline-dot::before { animation-delay: 1.4s; }
+
+.timeline-dot::after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(56, 189, 248, 0.65);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  animation: timelineHaloSpin 6s linear infinite;
+}
+
+.timeline-dot i {
+  position: relative;
   z-index: 1;
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.timeline-item:hover .timeline-dot,
+.timeline-dot:hover {
+  animation-play-state: paused;
+  transform: scale(1.14);
+  box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.22), 0 12px 26px rgba(37, 99, 235, 0.44);
+}
+
+.timeline-item:hover .timeline-dot::after,
+.timeline-dot:hover::after {
+  opacity: 1;
+}
+
+.timeline-item:hover .timeline-dot i,
+.timeline-dot:hover i {
+  transform: scale(1.16) rotate(-10deg);
+}
+
+body.dark-mode .timeline-dot {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.25), 0 6px 18px rgba(37, 99, 235, 0.4);
 }
 
 .timeline-content {
@@ -7691,6 +7812,11 @@ body.dark-mode .admin-login-btn {
   .proj-btn-details::before,
   .proj-btn-details::after,
   .proj-btn-details i,
+  .timeline-track::after,
+  .timeline-dot,
+  .timeline-dot::before,
+  .timeline-dot::after,
+  .timeline-dot i,
   .modal-container,
   .modal-container::before,
   .modal-overlay.open .modal-header,
