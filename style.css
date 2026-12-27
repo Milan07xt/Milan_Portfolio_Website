@@ -7463,9 +7463,9 @@ body.dark-mode .contact-info-icon {
  FOOTER
 ═══════════════════════════════════════ */
 .site-footer {
-  padding: 28px 60px;
-  border-top: 1px solid var(--border);
-  background: var(--white);
+  padding: 36px 96px 36px 148px;
+  border-top: 1px solid rgba(226, 232, 240, 0.85);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(248, 250, 252, 0.98));
   position: relative;
   overflow: hidden;
 }
@@ -7473,14 +7473,57 @@ body.dark-mode .contact-info-icon {
 .site-footer::before {
   content: '';
   position: absolute;
-  bottom: -50px;
+  bottom: -60px;
   left: 50%;
-  width: 80%;
-  height: 120px;
+  width: 85%;
+  height: 150px;
   transform: translateX(-50%);
-  background: radial-gradient(ellipse at bottom, rgba(55, 118, 171, 0.12) 0%, transparent 70%);
+  background: radial-gradient(ellipse at bottom, rgba(37, 99, 235, 0.14) 0%, rgba(6, 182, 212, 0.08) 45%, transparent 72%);
   pointer-events: none;
   z-index: 0;
+}
+
+.site-footer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, transparent, #2563EB, #06B6D4, #7C3AED, #2563EB, transparent);
+  background-size: 200% 100%;
+  animation: footerBorderFlow 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes footerBorderFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes codeBadgePulse {
+  0%, 100% {
+    box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.44), 0 0 0 0 rgba(6, 182, 212, 0.25);
+  }
+  50% {
+    box-shadow: 0 8px 20px -3px rgba(6, 182, 212, 0.52), 0 0 0 5px rgba(6, 182, 212, 0);
+  }
+}
+
+@keyframes footerNameShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes footerDotPing {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  50% { transform: scale(1.18); box-shadow: 0 0 0 5px rgba(16, 185, 129, 0); }
+}
+
+body.dark-mode .site-footer {
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(2, 6, 23, 0.98));
+  border-top-color: rgba(148, 163, 184, 0.16);
 }
 
 .footer-inner {
@@ -7488,27 +7531,106 @@ body.dark-mode .contact-info-icon {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 20px;
   position: relative;
   z-index: 1;
 }
 
 .footer-brand {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
-  gap: 2px;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .footer-logo {
-  font-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-size: 1.08rem;
   font-weight: 800;
-  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.footer-logo:hover {
+  transform: translateY(-2px);
+}
+
+.footer-code-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #1D4ED8 0%, #2563EB 50%, #06B6D4 100%);
+  color: #FFFFFF;
+  font-family: 'Space Grotesk', monospace;
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  animation: codeBadgePulse 3.2s ease-in-out infinite;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.28s ease;
+}
+
+.footer-logo:hover .footer-code-badge {
+  transform: scale(1.12) rotate(-6deg);
+  filter: brightness(1.08);
+}
+
+.footer-name {
+  background: linear-gradient(120deg, #0F172A 0%, #2563EB 45%, #06B6D4 70%, #0F172A 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: footerNameShimmer 5.5s ease infinite;
+}
+
+body.dark-mode .footer-name {
+  background: linear-gradient(120deg, #F8FAFC 0%, #60A5FA 45%, #22D3EE 70%, #F8FAFC 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .footer-tagline {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #1E40AF;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.18);
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-brand:hover .footer-tagline {
+  background: rgba(37, 99, 235, 0.13);
+  border-color: rgba(37, 99, 235, 0.34);
+  transform: translateX(3px);
+}
+
+.footer-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  flex-shrink: 0;
+  animation: footerDotPing 2.4s ease-in-out infinite;
+}
+
+body.dark-mode .footer-tagline {
+  color: #93C5FD;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.28);
 }
 
 .footer-social {
@@ -7694,8 +7816,18 @@ body.dark-mode .footer-social a[aria-label="Email"]:hover {
 }
 
 .footer-copy {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
   color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(226, 232, 240, 0.75);
+}
+
+body.dark-mode .footer-copy {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(148, 163, 184, 0.16);
 }
 
 /* ═══════════════════════════════════════
@@ -8950,13 +9082,13 @@ body.dark-mode .recruiter-contact a[href*="github"] i {
   }
 
   .site-footer {
-    padding: 28px 24px;
+    padding: 32px 24px 108px;
   }
 
   .footer-inner {
     flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 18px;
   }
 
   .navbar-pill {
@@ -9381,6 +9513,12 @@ body.dark-mode .admin-login-btn {
   .footer-social a[aria-label="Instagram"]:hover,
   .footer-social a[aria-label="Email"],
   .footer-social a[aria-label="Email"]::after,
+  .site-footer::after,
+  .footer-code-badge,
+  .footer-name,
+  .footer-status-dot,
+  .footer-logo,
+  .footer-tagline,
   .ptag,
   .ptag::before,
   .ptag::after,
