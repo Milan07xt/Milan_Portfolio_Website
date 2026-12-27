@@ -7857,67 +7857,123 @@ body.dark-mode .recruiter-contact a[href*="github"] i {
   }
 }
 
-/* Semester Graph (Vertical) */
+/* Semester Graph (Vertical Aurora Spectrum) */
 .cgpa-graph-container {
   width: 100%;
 }
 
 .cgpa-graph-title {
-  font-size: 14px;
-  font-weight: 600;
-  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 10px;
   color: var(--text-primary);
+}
+
+.cgpa-graph-title::before {
+  content: '';
+  width: 4px;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, #2563EB, #06B6D4);
 }
 
 .cgpa-graph {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  height: 120px;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 12px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  height: 146px;
+  gap: 5px;
+  background: linear-gradient(165deg, rgba(248, 250, 252, 0.96), rgba(239, 246, 255, 0.86));
+  padding: 12px 10px 10px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(59, 130, 246, 0.16);
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 8px 20px -10px rgba(37, 99, 235, 0.14);
+}
+
+body.dark-mode .cgpa-graph {
+  background: linear-gradient(165deg, rgba(15, 23, 42, 0.88), rgba(30, 41, 59, 0.82));
+  border-color: rgba(96, 165, 250, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .cgpa-bar-wrap {
+  --bar-c: #2563EB;
+  --bar-c2: #38BDF8;
   display: flex;
   flex-direction: column;
   align-items: center;
   flex: 1;
+  min-width: 0;
   height: 100%;
   justify-content: flex-end;
-  gap: 6px;
-  transition: transform 0.2s;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+.cgpa-bar-wrap:nth-child(6n+1) { --bar-c: #2563EB; --bar-c2: #38BDF8; }
+.cgpa-bar-wrap:nth-child(6n+2) { --bar-c: #0891B2; --bar-c2: #2DD4BF; }
+.cgpa-bar-wrap:nth-child(6n+3) { --bar-c: #059669; --bar-c2: #34D399; }
+.cgpa-bar-wrap:nth-child(6n+4) { --bar-c: #4F46E5; --bar-c2: #818CF8; }
+.cgpa-bar-wrap:nth-child(6n+5) { --bar-c: #7C3AED; --bar-c2: #C084FC; }
+.cgpa-bar-wrap:nth-child(6n+6) { --bar-c: #0284C7; --bar-c2: #06B6D4; }
+
 .cgpa-bar-wrap:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 .cgpa-value {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--theme-color, var(--py-blue));
-  opacity: 0;
-  transform: translateY(5px);
-  transition: all 0.3s;
+  font-size: 9.5px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+  color: var(--bar-c);
+  background: color-mix(in srgb, var(--bar-c) 10%, #FFFFFF);
+  border: 1px solid color-mix(in srgb, var(--bar-c) 22%, transparent);
+  opacity: 0.92;
+  white-space: nowrap;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .cgpa-bar-wrap:hover .cgpa-value {
   opacity: 1;
-  transform: translateY(0);
+  background: var(--bar-c);
+  color: #FFFFFF;
+  border-color: transparent;
+  transform: translateY(-2px) scale(1.1);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--bar-c) 38%, transparent);
+}
+
+body.dark-mode .cgpa-value {
+  color: var(--bar-c2);
+  background: color-mix(in srgb, var(--bar-c) 20%, rgba(15, 23, 42, 0.9));
+  border-color: color-mix(in srgb, var(--bar-c2) 30%, transparent);
+}
+
+body.dark-mode .cgpa-bar-wrap:hover .cgpa-value {
+  background: var(--bar-c);
+  color: #FFFFFF;
 }
 
 .cgpa-bar {
   width: 100%;
-  max-width: 24px;
-  height: 70px;
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 6px;
+  max-width: 16px;
+  height: 78px;
+  background: rgba(148, 163, 184, 0.16);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 999px;
   position: relative;
   overflow: hidden;
+  box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.06);
+}
+
+body.dark-mode .cgpa-bar {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.14);
 }
 
 .cgpa-fill {
@@ -7925,17 +7981,44 @@ body.dark-mode .recruiter-contact a[href*="github"] i {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: linear-gradient(to top, var(--theme-color, var(--py-blue)), #60A5FA);
-  border-radius: 6px;
+  background: linear-gradient(to top, var(--bar-c), var(--bar-c2));
+  border-radius: 999px;
   transform-origin: bottom center;
-  animation: edu-bar-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: edu-bar-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
   animation-delay: calc(var(--bar-i, 0) * 0.09s);
-  transition: height 1s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease;
-  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
+  transition: height 1s cubic-bezier(0.4, 0, 0.2, 1), filter 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--bar-c) 32%, transparent), inset 0 1.5px 3px rgba(255, 255, 255, 0.45);
+  overflow: hidden;
+}
+
+.cgpa-fill::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 45%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: cgpaLiquidFlow 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--bar-i, 0) * 0.25s);
+}
+
+@keyframes cgpaLiquidFlow {
+  0%, 50% {
+    bottom: -55%;
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    bottom: 115%;
+    opacity: 0;
+  }
 }
 
 .cgpa-bar-wrap:hover .cgpa-fill {
-  filter: brightness(1.12);
+  filter: brightness(1.1);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--bar-c2) 55%, transparent), inset 0 2px 4px rgba(255, 255, 255, 0.55);
 }
 
 @keyframes edu-bar-rise {
@@ -7950,10 +8033,26 @@ body.dark-mode .recruiter-contact a[href*="github"] i {
   }
 }
 
-.cgpa-label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
+.cgpa-bar-wrap .cgpa-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  color: #64748B;
+  margin-top: 1px;
+  transition: color 0.22s ease;
+}
+
+.cgpa-bar-wrap:hover .cgpa-label {
+  color: var(--bar-c);
+}
+
+body.dark-mode .cgpa-bar-wrap .cgpa-label {
+  color: #94A3B8;
+}
+
+body.dark-mode .cgpa-bar-wrap:hover .cgpa-label {
+  color: var(--bar-c2);
 }
 
 .admin-login-btn {
@@ -8031,6 +8130,7 @@ body.dark-mode .admin-login-btn {
   .timeline-dot::before,
   .timeline-dot::after,
   .timeline-dot i,
+  .cgpa-fill::after,
   .modal-container,
   .modal-container::before,
   .modal-overlay.open .modal-header,
