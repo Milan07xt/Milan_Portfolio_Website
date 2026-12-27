@@ -5,6 +5,7 @@
     "role": "Python Developer",
     "headline": "Python Developer building clean, scalable & intelligent digital solutions.",
     "bio": "I build reliable web applications, automation tools, APIs and software solutions using Python and modern development technologies.",
+    "aboutBio": "I'm Milan Rathod, a B.Sc. IT graduate currently pursuing M.Sc. IT at BAOU, Ahmedabad, with completed Python Developer internship experience at Nityam Webtech. I build reliable backend services with Python, Django, FastAPI, REST APIs, and AI/ML, and I'm actively looking for full-time opportunities in Ahmedabad, Rajkot, and across all cities in Gujarat.",
     "location": "Ahmedabad, Rajkot & All Gujarat",
     "email": "rathodmilan216@gmail.com",
     "phone": "+91 9327599254",
@@ -13,8 +14,13 @@
     "instagram": "https://www.instagram.com/milan._.07xt/",
     "profileImage": "images/Profile.jpeg",
     "avatarImage": "images/profile-transparent.png",
-    "resumeUrl": "resume/Milankumar_Rathod_Resume.pdf",
-    "aboutBio": "I'm Milan Rathod, a B.Sc. IT graduate currently pursuing M.Sc. IT at BAOU, Ahmedabad, with completed Python Developer internship experience at Nityam Webtech. I build reliable backend services with Python, Django, FastAPI, REST APIs, and AI/ML, and I'm actively looking for full-time opportunities in Ahmedabad, Rajkot, and across all cities in Gujarat."
+    "resumeUrl": "resume/Milankumar_Rathod_Resume.pdf"
+  },
+  "stats": {
+    "projects": "6+",
+    "certificates": "10+",
+    "technologies": "10+",
+    "cgpa": "6.35"
   },
   "recruiter": {
     "role": "Python Developer · B.Sc. IT · Ahmedabad, Rajkot & All Gujarat",
@@ -24,57 +30,51 @@
     "educationNote": "B.Sc. IT (Noble University, Junagadh) & M.Sc. IT (BAOU, Pursuing)",
     "certificationsNote": "10 certificates from Claude Academy, NASSCOM, Udemy, Microsoft, Tata, Unstop"
   },
-  "stats": {
-    "projects": "6+",
-    "certificates": "10+",
-    "technologies": "10+",
-    "cgpa": "6.35"
-  },
   "experiences": [
     {
       "id": "exp-nityam",
+      "role": "Python Developer Intern",
+      "company": "Nityam Webtech-Rajkot",
       "period": "2026 · Completed",
       "type": "Internship · Completed",
-      "role": "Python Developer Intern",
-      "company": "Nityam Webtech",
-      "description": "Completed Python & Django internship developing backend services and web solutions, building robust RESTful APIs, optimizing relational databases (MySQL), and collaborating on production software applications.",
       "technologies": [
         "Python",
         "Django",
         "REST API",
         "MySQL",
         "Git"
-      ]
+      ],
+      "description": "Completed Python & Django internship developing backend services and web solutions, building robust RESTful APIs, optimizing relational databases (MySQL), and collaborating on production software applications."
     },
     {
       "id": "exp-freelance",
-      "period": "2024 – Present",
-      "type": "Freelance",
       "role": "Python / Django Developer",
       "company": "Freelance & Projects",
-      "description": "Developing real-world applications including Gym Management Systems, Hotel Booking Websites, and AI-powered utilities. Handling end-to-end development from database design to API deployment.",
+      "period": "2024 – Present",
+      "type": "Freelance",
       "technologies": [
         "Python",
         "Django",
         "FastAPI",
         "REST API",
         "SQLite"
-      ]
+      ],
+      "description": "Developing real-world applications including Gym Management Systems, Hotel Booking Websites, and AI-powered utilities. Handling end-to-end development from database design to API deployment."
     },
     {
       "id": "exp-academic",
-      "period": "2023 – 2026",
-      "type": "Academic",
       "role": "B.Sc. Information Technology",
       "company": "Noble University, Junagadh",
-      "description": "Focusing on advanced computing concepts, relational databases (SQL, SQLite3), and practical application of Computer Vision for attendance and security systems. CGPA: 6.35",
+      "period": "2023 – 2026",
+      "type": "Academic",
       "technologies": [
         "Data Structures",
         "DBMS",
         "Networking",
         "AI/ML",
         "Web Dev"
-      ]
+      ],
+      "description": "Focusing on advanced computing concepts, relational databases (SQL, SQLite3), and practical application of Computer Vision for attendance and security systems. CGPA: 6.35"
     }
   ],
   "education": [
@@ -192,126 +192,153 @@
       "category": "claude",
       "date": "December 17, 2026",
       "recipient": "Milan Rathod",
-      "image": "images/certificates/Claude_Code_in_Action_Milan_Rathod.jpg",
       "pdfUrl": "certificates/Claude_Code_in_Action_Milan_Rathod.pdf",
-      "verifyUrl": "https://academy.claude.com/verify/bc955026c0c007e2fa5b759cf18662f7",
       "tags": [
         "AI Coding",
         "Claude Code",
         "Claude Academy"
-      ]
+      ],
+      "verifyUrl": "https://academy.claude.com/verify/bc955026c0c007e2fa5b759cf18662f7",
+      "image": "images/certificates/Claude_Code_in_Action_Milan_Rathod.jpg"
     },
     {
       "id": "cert-quizoff",
       "title": "QuizOff 2026: India's Biggest AI Quiz",
       "issuer": "Unstop · CampusCrew",
       "category": "unstop",
-      "image": "images/certificates/quizoff-2026.png",
-      "verifyUrl": "images/certificates/quizoff-2026.png",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "AI Quiz",
         "CampusCrew"
-      ]
+      ],
+      "verifyUrl": "images/certificates/quizoff-2026.png",
+      "image": "images/certificates/quizoff-2026.png"
     },
     {
       "id": "cert-chatgpt",
       "title": "AI For Brand Storytelling Using ChatGPT",
       "issuer": "Udemy",
       "category": "udemy",
-      "image": "images/certificates/udemy-chatgpt.jpg",
-      "verifyUrl": "images/certificates/udemy-chatgpt.jpg",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "AI",
         "ChatGPT",
         "Marketing"
-      ]
+      ],
+      "verifyUrl": "images/certificates/udemy-chatgpt.jpg",
+      "image": "images/certificates/udemy-chatgpt.jpg"
     },
     {
       "id": "cert-copilot",
       "title": "Microsoft Copilot – AI Tools",
       "issuer": "Microsoft · Forage",
       "category": "forage",
-      "image": "images/certificates/copilot.jpg",
-      "verifyUrl": "images/certificates/copilot.jpg",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "Microsoft",
         "AI Copilot"
-      ]
+      ],
+      "verifyUrl": "images/certificates/copilot.jpg",
+      "image": "images/certificates/copilot.jpg"
     },
     {
       "id": "cert-tata",
       "title": "Cyber Security Analyst – Tata",
       "issuer": "Tata · Forage",
       "category": "forage",
-      "image": "images/certificates/tata-cybersecurity.jpg",
-      "verifyUrl": "images/certificates/tata-cybersecurity.jpg",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "Cybersecurity",
         "Tata"
-      ]
+      ],
+      "verifyUrl": "images/certificates/tata-cybersecurity.jpg",
+      "image": "images/certificates/tata-cybersecurity.jpg"
     },
     {
       "id": "cert-windows",
       "title": "Windows Command Mastery",
       "issuer": "Skill India · NASSCOM",
       "category": "nasscom",
-      "image": "images/certificates/Windows Command Mastery.jpg",
-      "verifyUrl": "images/certificates/Windows Command Mastery.jpg",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "Windows",
         "CLI",
         "NASSCOM"
-      ]
+      ],
+      "verifyUrl": "images/certificates/Windows Command Mastery.jpg",
+      "image": "images/certificates/Windows Command Mastery.jpg"
     },
     {
       "id": "cert-infosec",
       "title": "Information Security Analyst",
       "issuer": "Skill India · NASSCOM",
       "category": "nasscom",
-      "image": "images/certificates/Information Security Analyst.jpg",
-      "verifyUrl": "images/certificates/Information Security Analyst.jpg",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "Cyber Security",
         "NASSCOM"
-      ]
+      ],
+      "verifyUrl": "images/certificates/Information Security Analyst.jpg",
+      "image": "images/certificates/Information Security Analyst.jpg"
     },
     {
       "id": "cert-network",
       "title": "Network Security Engineer",
       "issuer": "Skill India · NASSCOM",
       "category": "nasscom",
-      "image": "images/certificates/Network Security Engineer.jpg",
-      "verifyUrl": "images/certificates/Network Security Engineer.jpg",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "Networking",
         "Cybersecurity"
-      ]
+      ],
+      "verifyUrl": "images/certificates/Network Security Engineer.jpg",
+      "image": "images/certificates/Network Security Engineer.jpg"
     },
     {
       "id": "cert-iot",
       "title": "IoT Security Analyst",
       "issuer": "Skill India · NASSCOM",
       "category": "nasscom",
-      "image": "images/certificates/IoT Security Analyst.jpg",
-      "verifyUrl": "images/certificates/IoT Security Analyst.jpg",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "IoT",
         "Security",
         "NASSCOM"
-      ]
+      ],
+      "verifyUrl": "images/certificates/IoT Security Analyst.jpg",
+      "image": "images/certificates/IoT Security Analyst.jpg"
     },
     {
       "id": "cert-aidevops",
       "title": "AI DevOps Analyst",
       "issuer": "Skill India · NASSCOM",
       "category": "nasscom",
-      "image": "images/certificates/AI Devops Analyst.jpg",
-      "verifyUrl": "images/certificates/AI Devops Analyst.jpg",
+      "date": "",
+      "recipient": "",
+      "pdfUrl": "",
       "tags": [
         "AI",
         "DevOps",
         "NASSCOM"
-      ]
+      ],
+      "verifyUrl": "images/certificates/AI Devops Analyst.jpg",
+      "image": "images/certificates/AI Devops Analyst.jpg"
     }
   ],
   "projects": [
