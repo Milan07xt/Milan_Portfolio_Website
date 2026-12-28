@@ -91,12 +91,14 @@ function initAIAgent() {
 
                     <!-- Footer Input Area -->
                     <div class="ai-footer">
+                        <div id="chat-attachment-preview" class="chat-attachment-preview" hidden></div>
+                        <input type="file" id="chat-file-input" hidden accept=".txt,.md,.json,.csv,.pdf,.doc,.docx,.py,.js,.html,.css,image/*">
                         <div class="input-container">
                             <input type="text" id="chat-input" placeholder="Ask Milan AI anything..." autocomplete="off">
                             <div class="input-actions-left">
-                                <button class="icon-btn" aria-label="Attachment"><i class="fa-solid fa-paperclip"></i></button>
-                                <button class="icon-btn" aria-label="Microphone"><i class="fa-solid fa-microphone"></i></button>
-                                <button class="icon-btn" aria-label="Magic"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                                <button type="button" id="btn-attach" class="icon-btn" aria-label="Attachment" title="Attach file"><i class="fa-solid fa-paperclip"></i></button>
+                                <button type="button" id="btn-mic" class="icon-btn" aria-label="Microphone" title="Voice input"><i class="fa-solid fa-microphone"></i></button>
+                                <button type="button" id="btn-magic" class="icon-btn" aria-label="Magic" title="Suggest prompt"><i class="fa-solid fa-wand-magic-sparkles"></i></button>
                             </div>
                             <button id="chat-send" class="send-btn" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
                         </div>
@@ -1965,19 +1967,69 @@ function initAIAgent() {
         { match: isCareerGoalsQuery, build: buildCareerGoalsPayload }
     ];
 
+    let pendingAttachment = null;
+    const attachmentPreviewEl = document.getElementById('chat-attachment-preview');
+    const chatFileInput = document.getElementById('chat-file-input');
+
+    const formatFileSize = (bytes) => {
+        if (!Number.isFinite(bytes) || bytes < 1024) return `${bytes || 0} B`;
+        if (bytes < 1048576) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / 1048576).toFixed(1)} MB`;
+    };
+
+    const clearPendingAttachment = () => {
+        pendingAttachment = null;
+        if (chatFileInput) chatFileInput.value = '';
+        if (attachmentPreviewEl) {
+            attachmentPreviewEl.innerHTML = '';
+            attachmentPreviewEl.hidden = true;
+        }
+    };
+
+    const renderAttachmentPreview = () => {
+        if (!attachmentPreviewEl) return;
+        if (!pendingAttachment) {
+            attachmentPreviewEl.innerHTML = '';
+            attachmentPreviewEl.hidden = true;
+            return;
+        }
+        attachmentPreviewEl.hidden = false;
+        attachmentPreviewEl.innerHTML = `
+            <div class="attach-chip">
+                <i class="fa-solid fa-file-lines"></i>
+                <span class="attach-chip-name">${escapeHtml(pendingAttachment.name)}</span>
+                <span class="attach-chip-size">${escapeHtml(pendingAttachment.sizeLabel)}</span>
+                <button type="button" class="attach-chip-remove" aria-label="Remove attachment"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+        `;
+        const removeBtn = attachmentPreviewEl.querySelector('.attach-chip-remove');
+        if (removeBtn) removeBtn.addEventListener('click', clearPendingAttachment);
+    };
+
     // Send Message
-    const sendMessage = async (message) => {
-        if (!message.trim()) return;
+    const sendMessage = async (rawMessage) => {
+        const cleanText = String(rawMessage || '').trim();
+        const activeAttachment = pendingAttachment;
+        if (!cleanText && !activeAttachment) return;
+
+        const displayMessage = activeAttachment
+            ? `${cleanText ? `${cleanText}\n` : ''}📎 Attached: ${activeAttachment.name} (${activeAttachment.sizeLabel})`
+            : cleanText;
+
+        const apiPayload = activeAttachment
+            ? `${cleanText || 'Please review this attached file.'}\n\n[Attached File: ${activeAttachment.name} (${activeAttachment.type || 'file'}, ${activeAttachment.sizeLabel})${activeAttachment.textSnippet ? `\nContent:\n${activeAttachment.textSnippet}` : ''}]`
+            : cleanText;
 
         // Add user message to UI
-        appendMessage(message, 'user');
+        appendMessage(displayMessage, 'user');
         chatInput.value = '';
+        clearPendingAttachment();
 
         // Show typing indicator
         const typingId = showTypingIndicator();
 
         // Direct rich card render for portfolio sidebar & structured queries
-        const matchedRoute = RICH_CARD_ROUTES.find(route => route.match(message));
+        const matchedRoute = cleanText ? RICH_CARD_ROUTES.find(route => route.match(cleanText)) : null;
         if (matchedRoute) {
             const liveData = await getLivePortfolioData();
             const payload = matchedRoute.build(liveData);
@@ -1992,7 +2044,7 @@ function initAIAgent() {
             const response = await fetch(API_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: message })
+                body: JSON.stringify({ message: apiPayload })
             });
 
             if (!response.ok) {
@@ -2010,8 +2062,11 @@ function initAIAgent() {
         } catch (error) {
             console.warn('API Error, using live portfolio fallback:', error);
             const liveData = await getLivePortfolioData();
-            const dynamicAnswer = getDynamicResponse(message, liveData);
-            const fallbackText = dynamicAnswer || "I'm currently running in quick portfolio mode. Click **About Milan**, **Projects**, **Skills**, or [Contact Milan](#contact) directly for full details!";
+            const dynamicAnswer = cleanText ? getDynamicResponse(cleanText, liveData) : null;
+            const attachAck = activeAttachment
+                ? `Received **${activeAttachment.name}** (${activeAttachment.sizeLabel}). Live AI file analysis is currently offline on static hosting — share this file directly with Milan via [Contact Section](#contact) or **${liveData.profile?.email || 'rathodmilan216@gmail.com'}**!`
+                : null;
+            const fallbackText = dynamicAnswer || attachAck || "I'm currently running in quick portfolio mode. Click **About Milan**, **Projects**, **Skills**, or [Contact Milan](#contact) directly for full details!";
             
             setTimeout(() => {
                 removeTypingIndicator(typingId);
@@ -2050,14 +2105,112 @@ function initAIAgent() {
     quickActions.forEach(btn => btn.addEventListener('click', handleQueryClick));
     sidebarItems.forEach(btn => btn.addEventListener('click', handleQueryClick));
 
-    // Input Action Icons (Mic, Attachment, Magic)
-    const inputIcons = document.querySelectorAll('.icon-btn');
-    inputIcons.forEach(icon => {
-        icon.addEventListener('click', () => {
-            const label = icon.getAttribute('aria-label');
-            showToast(`${label} feature is coming soon!`);
+    // Input Action Icons (Attachment, Microphone, Smart Prompt Magic)
+    const attachBtn = document.getElementById('btn-attach');
+    const micBtn = document.getElementById('btn-mic');
+    const magicBtn = document.getElementById('btn-magic');
+
+    if (attachBtn && chatFileInput) {
+        attachBtn.addEventListener('click', () => {
+            chatFileInput.click();
         });
-    });
+        chatFileInput.addEventListener('change', () => {
+            const file = chatFileInput.files && chatFileInput.files[0];
+            if (!file) return;
+            if (file.size > 10 * 1024 * 1024) {
+                showToast('Please select a file smaller than 10 MB.');
+                clearPendingAttachment();
+                return;
+            }
+            const nextAttachment = {
+                name: file.name,
+                type: file.type,
+                sizeLabel: formatFileSize(file.size),
+                textSnippet: ''
+            };
+            const isTextReadable = /\.(txt|md|json|csv|py|js|html|css)$/i.test(file.name) || (file.type && file.type.startsWith('text/'));
+            if (isTextReadable && file.size <= 256 * 1024) {
+                const reader = new FileReader();
+                reader.onload = () => {
+                    nextAttachment.textSnippet = String(reader.result || '').slice(0, 4000);
+                    pendingAttachment = nextAttachment;
+                    renderAttachmentPreview();
+                    showToast(`Attached ${file.name}`);
+                    chatInput.focus();
+                };
+                reader.readAsText(file);
+            } else {
+                pendingAttachment = nextAttachment;
+                renderAttachmentPreview();
+                showToast(`Attached ${file.name}`);
+                chatInput.focus();
+            }
+        });
+    }
+
+    if (micBtn) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        let recognition = null;
+        let isListening = false;
+
+        micBtn.addEventListener('click', () => {
+            if (!SpeechRecognition) {
+                showToast('Voice input is not supported in this browser — type your message below.');
+                chatInput.focus();
+                return;
+            }
+            if (isListening && recognition) {
+                recognition.stop();
+                return;
+            }
+            recognition = new SpeechRecognition();
+            recognition.lang = 'en-IN';
+            recognition.interimResults = true;
+            recognition.maxAlternatives = 1;
+
+            recognition.onstart = () => {
+                isListening = true;
+                micBtn.classList.add('is-listening');
+                chatInput.placeholder = 'Listening... speak now';
+            };
+            recognition.onresult = (event) => {
+                const transcript = Array.from(event.results)
+                    .map(res => res[0].transcript)
+                    .join(' ')
+                    .trim();
+                chatInput.value = transcript;
+            };
+            recognition.onerror = () => {
+                isListening = false;
+                micBtn.classList.remove('is-listening');
+                chatInput.placeholder = 'Ask Milan AI anything...';
+                showToast('Microphone unavailable — please type your question.');
+            };
+            recognition.onend = () => {
+                isListening = false;
+                micBtn.classList.remove('is-listening');
+                chatInput.placeholder = 'Ask Milan AI anything...';
+                chatInput.focus();
+            };
+            recognition.start();
+        });
+    }
+
+    if (magicBtn) {
+        const smartPrompts = [
+            "Tell me about Milan's Python, Django & FastAPI projects",
+            "What are Milan's M.Sc. IT & B.Sc. IT education details?",
+            "Show Milan's verified certificates and skills",
+            "Is Milan available for roles in Ahmedabad or Rajkot?"
+        ];
+        let promptIdx = 0;
+        magicBtn.addEventListener('click', () => {
+            chatInput.value = smartPrompts[promptIdx % smartPrompts.length];
+            promptIdx++;
+            chatInput.focus();
+            showToast('Prompt suggested — press Send!');
+        });
+    }
 
     // Helpers
     function showToast(message) {
