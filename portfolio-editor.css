@@ -248,17 +248,43 @@ button {
    3. LOGIN PANEL (SIGN IN SCREEN)
    ══════════════════════════════════════════════════════════════════ */
 .login-panel {
-  width: min(100%, 450px);
-  margin: 6vh auto 0;
-  padding: 40px 36px;
+  width: min(100%, 456px);
+  margin: 5vh auto 0;
+  padding: 40px 36px 34px;
   position: relative;
-  background: var(--glass-bg);
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.96) 0%, rgba(239, 246, 255, 0.88) 55%, rgba(245, 243, 255, 0.86) 100%);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: 26px;
-  box-shadow: 0 24px 60px -10px rgba(31, 58, 105, 0.14), 0 8px 24px rgba(0, 0, 0, 0.04);
-  animation: slideUpFade 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  border: 1.5px solid rgba(191, 219, 254, 0.78);
+  border-radius: 28px;
+  box-shadow: 0 28px 70px -14px rgba(30, 58, 138, 0.18), 0 8px 24px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
+  animation: slideUpFade 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.login-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4, #7c3aed, #ec4899, #2563eb);
+  background-size: 220% 100%;
+  animation: liquidGradient 5.5s linear infinite;
+  pointer-events: none;
+}
+
+.login-panel::after {
+  content: '';
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.06), transparent 70%);
+  pointer-events: none;
 }
 
 @keyframes slideUpFade {
@@ -275,31 +301,38 @@ button {
 
 .brand-mark-wrap {
   position: relative;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   margin-bottom: 22px;
 }
 
 .brand-mark {
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
-  border-radius: 18px;
+  border-radius: 20px;
   color: #ffffff;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-  font-size: 1.45rem;
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #06b6d4 100%);
+  font-size: 1.5rem;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 28px -4px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.35);
   position: relative;
   z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+}
+
+.login-panel:hover .brand-mark {
+  transform: scale(1.06) rotate(-4deg);
+  box-shadow: 0 16px 32px -4px rgba(79, 70, 229, 0.48);
 }
 
 .brand-mark-pulse {
   position: absolute;
   inset: -6px;
   border-radius: 24px;
-  background: rgba(37, 99, 235, 0.2);
-  filter: blur(6px);
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.28), rgba(6, 182, 212, 0.22));
+  filter: blur(8px);
   animation: ringPulse 2.4s ease-in-out infinite;
 }
 
@@ -318,12 +351,26 @@ button {
 }
 
 .eyebrow {
-  margin: 0 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.09);
+  border: 1px solid rgba(37, 99, 235, 0.22);
   color: var(--primary);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.login-panel h1 {
+  background: linear-gradient(125deg, #0f172a 0%, #1e40af 68%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 h1,
@@ -446,9 +493,65 @@ textarea {
 }
 
 .login-panel .primary-button {
+  position: relative;
+  overflow: hidden;
   width: 100%;
   margin-top: 8px;
   height: 48px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 52%, #06b6d4 100%);
+  background-size: 220% 220%;
+  animation: liquidGradient 5.5s ease infinite;
+  box-shadow: 0 12px 26px -6px rgba(37, 99, 235, 0.44);
+}
+
+.login-panel .primary-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, 0.34) 50%, transparent 72%);
+  transform: translateX(-125%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.login-panel .primary-button:hover::before {
+  transform: translateX(125%);
+}
+
+.login-panel .primary-button i {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.login-panel .primary-button:hover i {
+  transform: scale(1.15) rotate(-8deg);
+}
+
+#loginStatus:empty {
+  display: none;
+}
+
+#loginStatus.error,
+#loginStatus.success {
+  margin-top: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: center;
+  animation: slideUpFade 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+#loginStatus.error {
+  background: rgba(254, 226, 226, 0.72);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #b91c1c;
+}
+
+#loginStatus.success {
+  background: rgba(209, 250, 229, 0.75);
+  border: 1px solid rgba(16, 185, 129, 0.32);
+  color: #047857;
 }
 
 .secondary-button {
@@ -1562,6 +1665,10 @@ textarea {
   .ambient-glow,
   .live-pulse-dot,
   .brand-mark-pulse,
+  .login-panel,
+  .login-panel::before,
+  .login-panel .primary-button,
+  .login-panel .primary-button::before,
   .editor-header,
   .editor-header::before,
   .editor-header .gradient-text,

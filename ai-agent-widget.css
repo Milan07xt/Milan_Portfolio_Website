@@ -67,66 +67,81 @@
 
 @keyframes auroraLauncherHalo {
     0%, 100% {
-        transform: scale(0.96);
-        opacity: 0.62;
+        transform: scale(0.95);
+        opacity: 0.65;
     }
     50% {
         transform: scale(1.12);
-        opacity: 0.92;
+        opacity: 0.95;
+    }
+}
+
+@keyframes launcherFloatBob {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
     }
 }
 
 .launcher-glow {
     position: absolute;
-    top: -12px;
-    left: -12px;
-    right: -12px;
-    bottom: 24px;
+    top: -13px;
+    left: 50%;
+    margin-left: -46px;
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(99, 102, 241, 0.55) 0%, rgba(14, 165, 233, 0.38) 48%, rgba(139, 92, 246, 0.2) 72%, transparent 82%);
+    background: radial-gradient(circle, rgba(79, 70, 229, 0.56) 0%, rgba(14, 165, 233, 0.38) 52%, transparent 78%);
     z-index: -1;
-    animation: auroraLauncherHalo 3.8s ease-in-out infinite;
+    animation: auroraLauncherHalo 3.6s ease-in-out infinite;
+    pointer-events: none;
 }
 
 .launcher-avatar {
     width: 66px;
     height: 66px;
-    background: linear-gradient(145deg, #FFFFFF, #EEF2FF) padding-box,
-        conic-gradient(from var(--ai-angle, 0deg), #2563EB, #6366F1, #06B6D4, #8B5CF6, #2563EB) border-box;
+    background: linear-gradient(145deg, #312E81 0%, #4F46E5 54%, #0EA5E9 100%) padding-box,
+        conic-gradient(from var(--ai-angle, 0deg), #60A5FA, #A78BFA, #22D3EE, #60A5FA) border-box;
     border: 2.5px solid transparent;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 30px;
-    color: #4F46E5;
-    box-shadow: 0 12px 28px -4px rgba(79, 70, 229, 0.34), 0 4px 12px rgba(6, 182, 212, 0.2);
+    font-size: 29px;
+    color: #FFFFFF;
+    box-shadow: 0 12px 28px -4px rgba(79, 70, 229, 0.44), 0 4px 12px rgba(6, 182, 212, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.32);
     position: relative;
+    animation: launcherFloatBob 3.8s ease-in-out infinite;
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
 }
 
 .ai-launcher:hover .launcher-avatar {
-    transform: translateY(-3px) scale(1.08);
-    box-shadow: 0 16px 34px -4px rgba(79, 70, 229, 0.48), 0 0 0 4px rgba(99, 102, 241, 0.16);
+    animation-play-state: paused;
+    transform: translateY(-4px) scale(1.09);
+    box-shadow: 0 16px 34px -4px rgba(79, 70, 229, 0.56), 0 0 0 4px rgba(56, 189, 248, 0.24);
 }
 
 .launcher-avatar i {
+    filter: drop-shadow(0 2px 6px rgba(15, 23, 42, 0.25));
     transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .ai-launcher:hover .launcher-avatar i {
-    transform: scale(1.1) rotate(-6deg);
+    transform: scale(1.12) rotate(-6deg);
 }
 
 .launcher-avatar .online-dot {
     position: absolute;
-    bottom: 2px;
-    right: 6px;
+    bottom: 1px;
+    right: 3px;
     width: 14px;
     height: 14px;
     background: #22C55E;
-    border: 3px solid white;
+    border: 2.5px solid white;
     border-radius: 50%;
+    animation: milanAiSpark 2.2s ease-in-out infinite;
 }
 
 @keyframes milanAiGradient {
@@ -593,6 +608,8 @@
 
 @media (prefers-reduced-motion: reduce) {
     .launcher-glow,
+    .launcher-avatar,
+    .launcher-avatar .online-dot,
     .launcher-badge,
     .launcher-badge::before,
     .launcher-badge::after,
