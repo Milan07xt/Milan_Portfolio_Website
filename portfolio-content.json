@@ -24,10 +24,10 @@
   },
   "recruiter": {
     "role": "Python Developer · B.Sc. IT · Ahmedabad, Rajkot & All Gujarat",
-    "summary": "Completed Python Developer Internship at Nityam Webtech. Specialized in Python backend, Django, FastAPI, and REST APIs. Actively seeking developer opportunities in Ahmedabad, Rajkot, and across all cities in Gujarat.",
-    "coreSkills": "Python, Django, FastAPI, REST APIs, SQL, SQLite3, Git, OpenCV",
-    "bestProjects": "Face Recognition Attendance, Gym Management System, AI Portfolio Assistant, VIP Beauty Salon",
-    "educationNote": "B.Sc. IT (Noble University, Junagadh) & M.Sc. IT (BAOU, Pursuing)",
+    "summary": "I build reliable web applications, automation tools, APIs and software solutions using Python and modern development technologies.",
+    "coreSkills": "Django, SQL, Git, OpenCV, JavaScript, HTML/CSS, Pandas, SQLite3, Automation",
+    "bestProjects": "AI Portfolio Assistant, Face Recognition Attendance System, Gym Management System, Hotel Management Website, VIP Beauty Salon Rajkot, Textbook RAG Assistant",
+    "educationNote": "Master of Science in Information Technology (M.Sc. IT) (Dr. Babasaheb Ambedkar Open University (BAOU) - Ahmedabad (Government University)) & Bachelor of Science in Information Technology (B.Sc. IT) (Noble University, Junagadh) & Higher Secondary (HSC) (Commerce Stream · GSEB) & Secondary School Certificate (SSC) (Gujarat Secondary Education Board (GSEB))",
     "certificationsNote": "10 certificates from Claude Academy, NASSCOM, Udemy, Microsoft, Tata, Unstop"
   },
   "experiences": [

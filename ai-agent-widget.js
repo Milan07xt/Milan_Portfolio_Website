@@ -60,9 +60,10 @@ function initAIAgent() {
                             </div>
                         </div>
                         <div class="header-actions">
-                            <button id="chat-minimize"><i class="fa-solid fa-minus"></i></button>
-                            <button id="chat-expand"><i class="fa-solid fa-expand"></i></button>
-                            <button id="chat-close"><i class="fa-solid fa-xmark"></i></button>
+                            <button type="button" id="chat-clear" title="Clear chat" aria-label="Clear chat"><i class="fa-solid fa-trash-can"></i><span>Clear</span></button>
+                            <button id="chat-minimize" aria-label="Minimize chat" title="Minimize"><i class="fa-solid fa-minus"></i></button>
+                            <button id="chat-expand" aria-label="Expand chat" title="Expand"><i class="fa-solid fa-expand"></i></button>
+                            <button id="chat-close" aria-label="Close chat" title="Close"><i class="fa-solid fa-xmark"></i></button>
                         </div>
                     </div>
 
@@ -131,6 +132,7 @@ function initAIAgent() {
     // Elements
     const btn = document.getElementById('ai-agent-btn');
     const chatWindow = document.getElementById('ai-chat-window');
+    const chatClear = document.getElementById('chat-clear');
     const chatClose = document.getElementById('chat-close');
     const chatMinimize = document.getElementById('chat-minimize');
     const chatExpand = document.getElementById('chat-expand');
@@ -183,6 +185,24 @@ function initAIAgent() {
     chatMinimize.addEventListener('click', () => {
         chatWindow.classList.remove('open');
     });
+
+    if (chatClear) {
+        chatClear.addEventListener('click', () => {
+            chatBody.innerHTML = `
+                <div class="welcome-card">
+                    <h4>👋 Hi! I'm Milan's AI Portfolio Assistant.</h4>
+                    <p>Ask me anything about Milan's skills, projects, AI journey, data analytics experience, education, certificates, resume, GitHub, LinkedIn, Instagram, or career interests.</p>
+                    <div class="welcome-bg-graphic"></div>
+                </div>
+                <div class="time-stamp">Just now</div>
+            `;
+            sidebarItems.forEach(item => item.classList.remove('active'));
+            chatInput.value = '';
+            clearPendingAttachment();
+            showToast('Chat cleared!');
+            chatInput.focus();
+        });
+    }
 
     chatExpand.addEventListener('click', () => {
         chatWindow.classList.toggle('expanded');
