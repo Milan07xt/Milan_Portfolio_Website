@@ -53,8 +53,16 @@
         <input id="username" name="username" autocomplete="username" required maxlength="200"
           placeholder="Enter admin username">
         <label for="password">Password</label>
-        <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="1024"
-          placeholder="Enter password">
+        <div class="password-input-wrap">
+          <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="1024"
+            placeholder="Enter password">
+          <button type="button" id="togglePasswordBtn" class="password-toggle-btn" aria-label="Show password"
+            aria-pressed="false" title="Show or hide password">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+        <p class="caps-lock-hint" id="capsLockHint" hidden><i class="fa-solid fa-triangle-exclamation"></i> Caps Lock
+          is ON</p>
         <button class="primary-button" type="submit"><i class="fa-solid fa-lock"></i> Sign in</button>
         <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
       </form>
@@ -243,11 +251,11 @@
             </div>
 
             <!-- Hero Quick Stats Strip (Projects, Certificates, Technologies, CGPA) -->
-            <div class="wide-field stats-editor-wrapper" style="margin-top:24px;padding-top:20px;border-top:1.5px dashed rgba(96, 165, 250, 0.28)">
+            <div class="wide-field stats-editor-wrapper" style="margin-top:24px;padding-top:20px;border-top:1.5px dashed #e1e8f2">
               <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px">
                 <div>
                   <h3 style="font-size:1.02rem;font-weight:700;color:var(--text-primary);margin:0;display:flex;align-items:center;gap:8px">
-                    <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(59,130,246,0.18);color:#60a5fa;font-size:0.85rem">
+                    <span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:rgba(37,99,235,0.1);color:#2563eb;font-size:0.85rem">
                       <i class="fa-solid fa-chart-simple"></i>
                     </span>
                     Hero Quick Stats Strip

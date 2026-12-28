@@ -556,6 +556,37 @@
     await loadContent();
   }
 
+  const passwordInput = document.getElementById('password');
+  const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+  const capsLockHint = document.getElementById('capsLockHint');
+
+  if (passwordInput && togglePasswordBtn) {
+    togglePasswordBtn.addEventListener('click', () => {
+      const show = passwordInput.type === 'password';
+      passwordInput.type = show ? 'text' : 'password';
+      togglePasswordBtn.classList.toggle('is-visible', show);
+      togglePasswordBtn.setAttribute('aria-pressed', show ? 'true' : 'false');
+      togglePasswordBtn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+      togglePasswordBtn.innerHTML = show
+        ? '<i class="fa-regular fa-eye-slash"></i>'
+        : '<i class="fa-regular fa-eye"></i>';
+      passwordInput.focus();
+    });
+  }
+
+  if (passwordInput && capsLockHint) {
+    const syncCapsLock = (event) => {
+      if (typeof event.getModifierState === 'function') {
+        capsLockHint.hidden = !event.getModifierState('CapsLock');
+      }
+    };
+    passwordInput.addEventListener('keydown', syncCapsLock);
+    passwordInput.addEventListener('keyup', syncCapsLock);
+    passwordInput.addEventListener('blur', () => {
+      capsLockHint.hidden = true;
+    });
+  }
+
   loginForm.addEventListener('submit', async event => {
     event.preventDefault();
     loginContact.hidden = true;
@@ -575,6 +606,15 @@
       }
       if (!response.ok) throw new Error(result.error || 'Admin sign-in is unavailable.');
       document.getElementById('password').value = '';
+      if (passwordInput) {
+        passwordInput.type = 'password';
+        if (togglePasswordBtn) {
+          togglePasswordBtn.classList.remove('is-visible');
+          togglePasswordBtn.setAttribute('aria-pressed', 'false');
+          togglePasswordBtn.setAttribute('aria-label', 'Show password');
+          togglePasswordBtn.innerHTML = '<i class="fa-regular fa-eye"></i>';
+        }
+      }
       await openEditor(result.token);
     } catch (error) {
       setStatus(loginStatus, error.message, 'error');
