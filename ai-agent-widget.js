@@ -60,6 +60,7 @@ function initAIAgent() {
                             </div>
                         </div>
                         <div class="header-actions">
+                            <button type="button" id="chat-share" title="Share portfolio" aria-label="Share portfolio"><i class="fa-solid fa-share-nodes"></i><span>Share</span></button>
                             <button type="button" id="chat-clear" title="Clear chat" aria-label="Clear chat"><i class="fa-solid fa-trash-can"></i><span>Clear</span></button>
                             <button id="chat-minimize" aria-label="Minimize chat" title="Minimize"><i class="fa-solid fa-minus"></i></button>
                             <button id="chat-expand" aria-label="Expand chat" title="Expand"><i class="fa-solid fa-expand"></i></button>
@@ -132,6 +133,7 @@ function initAIAgent() {
     // Elements
     const btn = document.getElementById('ai-agent-btn');
     const chatWindow = document.getElementById('ai-chat-window');
+    const chatShare = document.getElementById('chat-share');
     const chatClear = document.getElementById('chat-clear');
     const chatClose = document.getElementById('chat-close');
     const chatMinimize = document.getElementById('chat-minimize');
@@ -185,6 +187,67 @@ function initAIAgent() {
     chatMinimize.addEventListener('click', () => {
         chatWindow.classList.remove('open');
     });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.msg-share-wrap')) {
+            document.querySelectorAll('.msg-share-menu').forEach(menu => {
+                menu.hidden = true;
+            });
+            document.querySelectorAll('.action-share.is-active').forEach(btn => {
+                btn.classList.remove('is-active');
+            });
+        }
+    });
+
+    const copyTextSafe = async (str) => {
+        try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                await navigator.clipboard.writeText(str);
+                return true;
+            }
+        } catch (_) { /* fallback below */ }
+        try {
+            const ta = document.createElement('textarea');
+            ta.value = str;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            const ok = document.execCommand('copy');
+            ta.remove();
+            return ok;
+        } catch (_) {
+            return false;
+        }
+    };
+
+    if (chatShare) {
+        chatShare.addEventListener('click', async () => {
+            const shareTitle = 'Milan Rathod — Python Developer Portfolio';
+            const shareText = "Check out Milan Rathod's Python Developer & AI Portfolio!";
+            const shareUrl = window.location.href.split('#')[0];
+            if (navigator.share) {
+                try {
+                    await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+                    showToast('Thanks for sharing Milan\'s portfolio!');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            const copied = await copyTextSafe(`${shareText} ${shareUrl}`);
+            if (copied) {
+                chatShare.innerHTML = '<i class="fa-solid fa-check"></i><span>Copied</span>';
+                showToast('Portfolio share link copied to clipboard!');
+                setTimeout(() => {
+                    chatShare.innerHTML = '<i class="fa-solid fa-share-nodes"></i><span>Share</span>';
+                }, 2000);
+            } else {
+                showToast('Share URL: ' + shareUrl);
+            }
+        });
+    }
 
     if (chatClear) {
         chatClear.addEventListener('click', () => {
@@ -2331,36 +2394,103 @@ function initAIAgent() {
             const msgActions = document.createElement('div');
             msgActions.className = 'msg-actions';
             msgActions.innerHTML = `
-                <button class="action-thumb-up"><i class="fa-regular fa-thumbs-up"></i></button>
-                <button class="action-thumb-down"><i class="fa-regular fa-thumbs-down"></i></button>
-                <button class="action-copy"><i class="fa-regular fa-copy"></i></button>
-                <button class="action-share"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                <button type="button" class="action-thumb-up" title="Helpful" aria-label="Helpful"><i class="fa-regular fa-thumbs-up"></i></button>
+                <button type="button" class="action-thumb-down" title="Not helpful" aria-label="Not helpful"><i class="fa-regular fa-thumbs-down"></i></button>
+                <button type="button" class="action-copy" title="Copy answer" aria-label="Copy answer"><i class="fa-regular fa-copy"></i></button>
+                <div class="msg-share-wrap">
+                    <button type="button" class="action-share" title="Share" aria-label="Share response"><i class="fa-solid fa-share-nodes"></i></button>
+                    <div class="msg-share-menu" hidden>
+                        <button type="button" class="share-opt share-copy-link"><i class="fa-regular fa-copy"></i> Copy Link &amp; Summary</button>
+                        <a class="share-opt share-wa" href="https://wa.me/?text=${encodeURIComponent(`${text.slice(0, 220)} — ${window.location.href.split('#')[0]}`)}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i> Share on WhatsApp</a>
+                        <a class="share-opt share-li" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href.split('#')[0])}" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin-in"></i> Share on LinkedIn</a>
+                        <a class="share-opt share-mail" href="mailto:?subject=${encodeURIComponent('Milan Rathod — Portfolio Highlight')}&body=${encodeURIComponent(`${text.slice(0, 400)}\n\nView portfolio: ${window.location.href.split('#')[0]}`)}"><i class="fa-solid fa-envelope"></i> Share via Email</a>
+                    </div>
+                </div>
             `;
             msgDiv.appendChild(msgActions);
 
             // Wire up action buttons
             const copyBtn = msgActions.querySelector('.action-copy');
-            copyBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText(text);
-                copyBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
-                setTimeout(() => copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>', 2000);
+            copyBtn.addEventListener('click', async () => {
+                const ok = await copyTextSafe(text);
+                if (ok) {
+                    copyBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    showToast('Response copied!');
+                    setTimeout(() => copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i>', 2000);
+                }
             });
 
             const upBtn = msgActions.querySelector('.action-thumb-up');
+            const downBtn = msgActions.querySelector('.action-thumb-down');
             upBtn.addEventListener('click', () => {
-                upBtn.innerHTML = '<i class="fa-solid fa-thumbs-up" style="color:var(--ai-primary)"></i>';
+                const active = upBtn.classList.toggle('is-active');
+                upBtn.innerHTML = active
+                    ? '<i class="fa-solid fa-thumbs-up"></i>'
+                    : '<i class="fa-regular fa-thumbs-up"></i>';
+                if (active) {
+                    downBtn.classList.remove('is-active');
+                    downBtn.innerHTML = '<i class="fa-regular fa-thumbs-down"></i>';
+                    showToast('Thanks for your feedback!');
+                }
             });
 
-            const downBtn = msgActions.querySelector('.action-thumb-down');
             downBtn.addEventListener('click', () => {
-                downBtn.innerHTML = '<i class="fa-solid fa-thumbs-down" style="color:red"></i>';
+                const active = downBtn.classList.toggle('is-active');
+                downBtn.innerHTML = active
+                    ? '<i class="fa-solid fa-thumbs-down"></i>'
+                    : '<i class="fa-regular fa-thumbs-down"></i>';
+                if (active) {
+                    upBtn.classList.remove('is-active');
+                    upBtn.innerHTML = '<i class="fa-regular fa-thumbs-up"></i>';
+                    showToast('Feedback noted — ask a follow-up anytime!');
+                }
             });
+
             const shareBtn = msgActions.querySelector('.action-share');
-            shareBtn.addEventListener('click', () => {
-                navigator.clipboard.writeText(window.location.href);
-                shareBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
-                showToast('Link copied to clipboard!');
-                setTimeout(() => shareBtn.innerHTML = '<i class="fa-solid fa-arrow-up-right-from-square"></i>', 2000);
+            const shareMenu = msgActions.querySelector('.msg-share-menu');
+            const shareCopyOpt = msgActions.querySelector('.share-copy-link');
+
+            shareBtn.addEventListener('click', async (e) => {
+                e.stopPropagation();
+                document.querySelectorAll('.msg-share-menu').forEach(menu => {
+                    if (menu !== shareMenu) menu.hidden = true;
+                });
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: 'Milan Rathod — Portfolio Highlight',
+                            text: text.slice(0, 260),
+                            url: window.location.href.split('#')[0]
+                        });
+                        showToast('Shared!');
+                        return;
+                    } catch (err) {
+                        if (err && err.name === 'AbortError') return;
+                    }
+                }
+                shareMenu.hidden = !shareMenu.hidden;
+                shareBtn.classList.toggle('is-active', !shareMenu.hidden);
+            });
+
+            if (shareCopyOpt) {
+                shareCopyOpt.addEventListener('click', async () => {
+                    const snippet = `${text.slice(0, 300)}\n${window.location.href.split('#')[0]}`;
+                    const ok = await copyTextSafe(snippet);
+                    shareMenu.hidden = true;
+                    shareBtn.classList.remove('is-active');
+                    if (ok) {
+                        shareBtn.innerHTML = '<i class="fa-solid fa-check"></i>';
+                        showToast('Summary & link copied to clipboard!');
+                        setTimeout(() => shareBtn.innerHTML = '<i class="fa-solid fa-share-nodes"></i>', 2000);
+                    }
+                });
+            }
+
+            shareMenu.querySelectorAll('a.share-opt').forEach(link => {
+                link.addEventListener('click', () => {
+                    shareMenu.hidden = true;
+                    shareBtn.classList.remove('is-active');
+                });
             });
         }
         
