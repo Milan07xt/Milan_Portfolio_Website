@@ -1218,9 +1218,14 @@
 /* QUICK ACTIONS ROW */
 .quick-actions-row {
     display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
     gap: 8px;
     padding: 8px 24px 14px 24px;
     overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
 }
 .quick-actions-row::-webkit-scrollbar { display: none; }
 
@@ -1228,6 +1233,11 @@
     --qa-c: #6366F1;
     position: relative;
     overflow: hidden;
+    flex: 0 0 auto;
+    min-width: max-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     background: #ffffff;
     border: 1.5px solid color-mix(in srgb, var(--qa-c) 26%, #e2e8f0);
     padding: 8px 14px;
