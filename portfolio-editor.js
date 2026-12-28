@@ -1084,7 +1084,10 @@
           navPills.forEach(pill => {
             if (pill.getAttribute('href') === id) {
               pill.classList.add('active');
-              pill.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+              const navBar = document.querySelector('.editor-nav-bar');
+              if (navBar && navBar.scrollWidth > navBar.clientWidth + 2) {
+                pill.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+              }
             } else {
               pill.classList.remove('active');
             }
