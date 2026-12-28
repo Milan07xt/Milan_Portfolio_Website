@@ -581,6 +581,13 @@
     }
   });
 
+  const openContactPopupBtn = document.getElementById('openContactPopup');
+  if (openContactPopupBtn) {
+    openContactPopupBtn.addEventListener('click', () => {
+      loginContact.hidden = !loginContact.hidden;
+    });
+  }
+
   document.getElementById('closeContact').addEventListener('click', () => {
     loginContact.hidden = true;
   });

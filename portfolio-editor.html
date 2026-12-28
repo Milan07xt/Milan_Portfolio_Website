@@ -16,7 +16,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <link rel="stylesheet" href="portfolio-editor.css?v=20261227b">
+  <link rel="stylesheet" href="portfolio-editor.css?v=20261227c">
 </head>
 
 <body>
@@ -59,18 +59,36 @@
         <p class="form-status" id="loginStatus" role="status" aria-live="polite"></p>
       </form>
 
+      <button class="contact-help-trigger" id="openContactPopup" type="button">
+        <i class="fa-solid fa-address-card"></i> Need access? View Admin Contact Details
+      </button>
+
       <aside class="contact-popup" id="loginContact" hidden aria-live="polite">
         <button class="popup-close" id="closeContact" type="button" aria-label="Close contact options">
           <i class="fa-solid fa-xmark"></i>
         </button>
-        <strong>Need access?</strong>
-        <p>This area is for the portfolio admin. Contact Milan if you need help.</p>
+        <div class="popup-head">
+          <span class="popup-icon-badge" aria-hidden="true"><i class="fa-solid fa-headset"></i></span>
+          <div>
+            <strong>Need Admin Access?</strong>
+            <span class="popup-sub">Portfolio Admin Contact Details</span>
+          </div>
+        </div>
+        <p>This area is restricted to the portfolio owner. Contact <strong>Milan Rathod</strong> directly for access or assistance:</p>
+        <div class="popup-contact-details">
+          <a href="mailto:rathodmilan216@gmail.com"><i class="fa-solid fa-envelope"></i> rathodmilan216@gmail.com</a>
+          <a href="tel:+919327599254"><i class="fa-solid fa-phone"></i> +91 9327599254</a>
+          <span><i class="fa-solid fa-location-dot"></i> Ahmedabad, Rajkot &amp; All Gujarat</span>
+        </div>
         <div class="contact-options">
-          <a href="mailto:rathodmilan216@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
-          <a href="https://wa.me/919327599254" target="_blank" rel="noopener noreferrer"><i
+          <a class="opt-email" href="mailto:rathodmilan216@gmail.com"><i class="fa-solid fa-envelope"></i> Email</a>
+          <a class="opt-call" href="tel:+919327599254"><i class="fa-solid fa-phone"></i> Call</a>
+          <a class="opt-wa" href="https://wa.me/919327599254" target="_blank" rel="noopener noreferrer"><i
               class="fa-brands fa-whatsapp"></i> WhatsApp</a>
-          <a href="https://linkedin.com/in/milan-rathod07/" target="_blank" rel="noopener noreferrer"><i
+          <a class="opt-in" href="https://linkedin.com/in/milan-rathod07/" target="_blank" rel="noopener noreferrer"><i
               class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+          <a class="opt-ig" href="https://www.instagram.com/milan._.07xt/" target="_blank" rel="noopener noreferrer"><i
+              class="fa-brands fa-instagram"></i> Instagram</a>
         </div>
       </aside>
     </section>
@@ -384,7 +402,7 @@
       </form>
     </section>
   </main>
-  <script src="portfolio-editor.js?v=20261227b"></script>
+  <script src="portfolio-editor.js?v=20261227c"></script>
 </body>
 
 </html>
