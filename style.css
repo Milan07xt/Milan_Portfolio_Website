@@ -1944,13 +1944,29 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
   transform: translate(-50%, -50%);
   width: 340px;
   height: 350px;
-  border-radius: var(--radius-xl);
+  border-radius: 30px;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--py-blue-light), var(--py-yellow-light));
-  border: 3px solid rgba(255, 255, 255, 0.8);
-  box-shadow: var(--shadow-lg);
+  background:
+    linear-gradient(135deg, #ffffff, #f8fafc) padding-box,
+    linear-gradient(135deg, #2563eb, #06b6d4, #7c3aed, #2563eb) border-box;
+  border: 3.5px solid transparent;
+  box-shadow: 0 24px 54px -12px rgba(37, 99, 235, 0.26), 0 8px 20px -6px rgba(15, 23, 42, 0.1);
   transition: transform var(--transition-slow), box-shadow var(--transition-slow);
   animation: heroProfileFloat 7s ease-in-out infinite alternate;
+}
+
+.hero-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 28%, rgba(255, 255, 255, 0.22) 50%, transparent 72%);
+  transform: translateX(-130%);
+  transition: transform 0.75s ease;
+  pointer-events: none;
+}
+
+.hero-image-wrap:hover::after {
+  transform: translateX(130%);
 }
 
 @keyframes heroProfileFloat {
@@ -1969,7 +1985,7 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
 
 .hero-image-wrap:hover {
   animation-play-state: paused;
-  box-shadow: 0 20px 45px rgba(55, 118, 171, 0.28);
+  box-shadow: 0 28px 60px -10px rgba(37, 99, 235, 0.36), 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
 
 .hero-profile-img {
@@ -1986,27 +2002,59 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
 
 /* Floating Badges */
 .floating-badge {
+  --fb-c: #2563eb;
   position: absolute;
+  z-index: 4;
+  overflow: hidden;
   display: flex;
   align-items: center;
-  gap: 6px;
-  background: var(--white);
-  border: 1px solid var(--border);
+  gap: 7px;
+  background: #ffffff;
+  border: 1.5px solid color-mix(in srgb, var(--fb-c) 26%, #e2e8f0);
   border-radius: var(--radius-pill);
-  padding: 6px 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  box-shadow: var(--shadow-md);
+  padding: 7px 14px;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: #0f172a;
+  box-shadow: 0 10px 24px -6px color-mix(in srgb, var(--fb-c) 22%, rgba(15, 23, 42, 0.1));
   white-space: nowrap;
   animation: floatBadge 4s ease-in-out infinite;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, box-shadow 0.28s ease;
+}
+
+.floating-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.7) 50%, transparent 75%);
+  transform: translateX(-130%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.floating-badge:hover {
+  animation-play-state: paused;
+  border-color: var(--fb-c);
+  transform: translateY(-4px) scale(1.07);
+  box-shadow: 0 14px 28px -6px color-mix(in srgb, var(--fb-c) 36%, transparent);
+}
+
+.floating-badge:hover::after {
+  transform: translateX(130%);
+}
+
+body.dark-mode .floating-badge {
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border-color: color-mix(in srgb, var(--fb-c) 45%, #334155);
 }
 
 .floating-badge img {
-  border-radius: 2px;
+  border-radius: 3px;
 }
 
 .badge-python {
+  --fb-c: #3776ab;
   top: 5%;
   left: -3%;
   animation-delay: 0s;
@@ -2014,6 +2062,7 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
 }
 
 .badge-django {
+  --fb-c: #10b981;
   top: 20%;
   right: -10%;
   animation-delay: -1s;
@@ -2021,6 +2070,7 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
 }
 
 .badge-flask {
+  --fb-c: #4f46e5;
   bottom: 24%;
   left: -12%;
   animation-delay: -2s;
@@ -2028,6 +2078,7 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
 }
 
 .badge-fastapi {
+  --fb-c: #0d9488;
   top: 50%;
   right: -12%;
   animation-delay: -0.5s;
@@ -2035,6 +2086,7 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
 }
 
 .badge-sql {
+  --fb-c: #d97706;
   bottom: 10%;
   left: 5%;
   animation-delay: -3s;
@@ -2042,6 +2094,7 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
 }
 
 .badge-git {
+  --fb-c: #ea580c;
   top: 5%;
   right: 1%;
   animation-delay: -1.5s;
@@ -2049,6 +2102,7 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
 }
 
 .badge-api {
+  --fb-c: #0284c7;
   bottom: 35%;
   right: -7%;
   animation-delay: -2.5s;
@@ -8718,22 +8772,33 @@ body.dark-mode .modal-tags-row span {
 }
 
 .recruiter-panel {
-  width: min(780px, 94vw);
-  max-height: min(85vh, 640px);
+  width: min(820px, 94vw);
+  max-height: min(87vh, 680px);
   height: auto;
   margin: auto;
   overflow-y: auto;
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  padding: 32px 36px;
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 28px;
+  padding: 34px 36px;
   position: relative;
-  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35),
-    0 0 0 1px rgba(255, 255, 255, 0.6) inset;
-  transform: scale(0.95);
-  transition: transform var(--transition-slow);
+  box-shadow: 0 28px 70px -15px rgba(15, 23, 42, 0.34), 0 0 0 1px rgba(255, 255, 255, 0.85) inset;
+  transform: translateY(16px) scale(0.95);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+}
+
+.recruiter-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #2563eb, #06b6d4, #7c3aed, #e11d48, #059669, #2563eb);
+  background-size: 220% 100%;
+  animation: navbarBorderFlow 6s linear infinite;
 }
 
 body.dark-mode .recruiter-panel {
@@ -8757,7 +8822,7 @@ body.dark-mode .recruiter-panel {
 }
 
 .recruiter-overlay:not([hidden]) .recruiter-panel {
-  transform: scale(1);
+  transform: translateY(0) scale(1);
 }
 
 .recruiter-close {
@@ -8810,13 +8875,21 @@ body.dark-mode .recruiter-close:hover {
 }
 
 .recruiter-avatar {
-  width: 76px;
-  height: 76px;
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   overflow: hidden;
-  border: 3px solid var(--py-blue-light);
-  box-shadow: var(--shadow-md);
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    linear-gradient(135deg, #2563eb, #06b6d4, #7c3aed) border-box;
+  border: 3px solid transparent;
+  box-shadow: 0 10px 24px -6px rgba(37, 99, 235, 0.28);
   flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.recruiter-avatar:hover {
+  transform: scale(1.06) rotate(-2deg);
 }
 
 .recruiter-avatar img {
@@ -8830,42 +8903,52 @@ body.dark-mode .recruiter-close:hover {
 .recruiter-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  background: var(--py-blue-light);
-  color: var(--py-blue);
+  gap: 7px;
+  padding: 5px 13px;
+  background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
   border-radius: var(--radius-pill);
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.72rem;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   margin-bottom: 6px;
+  box-shadow: 0 3px 10px -3px rgba(37, 99, 235, 0.18);
 }
 
 .recruiter-header h2 {
-  font-size: 1.8rem;
+  font-size: 1.85rem;
   font-weight: 800;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 
 .recruiter-role {
   font-size: 0.9rem;
   color: var(--text-sec);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .recruiter-summary-card {
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 18px;
+  gap: 14px;
+  padding: 16px 20px;
   margin-bottom: 22px;
-  background: var(--bg-sec);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--py-blue);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  background: #ffffff;
+  border-radius: 18px;
+  border: 1.5px solid #e2e8f0;
+  border-left: 4px solid #2563eb;
+  box-shadow: 0 8px 22px -10px rgba(37, 99, 235, 0.12), 0 2px 6px rgba(15, 23, 42, 0.03);
+  transition: transform 0.26s ease, box-shadow 0.26s ease, border-color 0.26s ease;
+}
+
+.recruiter-summary-card:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+  box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.18);
 }
 
 body.dark-mode .recruiter-summary-card {
@@ -8875,16 +8958,22 @@ body.dark-mode .recruiter-summary-card {
 }
 
 .recruiter-summary-card .quote-icon {
-  font-size: 1.1rem;
-  color: var(--py-blue);
-  opacity: 0.85;
-  margin-top: 2px;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  color: #2563eb;
   flex-shrink: 0;
 }
 
 .recruiter-summary-text {
-  font-size: 0.88rem;
-  line-height: 1.6;
+  font-size: 0.9rem;
+  line-height: 1.62;
   color: var(--text-primary);
   font-weight: 500;
   margin: 0;
@@ -8898,20 +8987,81 @@ body.dark-mode .recruiter-summary-card {
 }
 
 .recruiter-block {
-  padding: 16px 20px;
-  background: var(--bg-sec);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border);
+  --rb-c: #2563eb;
+  --rb-c2: #06b6d4;
+  position: relative;
+  overflow: hidden;
+  padding: 18px 20px;
+  background: #ffffff;
+  border-radius: 20px;
+  border: 1.5px solid #e2e8f0;
+  box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.08);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+}
+
+.recruiter-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rb-c), var(--rb-c2));
+  opacity: 0.88;
+}
+
+.recruiter-block:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--rb-c) 38%, #e2e8f0);
+  box-shadow: 0 16px 32px -12px color-mix(in srgb, var(--rb-c) 20%, transparent);
+}
+
+#recruiterBlockSkills {
+  --rb-c: #2563eb;
+  --rb-c2: #6366f1;
+}
+
+#recruiterBlockProjects {
+  --rb-c: #e11d48;
+  --rb-c2: #f43f5e;
+}
+
+#recruiterBlockEducation {
+  --rb-c: #0284c7;
+  --rb-c2: #06b6d4;
+}
+
+#recruiterBlockCertifications {
+  --rb-c: #059669;
+  --rb-c2: #10b981;
+}
+
+body.dark-mode .recruiter-block {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .recruiter-block h3 {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
-  font-weight: 700;
+  gap: 9px;
+  font-size: 0.9rem;
+  font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 14px;
+}
+
+.recruiter-block h3 i {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  background: color-mix(in srgb, var(--rb-c) 12%, #ffffff);
+  color: var(--rb-c);
+  border: 1px solid color-mix(in srgb, var(--rb-c) 24%, transparent);
 }
 
 .recruiter-chips {
@@ -9099,16 +9249,33 @@ body.dark-mode .rc-chip.opencv {
 .recruiter-projects-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .recruiter-projects-list li {
   display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: var(--text-sec);
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #f1f5f9;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-primary);
   line-height: 1.4;
+  transition: transform 0.22s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.recruiter-projects-list li:hover {
+  transform: translateX(4px);
+  background: #fff1f2;
+  border-color: #fecdd3;
+}
+
+body.dark-mode .recruiter-projects-list li {
+  background: rgba(30, 41, 59, 0.72);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .recruiter-block p {
@@ -9806,6 +9973,14 @@ body.dark-mode .admin-login-btn {
   .about-proj-chip i,
   .navbar-pill,
   .navbar-pill::before,
+  .hero-image-wrap,
+  .hero-image-wrap::after,
+  .floating-badge,
+  .floating-badge::after,
+  .recruiter-panel,
+  .recruiter-panel::before,
+  .recruiter-block,
+  .recruiter-projects-list li,
   .nav-logo-text::after,
   .nav-link,
   .nav-pill-glider,
