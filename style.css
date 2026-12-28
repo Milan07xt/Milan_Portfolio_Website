@@ -465,40 +465,63 @@ body.dark-mode .nav-header.scrolled .navbar-pill {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 4px;
+  gap: 3px;
+  padding: 5px;
   border-radius: var(--radius-pill);
-  background: rgba(241, 245, 249, 0.72);
-  border: 1px solid rgba(226, 232, 240, 0.85);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+  background: #ffffff;
+  border: 1.5px solid #e2e8f0;
+  box-shadow:
+    inset 0 1px 2px rgba(15, 23, 42, 0.02),
+    0 6px 18px -8px rgba(37, 99, 235, 0.12);
   flex: 0 1 auto;
 }
 
 body.dark-mode .nav-links {
-  background: rgba(30, 41, 59, 0.65);
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(148, 163, 184, 0.18);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .nav-pill-glider {
   position: absolute;
-  top: 4px;
+  top: 5px;
   left: 0;
-  height: calc(100% - 8px);
+  height: calc(100% - 10px);
   width: 0;
   border-radius: var(--radius-pill);
-  background: linear-gradient(135deg, #2563EB 0%, #3B82F6 52%, #06B6D4 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #4F46E5 50%, #06B6D4 100%);
+  background-size: 200% 200%;
   box-shadow:
-    0 5px 16px -2px rgba(37, 99, 235, 0.45),
-    0 2px 8px rgba(6, 182, 212, 0.28),
+    0 6px 18px -2px rgba(37, 99, 235, 0.45),
+    0 2px 10px rgba(6, 182, 212, 0.28),
     inset 0 1px 1px rgba(255, 255, 255, 0.45);
   pointer-events: none;
   z-index: 0;
   opacity: 0;
+  overflow: hidden;
+  animation: navbarBorderFlow 5.5s ease infinite;
   transition:
-    transform 0.46s cubic-bezier(0.34, 1.38, 0.64, 1),
+    transform 0.44s cubic-bezier(0.34, 1.42, 0.64, 1),
     width 0.38s cubic-bezier(0.34, 1.25, 0.64, 1),
     opacity 0.25s ease;
+}
+
+.nav-pill-glider::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.3) 50%, transparent 75%);
+  animation: gliderSheen 4.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes gliderSheen {
+  0%, 40% {
+    transform: translateX(-130%);
+  }
+  70%, 100% {
+    transform: translateX(130%);
+  }
 }
 
 .nav-pill-glider.visible {
@@ -508,12 +531,12 @@ body.dark-mode .nav-links {
 /* ── Sleek Glass Nav Links ────────────── */
 .nav-link {
   position: relative;
-  padding: 7px 12px;
+  padding: 7px 13px;
   border-radius: var(--radius-pill);
   font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--text-sec);
-  transition: color 0.25s ease, background 0.25s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-weight: 700;
+  color: #475569;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
   white-space: nowrap;
   z-index: 1;
   overflow: hidden;
@@ -9786,6 +9809,7 @@ body.dark-mode .admin-login-btn {
   .nav-logo-text::after,
   .nav-link,
   .nav-pill-glider,
+  .nav-pill-glider::after,
   .recruiter-mode-btn::before,
   .btn-primary-pill,
   .btn-primary-pill::after,
