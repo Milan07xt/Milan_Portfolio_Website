@@ -683,6 +683,10 @@
         const purposeSelect = document.getElementById('contact-purpose');
         const purposePills = document.querySelectorAll('#purposePills .purpose-pill');
         const subjectField = document.getElementById('contact-subject');
+        const customDropdown = document.getElementById('customPurposeDropdown');
+        const customTrigger = document.getElementById('customPurposeTrigger');
+        const customMenu = document.getElementById('customPurposeMenu');
+        const purposeOptions = customMenu ? Array.from(customMenu.querySelectorAll('.purpose-option')) : [];
         if (!form) return;
 
         const subjectPlaceholderMap = {
@@ -694,6 +698,22 @@
             'General Inquiry': 'e.g. Question or feedback'
         };
 
+        const purposeMetaMap = {
+            'Hiring / Job Opportunity': { icon: 'fa-solid fa-briefcase', color: '#4f46e5', label: 'Hiring / Job Opportunity' },
+            'Freelance / Project Inquiry': { icon: 'fa-solid fa-laptop-code', color: '#0284c7', label: 'Freelance / Project Inquiry' },
+            'Backend / API Development': { icon: 'fa-solid fa-server', color: '#059669', label: 'Backend / Django / API Development' },
+            'AI / ML & Automation': { icon: 'fa-solid fa-robot', color: '#7c3aed', label: 'AI / ML & Automation Solution' },
+            'Collaboration / Networking': { icon: 'fa-solid fa-handshake', color: '#e11d48', label: 'Collaboration / Networking' },
+            'General Inquiry': { icon: 'fa-solid fa-comment-dots', color: '#d97706', label: 'General Inquiry / Feedback' }
+        };
+
+        function closeCustomPurposeMenu() {
+            if (!customDropdown || !customMenu || !customTrigger) return;
+            customMenu.hidden = true;
+            customDropdown.classList.remove('is-open');
+            customTrigger.setAttribute('aria-expanded', 'false');
+        }
+
         function syncPurposePills(value) {
             purposePills.forEach(pill => {
                 pill.classList.toggle('active', pill.dataset.purpose === value);
@@ -701,6 +721,59 @@
             if (subjectField && subjectPlaceholderMap[value]) {
                 subjectField.placeholder = subjectPlaceholderMap[value];
             }
+            if (customTrigger) {
+                const iconBox = customTrigger.querySelector('.cpt-icon');
+                const labelEl = customTrigger.querySelector('.cpt-label');
+                const meta = purposeMetaMap[value];
+                if (meta && iconBox && labelEl) {
+                    iconBox.innerHTML = `<i class="${meta.icon}"></i>`;
+                    iconBox.style.background = `color-mix(in srgb, ${meta.color} 14%, #ffffff)`;
+                    iconBox.style.color = meta.color;
+                    labelEl.textContent = meta.label;
+                    labelEl.classList.remove('is-placeholder');
+                } else if (iconBox && labelEl) {
+                    iconBox.innerHTML = '<i class="fa-solid fa-sparkles"></i>';
+                    iconBox.style.background = '#eff6ff';
+                    iconBox.style.color = '#2563eb';
+                    labelEl.textContent = 'Select why you are reaching out...';
+                    labelEl.classList.add('is-placeholder');
+                }
+            }
+            purposeOptions.forEach(opt => {
+                const selected = opt.dataset.value === value;
+                opt.classList.toggle('is-selected', selected);
+                opt.setAttribute('aria-selected', selected ? 'true' : 'false');
+            });
+        }
+
+        if (customTrigger && customMenu && customDropdown) {
+            customTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const willOpen = customMenu.hidden;
+                customMenu.hidden = !willOpen;
+                customDropdown.classList.toggle('is-open', willOpen);
+                customTrigger.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+
+            purposeOptions.forEach(opt => {
+                opt.addEventListener('click', () => {
+                    const val = opt.dataset.value || '';
+                    if (purposeSelect) purposeSelect.value = val;
+                    syncPurposePills(val);
+                    if (subjectField && !subjectField.value.trim()) {
+                        subjectField.value = val;
+                    }
+                    closeCustomPurposeMenu();
+                });
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!customDropdown.contains(e.target)) closeCustomPurposeMenu();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeCustomPurposeMenu();
+            });
         }
 
         purposePills.forEach(pill => {
@@ -711,6 +784,7 @@
                 if (subjectField && !subjectField.value.trim()) {
                     subjectField.value = purposeSelect.value;
                 }
+                closeCustomPurposeMenu();
             });
         });
 
