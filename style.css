@@ -9235,13 +9235,19 @@ body.dark-mode .success-target-pill {
 .success-modal-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .success-modal-actions .btn-primary-pill {
+  box-sizing: border-box;
   width: 100%;
   min-width: 0;
-  padding: 11px 16px;
+  max-width: 100%;
+  padding: 11px 14px;
+  font-size: 0.85rem;
+  white-space: nowrap;
   text-decoration: none;
   justify-content: center;
 }
@@ -10178,11 +10184,13 @@ body.dark-mode .recruiter-contact a[href*="github"] i {
     flex-direction: column;
   }
 
-  .success-modal,
-  .success-modal::before,
-  .success-close-secondary,
+  .modal-container,
   .recruiter-panel {
     padding: 24px;
+  }
+
+  .success-modal {
+    padding: 32px 22px;
   }
 
   .contact-quick-links {
