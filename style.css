@@ -8623,14 +8623,23 @@ body.dark-mode .footer-copy {
   z-index: 50;
 }
 
+@keyframes backToTopHaloSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 .back-to-top::before {
   content: '';
   position: absolute;
-  inset: -6px;
+  inset: -7px;
   border-radius: 50%;
   border: 1.5px dashed rgba(37, 99, 235, 0.38);
   pointer-events: none;
-  animation: heroHaloOrbit 14s linear infinite;
+  animation: backToTopHaloSpin 14s linear infinite;
 }
 
 .back-to-top.visible {
