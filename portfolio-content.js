@@ -726,6 +726,9 @@
       heroCertCounter.dataset.count = certList.length;
       heroCertCounter.textContent = certList.length;
     }
+    if (typeof window.refreshCertFilterCounts === 'function') {
+      window.refreshCertFilterCounts();
+    }
   }
 
   /* Dynamic Projects Renderer */

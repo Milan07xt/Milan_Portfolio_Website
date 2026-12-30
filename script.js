@@ -429,15 +429,29 @@
         const filterBtns = document.querySelectorAll('[data-cert-filter]');
         if (!filterBtns.length) return;
 
+        function refreshCertCounts() {
+            const cards = Array.from(document.querySelectorAll('#certGrid .cert-card'));
+            filterBtns.forEach(btn => {
+                const countEl = btn.querySelector('.fp-count');
+                if (!countEl) return;
+                const f = (btn.dataset.certFilter || '').toLowerCase();
+                countEl.textContent = f === 'all'
+                    ? cards.length
+                    : cards.filter(c => (c.dataset.certTags || '').toLowerCase().includes(f)).length;
+            });
+        }
+        window.refreshCertFilterCounts = refreshCertCounts;
+        refreshCertCounts();
+
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
-                const filter = btn.dataset.certFilter;
+                const filter = (btn.dataset.certFilter || '').toLowerCase();
 
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
 
-                document.querySelectorAll('.cert-card').forEach(card => {
-                    const tags = (card.dataset.certTags || '');
+                document.querySelectorAll('#certGrid .cert-card').forEach(card => {
+                    const tags = (card.dataset.certTags || '').toLowerCase();
                     if (filter === 'all' || tags.includes(filter)) {
                         card.classList.remove('hidden');
                     } else {
