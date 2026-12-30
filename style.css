@@ -3300,6 +3300,29 @@ body.dark-mode .galaxy-nucleus span {
   pointer-events: none;
 }
 
+.orbit-ring::before {
+  content: '';
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2563eb;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.7);
+}
+
+.orbit-ring-2::before {
+  background: #06b6d4;
+  box-shadow: 0 0 10px rgba(6, 182, 212, 0.7);
+}
+
+.orbit-ring-3::before {
+  background: #7c3aed;
+  box-shadow: 0 0 10px rgba(124, 58, 237, 0.7);
+}
+
 .orbit-ring-1 {
   width: 204px;
   height: 204px;
@@ -3339,22 +3362,47 @@ body.dark-mode .galaxy-nucleus span {
 }
 
 .node-inner {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
   background: #ffffff;
   border: 1.5px solid color-mix(in srgb, var(--sn-c) 24%, #e2e8f0);
-  border-top: 3px solid var(--sn-c);
   border-radius: 17px;
-  padding: 11px 16px;
-  min-width: 80px;
+  padding: 13px 16px 11px;
+  min-width: 82px;
   box-shadow: 0 12px 26px -10px color-mix(in srgb, var(--sn-c) 22%, rgba(15, 23, 42, 0.12)), inset 0 1px 0 #ffffff;
   transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.26s ease, background 0.26s ease, color 0.24s ease, box-shadow 0.3s ease;
   font-size: 0.74rem;
   font-weight: 800;
   color: #1e293b;
   text-align: center;
+}
+
+.node-inner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--sn-c);
+}
+
+.node-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 24%, rgba(255, 255, 255, 0.72) 50%, transparent 76%);
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+  pointer-events: none;
+}
+
+.skill-node:hover .node-inner::after {
+  transform: translateX(130%);
 }
 
 .node-inner img,
@@ -9150,32 +9198,78 @@ body.dark-mode .success-icon-wrap {
 }
 
 .success-modal h2 {
-  font-size: 1.42rem;
+  font-size: 1.44rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--text-primary);
   margin-bottom: 10px;
 }
 
+.success-target-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+  font-size: 0.76rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+body.dark-mode .success-target-pill {
+  background: rgba(16, 185, 129, 0.16);
+  border-color: rgba(52, 211, 153, 0.32);
+  color: #6ee7b7;
+}
+
 .success-modal p {
   font-size: 0.9rem;
-  line-height: 1.6;
+  line-height: 1.62;
   color: var(--text-sec);
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .success-modal-actions {
-  display: flex;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
-  flex-wrap: wrap;
 }
 
 .success-modal-actions .btn-primary-pill {
-  width: auto;
-  min-width: 148px;
-  padding: 11px 20px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 16px;
   text-decoration: none;
+  justify-content: center;
+}
+
+#successGmailBtn .gmail-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+}
+
+#successGmailBtn .gmail-brand-svg {
+  width: 14px;
+  height: auto;
+}
+
+#successCloseBtn {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 480px) {
+  .success-modal-actions {
+    grid-template-columns: 1fr;
+  }
 }
 
 .success-close-secondary {
@@ -10434,6 +10528,7 @@ body.dark-mode .admin-login-btn {
   .orbit-ring-1,
   .orbit-ring-2,
   .orbit-ring-3,
+  .node-inner::after,
   .dash-stat-card,
   .dash-stat-card::after,
   .dash-stat-icon,
