@@ -30,7 +30,7 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <link rel="stylesheet" href="style.css?v=20261227z10">
+  <link rel="stylesheet" href="style.css?v=20261227z11">
   <link rel="stylesheet" href="ai-agent-widget.css?v=20261227z10">
 </head>
 
@@ -1580,7 +1580,7 @@
               <button type="button" class="purpose-pill" data-purpose="Collaboration / Networking"><i
                   class="fa-solid fa-handshake"></i> Collaboration</button>
             </div>
-            <select id="contact-purpose" name="purpose" required>
+            <select id="contact-purpose" name="purpose" class="sr-only-select" tabindex="-1" aria-hidden="true" required>
               <option value="">Select why you are reaching out...</option>
               <option value="Hiring / Job Opportunity">Hiring / Job Opportunity</option>
               <option value="Freelance / Project Inquiry">Freelance / Project Inquiry</option>
@@ -1589,6 +1589,47 @@
               <option value="Collaboration / Networking">Collaboration / Networking</option>
               <option value="General Inquiry">General Inquiry / Feedback</option>
             </select>
+            <div class="custom-purpose-dropdown" id="customPurposeDropdown">
+              <button type="button" class="custom-purpose-trigger" id="customPurposeTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span class="cpt-left">
+                  <span class="cpt-icon" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></span>
+                  <span class="cpt-label is-placeholder">Select why you are reaching out...</span>
+                </span>
+                <span class="cpt-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+              </button>
+              <div class="custom-purpose-menu" id="customPurposeMenu" role="listbox" aria-label="Purpose of Contact" hidden>
+                <button type="button" class="purpose-option" role="option" data-value="Hiring / Job Opportunity" data-po="hiring" aria-selected="false">
+                  <span class="po-icon"><i class="fa-solid fa-briefcase"></i></span>
+                  <span class="po-body"><strong>Hiring / Job Opportunity</strong><small>Full-time roles, internships &amp; interviews</small></span>
+                  <i class="fa-solid fa-check po-check" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="purpose-option" role="option" data-value="Freelance / Project Inquiry" data-po="freelance" aria-selected="false">
+                  <span class="po-icon"><i class="fa-solid fa-laptop-code"></i></span>
+                  <span class="po-body"><strong>Freelance / Project Inquiry</strong><small>Custom web apps &amp; website builds</small></span>
+                  <i class="fa-solid fa-check po-check" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="purpose-option" role="option" data-value="Backend / API Development" data-po="backend" aria-selected="false">
+                  <span class="po-icon"><i class="fa-solid fa-server"></i></span>
+                  <span class="po-body"><strong>Backend / Django / API Development</strong><small>REST APIs, FastAPI, Django &amp; databases</small></span>
+                  <i class="fa-solid fa-check po-check" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="purpose-option" role="option" data-value="AI / ML & Automation" data-po="ai" aria-selected="false">
+                  <span class="po-icon"><i class="fa-solid fa-robot"></i></span>
+                  <span class="po-body"><strong>AI / ML &amp; Automation Solution</strong><small>RAG assistants, OpenCV &amp; workflow tools</small></span>
+                  <i class="fa-solid fa-check po-check" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="purpose-option" role="option" data-value="Collaboration / Networking" data-po="collab" aria-selected="false">
+                  <span class="po-icon"><i class="fa-solid fa-handshake"></i></span>
+                  <span class="po-body"><strong>Collaboration / Networking</strong><small>Open-source projects &amp; developer connects</small></span>
+                  <i class="fa-solid fa-check po-check" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="purpose-option" role="option" data-value="General Inquiry" data-po="general" aria-selected="false">
+                  <span class="po-icon"><i class="fa-solid fa-comment-dots"></i></span>
+                  <span class="po-body"><strong>General Inquiry / Feedback</strong><small>Questions, feedback or quick hello</small></span>
+                  <i class="fa-solid fa-check po-check" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
           </div>
           <div class="form-field">
             <label for="contact-subject">Subject</label>
@@ -1850,7 +1891,7 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261227z9"></script>
+  <script src="script.js?v=20261227z11"></script>
   <script src="portfolio-content.js?v=20261227z5"></script>
   <script src="ai-agent-widget.js?v=20261227w"></script>
 </body>
