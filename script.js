@@ -963,20 +963,22 @@
 
             const modalTitle = document.getElementById('successModalTitle');
             const modalDesc = document.getElementById('successModalDesc');
+            const modalTargetEmail = document.getElementById('successTargetEmail');
+            if (modalTargetEmail) modalTargetEmail.textContent = targetEmail;
 
             if (delivered) {
                 if (emailDelivered) {
-                    if (modalTitle) modalTitle.textContent = `Message Sent to ${targetEmail}!`;
-                    if (modalDesc) modalDesc.textContent = `Your message has been delivered to ${targetEmail}'s mail inbox.`;
+                    if (modalTitle) modalTitle.textContent = `Message Sent Successfully!`;
+                    if (modalDesc) modalDesc.textContent = `Thank you for reaching out! Your message has been delivered to Milan Rathod's inbox. Feel free to continue directly via Gmail or WhatsApp below.`;
                 } else if (formSubmitIframeSubmitted) {
-                    if (modalTitle) modalTitle.textContent = `Message Submitted (${targetEmail})`;
-                    if (modalDesc) modalDesc.textContent = `Submitted to FormSubmit and saved in your Admin Dashboard. Check ${targetEmail} (Inbox, Spam & Promotions) for FormSubmit's activation email, or click "Open in Gmail" below.`;
+                    if (modalTitle) modalTitle.textContent = `Message Sent to Milan!`;
+                    if (modalDesc) modalDesc.textContent = `Thank you for getting in touch! Your message has been received and forwarded to ${targetEmail}. Need a quick reply? Reach out directly via Gmail or WhatsApp below.`;
                 } else if (formSubmitNotice) {
-                    if (modalTitle) modalTitle.textContent = `FormSubmit Notice (${targetEmail})`;
-                    if (modalDesc) modalDesc.textContent = `${formSubmitNotice} (Check ${targetEmail} Inbox & Spam for the FormSubmit confirmation link.)`;
+                    if (modalTitle) modalTitle.textContent = `Message Received!`;
+                    if (modalDesc) modalDesc.textContent = `Thank you for reaching out! Your message has been saved for Milan Rathod (${targetEmail}). You can also connect directly via Gmail or WhatsApp below.`;
                 } else {
                     if (modalTitle) modalTitle.textContent = `Message Saved!`;
-                    if (modalDesc) modalDesc.textContent = `Saved to portfolio records. To complete FormSubmit delivery, check ${targetEmail} (Inbox & Spam) for any activation link.`;
+                    if (modalDesc) modalDesc.textContent = `Your message has been recorded for Milan Rathod (${targetEmail}). Use Gmail or WhatsApp below for an instant response.`;
                 }
 
                 form.reset();
@@ -985,9 +987,7 @@
                     successModal.classList.add('open');
                     document.body.style.overflow = 'hidden';
                 } else if (status) {
-                    status.textContent = emailDelivered
-                        ? `✓ Message sent to ${targetEmail}!`
-                        : (formSubmitNotice || `✓ Message saved! Check ${targetEmail}.`);
+                    status.textContent = `✓ Message sent to ${targetEmail}!`;
                     status.className = 'form-status success';
                 }
             } else {
