@@ -30,7 +30,7 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-  <link rel="stylesheet" href="style.css?v=20261227z3">
+  <link rel="stylesheet" href="style.css?v=20261227z4">
   <link rel="stylesheet" href="ai-agent-widget.css?v=20261227z">
 </head>
 
@@ -182,50 +182,54 @@
           <!-- Glow ring behind image -->
           <div class="hero-glow-ring"></div>
 
+          <!-- Animated Orbit Halo -->
+          <div class="hero-orbit-halo" aria-hidden="true"></div>
+
           <!-- Profile image -->
           <div class="hero-image-wrap">
             <img src="images/Profile.jpeg" alt="Milan Rathod - Python Developer" class="hero-profile-img"
               data-profile-image loading="lazy">
+            <div class="hero-photo-chip" aria-hidden="true">
+              <span class="hpc-dot"></span>
+              <span>Python &amp; AI Backend</span>
+            </div>
           </div>
 
           <!-- Floating Python logo -->
           <div class="floating-badge badge-python" aria-hidden="true">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python"
-              width="28" height="28">
-            <span>Python</span>
+            <span class="fb-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="20" height="20"></span>
+            <span class="fb-text"><strong>Python</strong><small>Core Backend</small></span>
           </div>
 
           <!-- Floating tech badges -->
           <div class="floating-badge badge-django" aria-hidden="true">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django"
-              width="22" height="22" style="filter:invert(1) sepia(1) saturate(5) hue-rotate(100deg)">
-            <span>Django</span>
+            <span class="fb-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg" alt="Django" width="18" height="18" style="filter:invert(1) sepia(1) saturate(5) hue-rotate(100deg)"></span>
+            <span class="fb-text"><strong>Django REST</strong><small>Web Apps</small></span>
           </div>
 
           <div class="floating-badge badge-flask" aria-hidden="true">
-            <i class="fa-solid fa-flask" style="color:#3776AB;font-size:18px"></i>
-            <span>Flask</span>
+            <span class="fb-icon"><i class="fa-solid fa-eye"></i></span>
+            <span class="fb-text"><strong>AI &amp; OpenCV</strong><small>Vision · RAG</small></span>
           </div>
 
           <div class="floating-badge badge-fastapi" aria-hidden="true">
-            <i class="fa-solid fa-bolt" style="color:#009688;font-size:16px"></i>
-            <span>FastAPI</span>
+            <span class="fb-icon"><i class="fa-solid fa-bolt"></i></span>
+            <span class="fb-text"><strong>FastAPI</strong><small>Async APIs</small></span>
           </div>
 
           <div class="floating-badge badge-sql" aria-hidden="true">
-            <i class="fa-solid fa-database" style="color:#FFD43B;font-size:16px"></i>
-            <span>SQLite3</span>
+            <span class="fb-icon"><i class="fa-solid fa-database"></i></span>
+            <span class="fb-text"><strong>SQLite3 &amp; SQL</strong><small>Relational DB</small></span>
           </div>
 
           <div class="floating-badge badge-git" aria-hidden="true">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" width="20"
-              height="20">
-            <span>Git</span>
+            <span class="fb-icon"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" width="18" height="18"></span>
+            <span class="fb-text"><strong>Git &amp; GitHub</strong><small>Version Control</small></span>
           </div>
 
           <div class="floating-badge badge-api" aria-hidden="true">
-            <i class="fa-solid fa-plug" style="color:#3776AB;font-size:15px"></i>
-            <span>REST API</span>
+            <span class="fb-icon"><i class="fa-solid fa-plug"></i></span>
+            <span class="fb-text"><strong>REST APIs</strong><small>JSON · Auth</small></span>
           </div>
         </div>
       </div>
@@ -553,17 +557,30 @@
 
     <!-- Filter buttons -->
     <div class="project-filters reveal-up" style="--delay:0.1s">
-      <button class="filter-pill active" data-filter="all" id="filter-all">All</button>
-      <button class="filter-pill" data-filter="python">Python</button>
-      <button class="filter-pill" data-filter="django">Django</button>
-      <button class="filter-pill" data-filter="opencv">OpenCV</button>
-      <button class="filter-pill" data-filter="frontend">Frontend</button>
+      <button class="filter-pill active" data-filter="all" id="filter-all">
+        <i class="fa-solid fa-layer-group"></i> All Projects <span class="fp-count">6</span>
+      </button>
+      <button class="filter-pill" data-filter="python">
+        <i class="fa-brands fa-python"></i> Python <span class="fp-count">4</span>
+      </button>
+      <button class="filter-pill" data-filter="django">
+        <i class="fa-solid fa-cubes"></i> Django <span class="fp-count">2</span>
+      </button>
+      <button class="filter-pill" data-filter="ai">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> AI &amp; RAG <span class="fp-count">2</span>
+      </button>
+      <button class="filter-pill" data-filter="opencv">
+        <i class="fa-solid fa-eye"></i> OpenCV <span class="fp-count">1</span>
+      </button>
+      <button class="filter-pill" data-filter="frontend">
+        <i class="fa-solid fa-palette"></i> Frontend <span class="fp-count">2</span>
+      </button>
     </div>
 
     <div class="project-grid" id="projectGrid">
 
       <!-- Project 1: AI Portfolio Assistant -->
-      <div class="project-card reveal-up tilt-card" data-tags="python fastapi" style="--delay:0.1s">
+      <div class="project-card reveal-up tilt-card" data-tags="python fastapi ai openai" style="--delay:0.1s">
         <div class="project-card-image-wrap">
           <div class="project-placeholder-img" style="background: linear-gradient(135deg, #7C3AED 0%, #3B82F6 100%);">
             <i class="fa-solid fa-robot" style="font-size:3.5rem;color:rgba(255,255,255,0.9)"></i>
@@ -653,7 +670,7 @@
       </div>
 
       <!-- Project 4: Hotel Management Website -->
-      <div class="project-card reveal-up tilt-card" data-tags="frontend" style="--delay:0.25s">
+      <div class="project-card reveal-up tilt-card" data-tags="frontend html5 css3 javascript" style="--delay:0.25s">
         <div class="project-card-image-wrap">
           <img src="images/hotel.jpeg" alt="Hotel Management Website" class="project-card-img" loading="lazy">
           <div class="project-image-overlay"></div>
@@ -711,7 +728,7 @@
       </div>
 
       <!-- Project 6: Textbook RAG Assistant -->
-      <div class="project-card reveal-up tilt-card" data-tags="python" style="--delay:0.3s">
+      <div class="project-card reveal-up tilt-card" data-tags="python ai rag llm nlp" style="--delay:0.3s">
         <div class="project-card-image-wrap">
           <div class="project-placeholder-img" style="background: linear-gradient(135deg, #1e3a5f 0%, #3776AB 100%);">
             <i class="fa-solid fa-book-open" style="font-size:3.5rem;color:rgba(255,255,255,0.9)"></i>
@@ -1832,8 +1849,8 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261227w"></script>
-  <script src="portfolio-content.js?v=20261227w"></script>
+  <script src="script.js?v=20261227z4"></script>
+  <script src="portfolio-content.js?v=20261227z4"></script>
   <script src="ai-agent-widget.js?v=20261227w"></script>
 </body>
 

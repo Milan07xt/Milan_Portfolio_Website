@@ -746,7 +746,11 @@
     projects.forEach((project, index) => {
       const card = document.createElement('div');
       card.className = 'project-card reveal-up tilt-card revealed';
-      card.dataset.tags = (project.technologies || []).join(' ').toLowerCase();
+      const rawTags = (project.technologies || []).join(' ').toLowerCase();
+      const extraTags = [];
+      if (/\b(openai|rag|llm|nlp|ai)\b/.test(rawTags) || project.id === 'ai') extraTags.push('ai');
+      if (/\b(html5?|css3?|javascript|frontend)\b/.test(rawTags)) extraTags.push('frontend');
+      card.dataset.tags = [rawTags, ...extraTags].filter(Boolean).join(' ');
       card.style.setProperty('--delay', `${index * 0.05}s`);
 
       const imageWrap = document.createElement('div');
@@ -858,6 +862,9 @@
       }
       dashboardCount.dataset.count = projects.length;
       dashboardCount.textContent = projects.length;
+    }
+    if (typeof window.refreshProjectFilterCounts === 'function') {
+      window.refreshProjectFilterCounts();
     }
   }
 

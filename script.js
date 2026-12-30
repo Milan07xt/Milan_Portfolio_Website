@@ -384,6 +384,25 @@
         const filterBtns = document.querySelectorAll('[data-filter]');
         if (!filterBtns.length) return;
 
+        function projectMatches(tags, filter) {
+            if (filter === 'all') return true;
+            if (filter === 'ai') return /\b(ai|openai|rag|llm|nlp)\b/.test(tags);
+            if (filter === 'frontend') return /\b(frontend|html|html5|css|css3|javascript)\b/.test(tags);
+            return tags.split(/\s+/).includes(filter);
+        }
+
+        function refreshProjectCounts() {
+            const cards = Array.from(document.querySelectorAll('#projectGrid .project-card'));
+            filterBtns.forEach(btn => {
+                const countEl = btn.querySelector('.fp-count');
+                if (!countEl) return;
+                const f = btn.dataset.filter;
+                countEl.textContent = cards.filter(c => projectMatches((c.dataset.tags || '').toLowerCase(), f)).length;
+            });
+        }
+        window.refreshProjectFilterCounts = refreshProjectCounts;
+        refreshProjectCounts();
+
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 const filter = btn.dataset.filter;
@@ -391,9 +410,9 @@
                 filterBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
 
-                document.querySelectorAll('.project-card').forEach(card => {
-                    const tags = (card.dataset.tags || '');
-                    if (filter === 'all' || tags.includes(filter)) {
+                document.querySelectorAll('#projectGrid .project-card').forEach(card => {
+                    const tags = (card.dataset.tags || '').toLowerCase();
+                    if (projectMatches(tags, filter)) {
                         card.classList.remove('hidden');
                     } else {
                         card.classList.add('hidden');
