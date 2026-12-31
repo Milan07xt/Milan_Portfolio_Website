@@ -489,9 +489,13 @@
 
     document.querySelectorAll('[data-edu-filter]').forEach(btn => {
       const f = btn.dataset.eduFilter;
-      if (f === 'all') btn.textContent = `All Education (${educationList.length})`;
-      else if (f === 'pursuing') btn.textContent = `Pursuing (${pursuingCount})`;
-      else if (f === 'completed') btn.textContent = `Completed (${completedCount})`;
+      const count = f === 'all' ? educationList.length : (f === 'pursuing' ? pursuingCount : (f === 'completed' ? completedCount : null));
+      if (count === null) return;
+      const badge = btn.querySelector('.fp-count');
+      if (badge) badge.textContent = String(count);
+      else if (f === 'all') btn.textContent = `All Education (${count})`;
+      else if (f === 'pursuing') btn.textContent = `Pursuing (${count})`;
+      else if (f === 'completed') btn.textContent = `Completed (${count})`;
     });
 
     if (activeFilter && activeFilter !== 'all') {
