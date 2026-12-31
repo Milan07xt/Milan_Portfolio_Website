@@ -2095,51 +2095,68 @@ body.dark-mode .hero-photo-chip {
   transform: scale(1.05);
 }
 
-/* Floating Badges */
+/* Floating Badges — Animated Squircle Bento Pills */
 .floating-badge {
   --fb-c: #2563eb;
+  --fb-c2: #06b6d4;
   position: absolute;
   z-index: 4;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: #ffffff;
-  border: 1.5px solid color-mix(in srgb, var(--fb-c) 26%, #e2e8f0);
-  border-radius: 999px;
-  padding: 6px 15px 6px 7px;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1.5px solid color-mix(in srgb, var(--fb-c) 24%, #e2e8f0);
+  border-radius: 16px;
+  padding: 7px 14px 7px 11px;
   color: #0f172a;
-  box-shadow: 0 14px 30px -8px color-mix(in srgb, var(--fb-c) 24%, rgba(15, 23, 42, 0.14)), inset 0 1px 0 #ffffff;
+  box-shadow:
+    0 14px 32px -10px color-mix(in srgb, var(--fb-c) 26%, rgba(15, 23, 42, 0.14)),
+    inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(10px);
   white-space: nowrap;
-  animation: floatBadge 4s ease-in-out infinite;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.28s ease;
+  animation: floatBadge 4.4s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, background 0.24s ease, box-shadow 0.3s ease;
+}
+
+.floating-badge::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 7px;
+  bottom: 7px;
+  width: 3.5px;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(180deg, var(--fb-c), var(--fb-c2));
+  transition: width 0.24s ease, top 0.24s ease, bottom 0.24s ease;
 }
 
 .fb-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--fb-c) 12%, #ffffff);
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--fb-c) 14%, #ffffff), color-mix(in srgb, var(--fb-c2) 8%, #ffffff));
   border: 1px solid color-mix(in srgb, var(--fb-c) 26%, transparent);
   color: var(--fb-c);
-  font-size: 13.5px;
+  font-size: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fb-c) 8%, transparent);
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--fb-c) 28%, transparent);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .fb-text {
   display: flex;
   flex-direction: column;
-  line-height: 1.15;
+  line-height: 1.16;
 }
 
 .fb-text strong {
-  font-size: 0.76rem;
+  font-size: 0.77rem;
   font-weight: 800;
+  letter-spacing: -0.01em;
   color: #0f172a;
 }
 
@@ -2157,34 +2174,53 @@ body.dark-mode .fb-text small {
   color: #94a3b8;
 }
 
+@keyframes badgeAutoSheen {
+  0%, 72% {
+    transform: translateX(-135%);
+  }
+  100% {
+    transform: translateX(135%);
+  }
+}
+
 .floating-badge::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.7) 50%, transparent 75%);
-  transform: translateX(-130%);
-  transition: transform 0.6s ease;
+  background: linear-gradient(112deg, transparent 26%, rgba(255, 255, 255, 0.72) 50%, transparent 74%);
+  transform: translateX(-135%);
+  animation: badgeAutoSheen 6.5s ease-in-out infinite;
   pointer-events: none;
+}
+
+.floating-badge:nth-of-type(odd)::after {
+  animation-delay: 1.8s;
 }
 
 .floating-badge:hover {
   animation-play-state: paused;
   border-color: var(--fb-c);
-  background: color-mix(in srgb, var(--fb-c) 5%, #ffffff);
-  transform: translateY(-5px) scale(1.07);
-  box-shadow: 0 18px 34px -6px color-mix(in srgb, var(--fb-c) 40%, transparent);
+  background: linear-gradient(135deg, #ffffff, color-mix(in srgb, var(--fb-c) 7%, #ffffff));
+  transform: translateY(-6px) scale(1.07);
+  box-shadow: 0 20px 38px -8px color-mix(in srgb, var(--fb-c) 42%, transparent);
+}
+
+.floating-badge:hover::before {
+  top: 0;
+  bottom: 0;
+  width: 4.5px;
 }
 
 .floating-badge:hover .fb-icon {
   transform: scale(1.12) rotate(-6deg);
-  background: var(--fb-c);
+  background: linear-gradient(135deg, var(--fb-c), var(--fb-c2));
   border-color: transparent;
   color: #ffffff;
-  box-shadow: 0 6px 14px -3px color-mix(in srgb, var(--fb-c) 50%, transparent);
+  box-shadow: 0 8px 16px -3px color-mix(in srgb, var(--fb-c) 48%, transparent);
 }
 
-.floating-badge:hover::after {
-  transform: translateX(130%);
+.badge-django:hover .fb-icon img {
+  filter: brightness(0) invert(1) !important;
 }
 
 body.dark-mode .floating-badge {
@@ -2198,7 +2234,8 @@ body.dark-mode .floating-badge {
 }
 
 .badge-python {
-  --fb-c: #3776ab;
+  --fb-c: #2563eb;
+  --fb-c2: #f59e0b;
   top: 2%;
   left: -6%;
   animation-delay: 0s;
@@ -2206,7 +2243,8 @@ body.dark-mode .floating-badge {
 }
 
 .badge-django {
-  --fb-c: #10b981;
+  --fb-c: #059669;
+  --fb-c2: #10b981;
   top: 22%;
   right: -16%;
   animation-delay: -1s;
@@ -2215,6 +2253,7 @@ body.dark-mode .floating-badge {
 
 .badge-flask {
   --fb-c: #7c3aed;
+  --fb-c2: #ec4899;
   top: 58%;
   left: -17%;
   animation-delay: -2s;
@@ -2223,6 +2262,7 @@ body.dark-mode .floating-badge {
 
 .badge-fastapi {
   --fb-c: #0d9488;
+  --fb-c2: #06b6d4;
   top: 47%;
   right: -18%;
   animation-delay: -0.5s;
@@ -2231,6 +2271,7 @@ body.dark-mode .floating-badge {
 
 .badge-sql {
   --fb-c: #d97706;
+  --fb-c2: #f59e0b;
   bottom: 2%;
   left: -2%;
   animation-delay: -3s;
@@ -2239,6 +2280,7 @@ body.dark-mode .floating-badge {
 
 .badge-git {
   --fb-c: #ea580c;
+  --fb-c2: #f43f5e;
   top: 1%;
   right: -2%;
   animation-delay: -1.5s;
@@ -2247,6 +2289,7 @@ body.dark-mode .floating-badge {
 
 .badge-api {
   --fb-c: #0284c7;
+  --fb-c2: #4f46e5;
   top: 73%;
   right: -13%;
   animation-delay: -2.5s;
