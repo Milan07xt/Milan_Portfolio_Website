@@ -1945,11 +1945,34 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
   width: 416px;
   height: 416px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(37, 99, 235, 0.24);
+  border: 1.5px dashed rgba(37, 99, 235, 0.28);
   transform: translate(-50%, -50%);
   pointer-events: none;
   z-index: 0;
   animation: heroHaloOrbit 26s linear infinite;
+}
+
+.hero-orbit-halo::before,
+.hero-orbit-halo::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-orbit-halo::before {
+  top: -5px;
+  background: #2563eb;
+  box-shadow: 0 0 12px rgba(37, 99, 235, 0.75);
+}
+
+.hero-orbit-halo::after {
+  bottom: -5px;
+  background: #06b6d4;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.75);
 }
 
 @keyframes heroHaloOrbit {
@@ -1969,14 +1992,17 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
   transform: translate(-50%, -50%);
   width: 342px;
   height: 352px;
-  border-radius: 32px;
+  border-radius: 34px;
   overflow: hidden;
   background:
     linear-gradient(135deg, #ffffff, #f8fafc) padding-box,
-    linear-gradient(135deg, #2563eb, #06b6d4, #7c3aed, #ec4899, #2563eb) border-box;
+    linear-gradient(135deg, #2563eb, #06b6d4, #7c3aed, #10b981, #2563eb) border-box;
   background-size: 100% 100%, 240% 240%;
-  border: 3.5px solid transparent;
-  box-shadow: 0 28px 64px -14px rgba(37, 99, 235, 0.32), 0 0 0 6px rgba(255, 255, 255, 0.85);
+  border: 4px solid transparent;
+  box-shadow:
+    0 30px 68px -14px rgba(37, 99, 235, 0.34),
+    0 0 0 6px rgba(255, 255, 255, 0.88),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.65);
   transition: transform var(--transition-slow), box-shadow var(--transition-slow);
   animation: heroProfileFloat 7s ease-in-out infinite alternate, navbarBorderFlow 6s ease infinite;
 }
@@ -1989,31 +2015,38 @@ body.dark-mode .hero-social .social-btn[aria-label="Email"]:hover {
   z-index: 3;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px 14px;
+  gap: 8px;
+  padding: 7px 15px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1.5px solid rgba(191, 219, 254, 0.95);
-  box-shadow: 0 8px 22px -6px rgba(15, 23, 42, 0.25);
+  background: rgba(15, 23, 42, 0.86);
+  border: 1.5px solid rgba(96, 165, 250, 0.45);
+  box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
   font-size: 0.72rem;
   font-weight: 800;
-  color: #0f172a;
+  letter-spacing: 0.02em;
+  color: #ffffff;
   white-space: nowrap;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
+}
+
+.hero-image-wrap:hover .hero-photo-chip {
+  transform: translateX(-50%) translateY(-3px) scale(1.04);
+  border-color: rgba(56, 189, 248, 0.85);
 }
 
 .hpc-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.24);
+  background: #34d399;
+  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
   animation: navOnlinePulse 2.2s ease-in-out infinite;
 }
 
 body.dark-mode .hero-photo-chip {
   background: rgba(15, 23, 42, 0.92);
-  border-color: rgba(96, 165, 250, 0.4);
+  border-color: rgba(56, 189, 248, 0.55);
   color: #f8fafc;
 }
 
@@ -2070,31 +2103,32 @@ body.dark-mode .hero-photo-chip {
   overflow: hidden;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   background: #ffffff;
-  border: 1.5px solid color-mix(in srgb, var(--fb-c) 28%, #e2e8f0);
-  border-radius: 16px;
-  padding: 6px 13px 6px 8px;
+  border: 1.5px solid color-mix(in srgb, var(--fb-c) 26%, #e2e8f0);
+  border-radius: 999px;
+  padding: 6px 15px 6px 7px;
   color: #0f172a;
   box-shadow: 0 14px 30px -8px color-mix(in srgb, var(--fb-c) 24%, rgba(15, 23, 42, 0.14)), inset 0 1px 0 #ffffff;
   white-space: nowrap;
   animation: floatBadge 4s ease-in-out infinite;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, box-shadow 0.28s ease;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.22s ease, background 0.22s ease, box-shadow 0.28s ease;
 }
 
 .fb-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
   background: color-mix(in srgb, var(--fb-c) 12%, #ffffff);
-  border: 1px solid color-mix(in srgb, var(--fb-c) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fb-c) 26%, transparent);
   color: var(--fb-c);
-  font-size: 14px;
+  font-size: 13.5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fb-c) 8%, transparent);
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .fb-text {
@@ -2123,13 +2157,6 @@ body.dark-mode .fb-text small {
   color: #94a3b8;
 }
 
-.floating-badge:hover .fb-icon {
-  transform: scale(1.12) rotate(-6deg);
-  background: var(--fb-c);
-  border-color: transparent;
-  color: #ffffff;
-}
-
 .floating-badge::after {
   content: '';
   position: absolute;
@@ -2143,8 +2170,17 @@ body.dark-mode .fb-text small {
 .floating-badge:hover {
   animation-play-state: paused;
   border-color: var(--fb-c);
+  background: color-mix(in srgb, var(--fb-c) 5%, #ffffff);
   transform: translateY(-5px) scale(1.07);
-  box-shadow: 0 16px 32px -6px color-mix(in srgb, var(--fb-c) 38%, transparent);
+  box-shadow: 0 18px 34px -6px color-mix(in srgb, var(--fb-c) 40%, transparent);
+}
+
+.floating-badge:hover .fb-icon {
+  transform: scale(1.12) rotate(-6deg);
+  background: var(--fb-c);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 6px 14px -3px color-mix(in srgb, var(--fb-c) 50%, transparent);
 }
 
 .floating-badge:hover::after {
