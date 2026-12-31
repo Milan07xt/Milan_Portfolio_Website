@@ -112,6 +112,7 @@
             if (!width) return;
 
             navLinksContainer.classList.add('has-glider');
+            navLinksContainer.dataset.activeSection = targetLink.dataset.section || 'home';
             navLinks.forEach(l => l.classList.toggle('glider-target', l === targetLink));
             glider.style.width = `${width}px`;
             glider.style.transform = `translateX(${left}px)`;
