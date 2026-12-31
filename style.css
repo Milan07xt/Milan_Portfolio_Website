@@ -2095,7 +2095,7 @@ body.dark-mode .hero-photo-chip {
   transform: scale(1.05);
 }
 
-/* Floating Badges — Animated Squircle Bento Pills */
+/* Floating Badges — Luminous Bento Cards */
 .floating-badge {
   --fb-c: #2563eb;
   --fb-c2: #06b6d4;
@@ -2105,15 +2105,14 @@ body.dark-mode .hero-photo-chip {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgba(255, 255, 255, 0.97);
+  background: #ffffff;
   border: 1.5px solid color-mix(in srgb, var(--fb-c) 24%, #e2e8f0);
   border-radius: 16px;
-  padding: 7px 14px 7px 11px;
+  padding: 7px 14px 7px 8px;
   color: #0f172a;
   box-shadow:
-    0 14px 32px -10px color-mix(in srgb, var(--fb-c) 26%, rgba(15, 23, 42, 0.14)),
-    inset 0 1px 0 #ffffff;
-  backdrop-filter: blur(10px);
+    0 14px 32px -10px color-mix(in srgb, var(--fb-c) 24%, rgba(15, 23, 42, 0.14)),
+    0 2px 6px rgba(15, 23, 42, 0.04);
   white-space: nowrap;
   animation: floatBadge 4.4s ease-in-out infinite;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.24s ease, background 0.24s ease, box-shadow 0.3s ease;
@@ -2122,32 +2121,35 @@ body.dark-mode .hero-photo-chip {
 .floating-badge::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 7px;
-  bottom: 7px;
-  width: 3.5px;
-  border-radius: 0 999px 999px 0;
-  background: linear-gradient(180deg, var(--fb-c), var(--fb-c2));
-  transition: width 0.24s ease, top 0.24s ease, bottom 0.24s ease;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at 14% 50%, color-mix(in srgb, var(--fb-c) 12%, transparent), transparent 62%);
+  opacity: 0.75;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 .fb-icon {
-  width: 31px;
-  height: 31px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, color-mix(in srgb, var(--fb-c) 14%, #ffffff), color-mix(in srgb, var(--fb-c2) 8%, #ffffff));
-  border: 1px solid color-mix(in srgb, var(--fb-c) 26%, transparent);
+  position: relative;
+  z-index: 1;
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--fb-c) 12%, #ffffff), color-mix(in srgb, var(--fb-c2) 6%, #ffffff));
+  border: 1px solid color-mix(in srgb, var(--fb-c) 24%, transparent);
   color: var(--fb-c);
   font-size: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--fb-c) 28%, transparent);
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease, color 0.24s ease, box-shadow 0.24s ease;
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--fb-c) 24%, transparent);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.24s ease, color 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .fb-text {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   line-height: 1.16;
@@ -2158,6 +2160,7 @@ body.dark-mode .hero-photo-chip {
   font-weight: 800;
   letter-spacing: -0.01em;
   color: #0f172a;
+  transition: color 0.22s ease;
 }
 
 .fb-text small {
@@ -2187,7 +2190,7 @@ body.dark-mode .fb-text small {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(112deg, transparent 26%, rgba(255, 255, 255, 0.72) 50%, transparent 74%);
+  background: linear-gradient(112deg, transparent 26%, rgba(255, 255, 255, 0.78) 50%, transparent 74%);
   transform: translateX(-135%);
   animation: badgeAutoSheen 6.5s ease-in-out infinite;
   pointer-events: none;
@@ -2200,15 +2203,17 @@ body.dark-mode .fb-text small {
 .floating-badge:hover {
   animation-play-state: paused;
   border-color: var(--fb-c);
-  background: linear-gradient(135deg, #ffffff, color-mix(in srgb, var(--fb-c) 7%, #ffffff));
+  background: #ffffff;
   transform: translateY(-6px) scale(1.07);
-  box-shadow: 0 20px 38px -8px color-mix(in srgb, var(--fb-c) 42%, transparent);
+  box-shadow: 0 20px 38px -8px color-mix(in srgb, var(--fb-c) 40%, transparent);
 }
 
 .floating-badge:hover::before {
-  top: 0;
-  bottom: 0;
-  width: 4.5px;
+  opacity: 1;
+}
+
+.floating-badge:hover .fb-text strong {
+  color: var(--fb-c);
 }
 
 .floating-badge:hover .fb-icon {
@@ -2219,7 +2224,8 @@ body.dark-mode .fb-text small {
   box-shadow: 0 8px 16px -3px color-mix(in srgb, var(--fb-c) 48%, transparent);
 }
 
-.badge-django:hover .fb-icon img {
+.badge-django:hover .fb-icon img,
+.badge-git:hover .fb-icon img {
   filter: brightness(0) invert(1) !important;
 }
 
